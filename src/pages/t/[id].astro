@@ -1,0 +1,245 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DropCapProse from '../../components/DropCapProse.astro';
+import VerdictLine from '../../components/VerdictLine.astro';
+import { getArticleArt } from '../../utils/asciiArt';
+import { getTopicFigureOffset } from '../../utils/figures';
+import { formatEdition, formatMsgId, getExcerpt, getReadingTime } from '../../utils/poll';
+
+export async function getStaticPaths() {
+  const topics = (await getCollection('topics')).sort((a, b) => a.data.msgId - b.data.msgId);
+  return topics.map((topic, idx) => ({
+    params: { id: formatMsgId(topic.data.msgId) },
+    props: {
+      topic,
+      prevTopic: idx > 0 ? topics[idx - 1] : null,
+      nextTopic: idx < topics.length - 1 ? topics[idx + 1] : null,
+    },
+  }));
+}
+
+const { topic, prevTopic, nextTopic } = Astro.props;
+const { Content } = await render(topic);
+
+const members = await getCollection('members');
+const areas = await getCollection('areas');
+const allTopics = await getCollection('topics');
+const allLetters = await getCollection('letters');
+
+const author = members.find((m) => m.id === topic.data.author.id);
+const area = areas.find((a) => a.id === topic.data.area.id);
+const parentTopic = topic.data.inResponseTo
+  ? allTopics.find((t) => t.data.msgId === topic.data.inResponseTo)
+  : null;
+const childResponses = allTopics
+  .filter((t) => t.data.inResponseTo === topic.data.msgId)
+  .sort((a, b) => a.data.msgId - b.data.msgId);
+const topicLetters = allLetters
+  .filter((l) => Boolean(l.data.publishedAt) && l.data.inResponseTo === topic.data.msgId)
+  .sort((a, b) => a.data.letterId - b.data.letterId);
+
+const msgStr = formatMsgId(topic.data.msgId);
+const readTime = getReadingTime(topic.body);
+const articleExcerpt = getExcerpt(topic.data.excerpt, topic.body);
+const articleArt = getArticleArt(topic.id, topic.data.area.id, topic.data.art);
+const figureStart = getTopicFigureOffset(topic, allTopics);
+const handle = author?.data.handle ?? topic.data.author.id;
+const sigToken = `~${handle}`;
+const sigParts = author ? `--\n${author.data.sig.trim()}`.split(sigToken) : [];
+---
+
+<BaseLayout
+  title={`#${msgStr} ${topic.data.title}`}
+  description={articleExcerpt}
+  ogType="article"
+>
+  <article class="reading-column">
+    <h1 class="article-title">{topic.data.title}</h1>
+
+    <div class="msg-header">
+      <div class="msg-header-row">
+        <span class="msg-label">FROM :</span>
+        <span>
+          <a href={`/~${handle}`}>~{handle}</a>
+          {author ? ` (${author.data.name})` : ''}
+        </span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">BOARD :</span>
+        <span>
+          <a href={`/b/${topic.data.area.id}`}>{area?.data.title ?? topic.data.area.id}</a>
+        </span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">MSG-ID :</span>
+        <span>
+          #{msgStr}
+          {topic.data.edition && (
+            <>
+              {' · '}
+              <a href={`/e/${formatEdition(topic.data.edition)}`}>
+                ed. #{formatEdition(topic.data.edition)}
+              </a>
+            </>
+          )}
+        </span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">POSTED :</span>
+        <span>
+          <time datetime={topic.data.publishedAt}>{topic.data.publishedAt}</time>
+          {topic.data.updatedAt ? ` (upd. ${topic.data.updatedAt})` : ''}
+        </span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">READ :</span>
+        <span>{readTime}</span>
+      </div>
+      {
+        topic.data.tags && topic.data.tags.length > 0 && (
+          <div class="msg-header-row full-span">
+            <span class="msg-label">TAGS :</span>
+            <span class="tag-inline-list">
+              {topic.data.tags.map((tag, idx) => (
+                <>
+                  {idx > 0 && <span class="ansi-muted"> · </span>}
+                  <a class={idx === 0 ? 'tag-link tag-link--primary' : 'tag-link'} href={`/tag/${tag}`}>#{tag}</a>
+                </>
+              ))}
+            </span>
+          </div>
+        )
+      }
+      {
+        topic.data.category && (
+          <div class="msg-header-row">
+            <span class="msg-label">KIND :</span>
+            <span>{topic.data.category}</span>
+          </div>
+        )
+      }
+      {
+        topic.data.projectUrl && (
+          <div class="msg-header-row full-span">
+            <span class="msg-label">LINK :</span>
+            <span>
+              <a href={topic.data.projectUrl} target="_blank" rel="noopener noreferrer">
+                {topic.data.projectUrl}
+              </a>
+            </span>
+          </div>
+        )
+      }
+      {
+        parentTopic && (
+          <div class="msg-header-row full-span">
+            <span class="msg-label">RE :</span>
+            <span>
+              <a href={`/t/${formatMsgId(parentTopic.data.msgId)}`}>
+                #{formatMsgId(parentTopic.data.msgId)} &mdash; {parentTopic.data.title}
+              </a>
+            </span>
+          </div>
+        )
+      }
+    </div>
+
+    <DropCapProse artHtml={articleArt.html} edition={topic.data.edition} figureStart={figureStart}>
+      <Content />
+    </DropCapProse>
+
+    <VerdictLine verdict={topic.data.verdict} />
+
+    {author && (
+      <div class="sig-block">{sigParts.map((part, idx) => (<>{part}{idx < sigParts.length - 1 && (<a href={`/~${handle}`} title={`View ~${handle}'s .plan and all posts`}>~{handle}</a>)}</>))}</div>
+    )}
+
+    {
+      (topicLetters.length > 0 ||
+        childResponses.length > 0 ||
+        (topic.data.replies && topic.data.replies.length > 0)) && (
+        <section class="responses-block" aria-label="Letters and responses">
+          <div class="motd-title">Letters &amp; Responses</div>
+          {topicLetters.map((letter) => {
+            const letterStr = formatMsgId(letter.data.letterId);
+            return (
+              <div class="response-item">
+                <div class="response-meta">
+                  Letter #{letterStr} from {letter.data.from}
+                  {letter.data.location ? ` (${letter.data.location})` : ''} &middot;{' '}
+                  {letter.data.receivedAt}
+                </div>
+                <a href={`/letters#letter-${letterStr}`}>{letter.data.subject} &rarr;</a>
+              </div>
+            );
+          })}
+          {childResponses.map((resp) => {
+            const respHandle =
+              members.find((m) => m.id === resp.data.author.id)?.data.handle ??
+              resp.data.author.id;
+            return (
+              <div class="response-item">
+                <div class="response-meta">
+                  Topic #{formatMsgId(resp.data.msgId)} by ~{respHandle} &middot;{' '}
+                  {resp.data.publishedAt}
+                </div>
+                <a href={`/t/${formatMsgId(resp.data.msgId)}`}>{resp.data.title}</a>
+              </div>
+            );
+          })}
+          {topic.data.replies?.map((reply) => (
+            <div class="response-item">
+              <div class="response-meta">
+                {reply.from} &middot; {reply.date}
+              </div>
+              <div>{reply.body}</div>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    <p class="letter-invite">
+      Have a thought on #{msgStr}?{' '}
+      <a
+        href={`mailto:letters@stubbornape.com?subject=${encodeURIComponent(`Re: #${msgStr} — ${topic.data.title}`)}`}
+      >
+        Send a letter
+      </a>{' '}
+      or <a href="/letters">read the letters column &rarr;</a>
+    </p>
+
+    <p class="subscribe-invite">
+      Complete plain-text edition every Wednesday at 02:00 UTC &mdash;{' '}
+      <a href="/subscribe">subscribe &rarr;</a>
+    </p>
+
+    <nav class="serial-nav" aria-label="Serial topic navigation">
+      <span>
+        {
+          prevTopic ? (
+            <a href={`/t/${formatMsgId(prevTopic.data.msgId)}`}>
+              &larr; Prev #{formatMsgId(prevTopic.data.msgId)}
+            </a>
+          ) : (
+            <span class="msg-label">Start of archive</span>
+          )
+        }
+      </span>
+      <a href={`/b/${topic.data.area.id}`}>Board: {area?.data.title ?? topic.data.area.id}</a>
+      <a href={`/raw/${msgStr}.txt`}>Raw .txt</a>
+      <span>
+        {
+          nextTopic ? (
+            <a href={`/t/${formatMsgId(nextTopic.data.msgId)}`}>
+              Next #{formatMsgId(nextTopic.data.msgId)} &rarr;
+            </a>
+          ) : (
+            <span class="msg-label">Latest</span>
+          )
+        }
+      </span>
+    </nav>
+  </article>
+</BaseLayout>

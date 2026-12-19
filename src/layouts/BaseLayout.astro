@@ -1,0 +1,247 @@
+---
+import '../styles/bbs.css';
+import { DEFAULT_FORTUNE } from '../utils/fortunes';
+import { NODE_NAME, NODE_STRAP, getNextMailRunLabel } from '../utils/poll';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+  extraRss?: { href: string; title: string };
+}
+
+const { title, description, ogType = 'website', extraRss } = Astro.props;
+const pageTitle = title ? `${title} — ${NODE_NAME}` : `${NODE_NAME} // ${NODE_STRAP}`;
+const metaDescription =
+  description ?? `${NODE_NAME} — ${NODE_STRAP}. New edition every Wednesday, nothing in between.`;
+const nextMailRun = getNextMailRunLabel(new Date());
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isFrontPage = pathname === '/' || pathname === '/latest';
+const isLetters = pathname === '/letters';
+const isBackIssues =
+  pathname === '/archive' || pathname.startsWith('/archive/') || pathname.startsWith('/e/');
+const isBoards =
+  pathname === '/boards' || pathname.startsWith('/b/') || pathname.startsWith('/tag/');
+const isColophon = pathname === '/colophon';
+const isSubscribe = pathname === '/subscribe';
+const isNoIndex =
+  import.meta.env.PUBLIC_NOINDEX === '1' || import.meta.env.PUBLIC_NOINDEX === 'true';
+
+const scissorsPos: [number, number] = isLetters
+  ? [3, 7]
+  : isBackIssues
+    ? [5, 5]
+    : isBoards
+      ? [7, 3]
+      : isColophon
+        ? [9, 1]
+        : [1, 9];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    {isNoIndex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:site_name" content={NODE_NAME} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content={ogType} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${NODE_NAME} RSS`} href="/rss.xml" />
+    {
+      extraRss && (
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={`${NODE_NAME} — ${extraRss.title}`}
+          href={extraRss.href}
+        />
+      )
+    }
+    <script is:inline>
+      (function () {
+        const savedTheme = localStorage.getItem('bbs-theme');
+        if (savedTheme) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'terminal');
+        }
+        const savedProse = localStorage.getItem('bbs-prose');
+        if (savedProse) {
+          document.documentElement.setAttribute('data-prose', savedProse);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="shell">
+      <header class="masthead">
+        <div class="masthead-top">
+          <pre class="ascii-logo" aria-hidden="true"><span class="ansi-amber">  .---.</span>
+<span class="ansi-amber">d(</span><span class="ansi-coral">\</span><span class="ansi-cyan">o o</span><span class="ansi-coral">/</span><span class="ansi-amber">)b</span>
+<span class="ansi-amber"> /(</span><span class="ansi-muted">===</span><span class="ansi-amber">)\</span></pre>
+          <div class="masthead-copy">
+            <div class="masthead-brand">
+              <a class="node-brand" href="/">{NODE_NAME}</a>
+              <span class="ansi-green"> // </span>
+              <span class="ansi-magenta">{NODE_STRAP}</span>
+            </div>
+            <div class="masthead-strap">new post every wednesday - nothing in between</div>
+            <div class="masthead-run">
+              next edition arrives <strong>{nextMailRun.toLowerCase()}</strong>
+            </div>
+          </div>
+        </div>
+        <nav class="masthead-nav" aria-label="Primary">
+          <div class="nav-links">
+            <a href="/" aria-current={isFrontPage ? 'page' : undefined}>Front Page</a>
+            <a href="/letters" aria-current={isLetters ? 'page' : undefined}>Letters</a>
+            <a href="/archive" aria-current={isBackIssues ? 'page' : undefined}>Back Issues</a>
+            <a href="/boards" aria-current={isBoards ? 'page' : undefined}>Boards</a>
+            <a href="/colophon" aria-current={isColophon ? 'page' : undefined}>Colophon</a>
+          </div>
+          <div class="nav-controls">
+            <button
+              class="toggle-btn"
+              id="theme-toggle"
+              type="button"
+              aria-label="Toggle color theme"
+              title="Toggle theme (paper / terminal)"
+            >
+              [paper]
+            </button>
+            <button
+              class="toggle-btn"
+              id="prose-toggle"
+              type="button"
+              aria-label="Cycle reading font"
+              title="Cycle reading font (serif / sans / mono)"
+            >
+              [serif]
+            </button>
+            <a
+              class="toggle-btn"
+              href="/subscribe"
+              aria-current={isSubscribe ? 'page' : undefined}
+            >[subscribe]</a>
+          </div>
+        </nav>
+        <div
+          class="scissors-rule scissors-rule--top"
+          aria-hidden="true"
+          style={`--scissors-before: ${scissorsPos[0]}; --scissors-after: ${scissorsPos[1]};`}
+        >
+          <span class="scissors-line scissors-before-top">{'- '.repeat(120)}</span>
+          <span class="scissors-icon ansi-amber">8&lt;</span>
+          <span class="scissors-line scissors-after-top">{' -'.repeat(120)}</span>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <slot />
+      </main>
+
+      <aside class="eof-fortune" id="eof-fortune" aria-label="Fortune">{DEFAULT_FORTUNE}</aside>
+
+      <footer class="eof-marker">
+        [EOF &middot; {NODE_NAME}]
+      </footer>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const root = document.documentElement;
+        const themeBtn = document.getElementById('theme-toggle');
+        const proseBtn = document.getElementById('prose-toggle');
+        const fonts = ['serif', 'sans', 'mono'];
+
+        function syncLabels() {
+          const isTerm = root.getAttribute('data-theme') === 'terminal';
+          if (themeBtn) themeBtn.textContent = isTerm ? '[terminal]' : '[paper]';
+          const prose = root.getAttribute('data-prose') || 'serif';
+          if (proseBtn) proseBtn.textContent = '[' + prose + ']';
+        }
+
+        themeBtn?.addEventListener('click', function () {
+          const next = root.getAttribute('data-theme') === 'terminal' ? 'paper' : 'terminal';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('bbs-theme', next);
+          syncLabels();
+        });
+
+        proseBtn?.addEventListener('click', function () {
+          const current = root.getAttribute('data-prose') || 'serif';
+          const next = fonts[(fonts.indexOf(current) + 1) % fonts.length];
+          root.setAttribute('data-prose', next);
+          localStorage.setItem('bbs-prose', next);
+          syncLabels();
+        });
+
+        syncLabels();
+
+        var fortuneEl = document.getElementById('eof-fortune');
+        if (fortuneEl) {
+          var pickFortune = function (list) {
+            if (!Array.isArray(list) || list.length === 0) return;
+            var last = Number(sessionStorage.getItem('bbs-fortune-last'));
+            var idx = Math.floor(Math.random() * list.length);
+            if (list.length > 1 && idx === last) {
+              idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+            }
+            try {
+              sessionStorage.setItem('bbs-fortune-last', String(idx));
+            } catch (_) {}
+            fortuneEl.textContent = list[idx];
+          };
+
+          var cached = null;
+          try {
+            cached = sessionStorage.getItem('bbs-fortunes-v1');
+          } catch (_) {}
+
+          if (cached) {
+            try {
+              pickFortune(JSON.parse(cached));
+            } catch (_) {}
+          } else {
+            fetch('/fortunes.json')
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (list) {
+                if (!Array.isArray(list) || list.length === 0) return;
+                try {
+                  sessionStorage.setItem('bbs-fortunes-v1', JSON.stringify(list));
+                } catch (_) {}
+                pickFortune(list);
+              })
+              .catch(function () {});
+          }
+        }
+
+        document.querySelectorAll('form[data-sub-configured="false"]').forEach(function (form) {
+          form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var statusEl = form.querySelector('.sub-status');
+            var mailto = form.getAttribute('data-sub-mailto') || 'subscribe@stubbornape.com';
+            if (!statusEl) return;
+            statusEl.textContent = '';
+            statusEl.appendChild(
+              document.createTextNode('Mail run signups open with Edition #001 — or email ')
+            );
+            var link = document.createElement('a');
+            link.href = 'mailto:' + mailto + '?subject=' + encodeURIComponent('Subscribe to stubborn ape');
+            link.textContent = mailto;
+            statusEl.appendChild(link);
+            statusEl.appendChild(document.createTextNode(' to join early.'));
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

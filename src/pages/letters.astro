@@ -1,0 +1,135 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { OWL_MARK } from '../utils/asciiArt';
+import { formatMsgId } from '../utils/poll';
+
+const allLetters = await getCollection('letters');
+const topics = await getCollection('topics');
+const members = await getCollection('members');
+
+const publishedLetters = allLetters
+  .filter((l) => Boolean(l.data.publishedAt))
+  .sort((a, b) => {
+    const dateDiff = (b.data.publishedAt ?? '').localeCompare(a.data.publishedAt ?? '');
+    if (dateDiff !== 0) return dateDiff;
+    return b.data.letterId - a.data.letterId;
+  });
+
+const topicMap = new Map(topics.map((t) => [t.data.msgId, t]));
+const memberMap = new Map(members.map((m) => [m.data.handle, m]));
+
+const renderedLetters = await Promise.all(
+  publishedLetters.map(async (letter) => {
+    const { Content } = await render(letter);
+    const referencedTopic =
+      letter.data.inResponseTo !== undefined
+        ? topicMap.get(letter.data.inResponseTo)
+        : undefined;
+    const replyMember = letter.data.reply
+      ? memberMap.get(letter.data.reply.by)
+      : undefined;
+    const replyParagraphs = letter.data.reply
+      ? letter.data.reply.body.trim().split(/\n\s*\n/).filter(Boolean)
+      : [];
+
+    return {
+      letter,
+      Content,
+      letterStr: formatMsgId(letter.data.letterId),
+      referencedTopic,
+      replyMember,
+      replyParagraphs,
+    };
+  })
+);
+---
+
+<BaseLayout
+  title="Letters"
+  description="Newsprint correspondence column — reader letters queued for Wednesday editions with selective editorial replies."
+>
+  <div class="reading-column">
+    <div class="letters-head">
+      <h1 class="article-title">Letters</h1>
+      <pre class="letters-owl" aria-hidden="true" set:html={OWL_MARK} />
+    </div>
+
+    <section class="letters-note" id="write" aria-label="Correspondence guidelines">
+      <p>
+        Write to <a href="mailto:letters@stubbornape.com">letters@stubbornape.com</a> &mdash;
+        include the <code>#msg-id</code> when replying to a piece. Selected letters and occasional
+        replies are printed alongside Wednesday editions, queued until ready, and may be edited
+        lightly for length.
+      </p>
+    </section>
+
+    <div class="letters-stream">
+      {
+        renderedLetters.map(
+          ({ letter, Content, letterStr, referencedTopic, replyMember, replyParagraphs }, idx) => (
+            <>
+              {idx > 0 && (
+                <div class="story-ornament" aria-hidden="true">
+                  &middot; &middot; &middot;
+                </div>
+              )}
+              <article class="letter-entry" id={`letter-${letterStr}`}>
+                <div class="letter-kicker">
+                  <span class="letter-id">LETTER #{letterStr}</span>
+                  {referencedTopic && (
+                    <>
+                      <span>&middot;</span>
+                      <span>
+                        RE:{' '}
+                        <a href={`/t/${formatMsgId(referencedTopic.data.msgId)}`}>
+                          #{formatMsgId(referencedTopic.data.msgId)} &mdash; {referencedTopic.data.title}
+                        </a>
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                <h2 class="letter-subject">{letter.data.subject}</h2>
+
+                <div class="prose letter-prose">
+                  <Content />
+                </div>
+
+                <div class="letter-sig">
+                  &mdash; {letter.data.location ? `${letter.data.from}, ${letter.data.location}` : letter.data.from}{' '}
+                  &middot; <time datetime={letter.data.receivedAt}>{letter.data.receivedAt}</time>
+                </div>
+
+                {letter.data.reply && replyParagraphs.length > 0 && (
+                  <aside class="letter-reply" aria-label="Editorial reply">
+                    <div class="letter-reply-label">
+                      {replyMember ? (
+                        <>
+                          <a href={`/~${replyMember.data.handle}`}>~{replyMember.data.handle}</a> replies:
+                        </>
+                      ) : letter.data.reply.by === 'eds' ? (
+                        'Eds. reply:'
+                      ) : (
+                        `~${letter.data.reply.by} replies:`
+                      )}
+                    </div>
+                    {replyParagraphs.map((para) => (
+                      <p>{para}</p>
+                    ))}
+                  </aside>
+                )}
+              </article>
+            </>
+          )
+        )
+      }
+    </div>
+
+    <nav class="serial-nav" aria-label="Footer navigation">
+      <a href="/">&larr; Front Page</a>
+      <a href="/archive">Back Issues</a>
+      <a href="/colophon">Colophon</a>
+    </nav>
+  </div>
+</BaseLayout>

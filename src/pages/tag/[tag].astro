@@ -1,0 +1,120 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TAG_IDS, TAG_META, getPrimaryTag, type TagId } from '../../data/tags';
+import { formatEdition, formatMsgId, getExcerpt, getReadingTime } from '../../utils/poll';
+
+export function getStaticPaths() {
+  return TAG_IDS.map((tag) => ({
+    params: { tag },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props as { tag: TagId };
+const meta = TAG_META[tag];
+
+const members = await getCollection('members');
+const areas = await getCollection('areas');
+const memberMap = new Map(members.map((m) => [m.id, m]));
+const boardMap = new Map(areas.map((a) => [a.id, a]));
+
+const topics = (await getCollection('topics'))
+  .filter((t) => (t.data.tags ?? []).includes(tag))
+  .sort((a, b) => b.data.msgId - a.data.msgId);
+
+const boardSlugs = Array.from(new Set(topics.map((t) => t.data.area.id)));
+const rssHref = `/tag/${tag}/rss.xml`;
+---
+
+<BaseLayout
+  title={`Tag: #${tag}`}
+  description={`${meta.description} Posts tagged #${tag} across ${boardSlugs.join(', ') || 'boards'}.`}
+  extraRss={{ href: rssHref, title: `#${tag} RSS` }}
+>
+  <h1 class="article-title">#{tag}</h1>
+
+  <div class="msg-header">
+    <div class="msg-header-row">
+      <span class="msg-label">TAG :</span>
+      <span>#{tag}</span>
+    </div>
+    <div class="msg-header-row">
+      <span class="msg-label">FEED :</span>
+      <span>
+        <a href={rssHref}>{rssHref}</a>
+      </span>
+    </div>
+    <div class="msg-header-row full-span">
+      <span class="msg-label">POSTS :</span>
+      <span>
+        {topics.length} {topics.length === 1 ? 'post' : 'posts'}
+        {boardSlugs.length > 0 && (
+          <>
+            {' across '}
+            {boardSlugs.map((slug, idx) => (
+              <>{idx > 0 ? ', ' : ''}<a href={`/b/${slug}`}>{boardMap.get(slug)?.data.title ?? slug}</a></>
+            ))}
+          </>
+        )}
+      </span>
+    </div>
+    <div class="msg-header-row full-span">
+      <span class="msg-label">DESC :</span>
+      <span>{meta.description}</span>
+    </div>
+  </div>
+
+  {
+    topics.length > 0 ? (
+      <ol class="topic-ledger">
+        {topics.map((topic) => {
+          const author = memberMap.get(topic.data.author.id);
+          const board = boardMap.get(topic.data.area.id);
+          const handle = author?.data.handle ?? topic.data.author.id;
+          const msgStr = formatMsgId(topic.data.msgId);
+          const excerpt = getExcerpt(topic.data.excerpt, topic.body);
+          const readTime = getReadingTime(topic.body);
+          return (
+            <li class="ledger-row">
+              <span class="ledger-id">#{msgStr}</span>
+              <div class="ledger-main">
+                <a class="ledger-title" href={`/t/${msgStr}`}>
+                  {topic.data.title}
+                </a>
+                {excerpt && <p class="ledger-excerpt">{excerpt}</p>}
+                <div class="ledger-meta">
+                  <a href={`/b/${topic.data.area.id}`}>{board?.data.title ?? topic.data.area.id}</a>
+                  <a href={`/~${handle}`}>~{handle}</a>
+                  <span>
+                    posted <time datetime={topic.data.publishedAt}>{topic.data.publishedAt}</time>
+                  </span>
+                  <span>{readTime}</span>
+                  {topic.data.edition && (
+                    <a href={`/e/${formatEdition(topic.data.edition)}`}>
+                      ed. #{formatEdition(topic.data.edition)}
+                    </a>
+                  )}
+                </div>
+              </div>
+              <div class="ledger-aside">
+                <a class="status-tag" href={`/tag/${getPrimaryTag(topic.data.tags)}`}>
+                  [{getPrimaryTag(topic.data.tags)}]
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    ) : (
+      <p class="empty-state">No posts filed under #{tag} yet.</p>
+    )
+  }
+
+  <nav class="serial-nav" aria-label="Tag navigation">
+    <a href="/">&larr; Front Page</a>
+    <a href="/boards">Boards Directory</a>
+    <a href={`/archive?tag=${tag}`}>Search archive</a>
+    <a href={rssHref}>RSS (#{tag})</a>
+  </nav>
+</BaseLayout>

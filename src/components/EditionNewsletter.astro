@@ -1,0 +1,305 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { getPrimaryTag } from '../data/tags';
+import { getLeadStoryArt, injectProseArtHtml } from '../utils/asciiArt';
+import { injectHtmlDropCap } from '../utils/dropCap';
+import {
+  formatEdition,
+  formatMsgId,
+  formatPreviewHtml,
+  getExcerpt,
+  getStoryPreview,
+  type StoryPreview,
+} from '../utils/poll';
+
+interface Props {
+  editionEntry: CollectionEntry<'editions'>;
+  topics: CollectionEntry<'topics'>[];
+  members: CollectionEntry<'members'>[];
+  boards: CollectionEntry<'areas'>[];
+}
+
+const { editionEntry, topics, members, boards } = Astro.props;
+
+const sortedTopics = [...topics].sort((a, b) => a.data.msgId - b.data.msgId);
+const memberMap = new Map(members.map((m) => [m.id, m]));
+const boardMap = new Map(boards.map((b) => [b.id, b]));
+
+function wordCount(body: string | undefined): number {
+  return body ? body.trim().split(/\s+/).filter(Boolean).length : 0;
+}
+
+const leadTopic =
+  sortedTopics.find((t) => t.data.lead === true) ??
+  sortedTopics.find((t) => getPrimaryTag(t.data.tags) === 'essay') ??
+  [...sortedTopics].sort((a, b) => wordCount(b.body) - wordCount(a.body))[0];
+
+const remainingTopics = leadTopic
+  ? sortedTopics.filter((t) => t.id !== leadTopic.id)
+  : [];
+
+function storyMeta(topic: CollectionEntry<'topics'>) {
+  const author = memberMap.get(topic.data.author.id);
+  const board = boardMap.get(topic.data.area.id);
+  return {
+    msgStr: formatMsgId(topic.data.msgId),
+    handle: author?.data.handle ?? topic.data.author.id,
+    boardTitle: board?.data.title ?? topic.data.area.id,
+    strap: getExcerpt(topic.data.excerpt, topic.body),
+  };
+}
+
+function estimateHeaderLines(
+  title: string,
+  strap: string,
+  charsPerTitleLine: number,
+  charsPerStrapLine: number
+): number {
+  const titleLines = Math.ceil(title.length / charsPerTitleLine) * 1.35;
+  const strapLines = strap ? Math.ceil(strap.length / charsPerStrapLine) * 0.9 : 0;
+  return titleLines + strapLines + 1.2 + 1.2; // + byline + read-more
+}
+
+function estimateBodyLines(preview: StoryPreview, charsPerLine: number): number {
+  const previewWords = preview.paragraphs.join(' ').split(/\s+/).filter(Boolean).length;
+  return Math.ceil((previewWords * 5.6) / charsPerLine);
+}
+
+const { Content: IntroContent } = await render(editionEntry);
+const editionStr = formatEdition(editionEntry.data.edition);
+const isSingleCol = remainingTopics.length === 0;
+
+const companionLimit =
+  remainingTopics.length === 1 ? 75 : remainingTopics.length === 2 ? 30 : 26;
+
+const allCompanions = remainingTopics.map((topic) => ({
+  topic,
+  meta: storyMeta(topic),
+  preview: getStoryPreview(topic.body, companionLimit),
+}));
+
+const leadMeta = leadTopic ? storyMeta(leadTopic) : null;
+const leadArt = leadTopic
+  ? getLeadStoryArt(leadTopic.id, leadTopic.data.area.id, leadTopic.data.art)
+  : null;
+
+function sumCompanionLines(
+  items: typeof allCompanions,
+  isLeftCol: boolean
+): number {
+  const bodyCpl = isLeftCol ? 60 : 48;
+  const titleCpl = isLeftCol ? 44 : 34;
+  const strapCpl = isLeftCol ? 58 : 46;
+  let total = 0;
+  items.forEach((item, idx) => {
+    if (idx > 0) total += 2.2; // · · · ornament gap
+    total +=
+      estimateHeaderLines(item.topic.data.title, item.meta.strap, titleCpl, strapCpl) +
+      estimateBodyLines(item.preview, bodyCpl);
+  });
+  return total;
+}
+
+const leadHeaderLines =
+  leadTopic && leadMeta
+    ? estimateHeaderLines(leadTopic.data.title, leadMeta.strap, 38, 58)
+    : 0;
+const leadArtLines = 2.0;
+const baselineLeadLines = leadHeaderLines + leadArtLines + Math.round((130 * 5.6) / 52);
+
+let splitIndex = 0;
+if (allCompanions.length >= 3) {
+  let bestScore = Infinity;
+  for (let k = 0; k < allCompanions.length; k++) {
+    const leftExtra = k > 0 ? 2.2 + sumCompanionLines(allCompanions.slice(0, k), true) : 0;
+    const rightTotal = sumCompanionLines(allCompanions.slice(k), false);
+    const diff = Math.abs(baselineLeadLines + leftExtra - rightTotal);
+    const tieBreak = k === 0 ? 0.01 : 0;
+    if (diff + tieBreak < bestScore) {
+      bestScore = diff + tieBreak;
+      splitIndex = k;
+    }
+  }
+}
+
+const leftItems = allCompanions.slice(0, splitIndex);
+const rightItems = allCompanions.slice(splitIndex);
+
+let leadTargetWords = 130;
+if (leadTopic && leadMeta && !isSingleCol) {
+  const leftRestLines =
+    leftItems.length > 0 ? 2.2 + sumCompanionLines(leftItems, true) : 0;
+  const rightTotalLines = sumCompanionLines(rightItems, false);
+  const availableLeadBodyLines = Math.max(
+    4,
+    Math.round(rightTotalLines - leftRestLines - leadHeaderLines - leadArtLines)
+  );
+  const minWords = leftItems.length > 0 ? 115 : 95;
+  const maxWords = leftItems.length > 0 ? 165 : 190;
+  leadTargetWords = Math.max(
+    minWords,
+    Math.min(maxWords, Math.round((availableLeadBodyLines * 52) / 5.6))
+  );
+}
+
+const leadPreview = leadTopic ? getStoryPreview(leadTopic.body, leadTargetWords) : null;
+const rawLeadProseHtml = leadPreview
+  ? leadPreview.paragraphs.map((p) => `<p>${formatPreviewHtml(p)}</p>`).join('')
+  : '';
+const leadProseHtml = rawLeadProseHtml
+  ? injectHtmlDropCap(
+      leadArt ? injectProseArtHtml(rawLeadProseHtml, leadArt.html, 34) : rawLeadProseHtml
+    )
+  : '';
+---
+
+<section class="newsletter-edition" aria-labelledby="edition-heading">
+  <header class="broadsheet-head">
+    <div class="folio-blocks" aria-hidden="true">{'░'.repeat(160)}</div>
+    <div class="broadsheet-folio">
+      <span>
+        <a class="edition-num-link" href={`/e/${editionStr}`}>EDITION #{editionStr}</a>
+      </span>
+      <span>DELIVERED {editionEntry.data.deliveredAt}</span>
+      <span>
+        <a class="folio-all-link" href={`/e/${editionStr}`}>
+          {sortedTopics.length === 1 ? 'Read full story' : `Read all ${sortedTopics.length} stories`} &rarr;
+        </a>
+      </span>
+    </div>
+
+    <h1 class="broadsheet-title" id="edition-heading">{editionEntry.data.title}</h1>
+
+    <div class="broadsheet-intro">
+      <IntroContent />
+    </div>
+  </header>
+
+  {
+    leadTopic && leadPreview && leadMeta && (
+      <div class:list={['broadsheet-grid', { 'single-col': isSingleCol }]}>
+        <div class="broadsheet-primary">
+          <article class="story-lead" id={`post-${leadMeta.msgStr}`}>
+            <h2 class="story-lead-title">
+              <a href={`/t/${leadMeta.msgStr}`}>{leadTopic.data.title}</a>
+            </h2>
+
+            {leadMeta.strap && <p class="story-strap">{leadMeta.strap}</p>}
+
+            <div class="story-byline">
+              <span>LEAD</span>
+              <span>&middot;</span>
+              <span>
+                by <a href={`/~${leadMeta.handle}`}>~{leadMeta.handle}</a>
+              </span>
+              <span>&middot;</span>
+              <a href={`/b/${leadTopic.data.area.id}`}>{leadMeta.boardTitle}</a>
+              <span>&middot;</span>
+              <a href={`/t/${leadMeta.msgStr}`}>#{leadMeta.msgStr}</a>
+              <span>&middot;</span>
+              <a class="status-tag" href={`/tag/${getPrimaryTag(leadTopic.data.tags)}`}>
+                [{getPrimaryTag(leadTopic.data.tags)}]
+              </a>
+            </div>
+
+            <div class="prose story-prose" set:html={leadProseHtml} />
+
+            <div class="story-more">
+              <a class="read-more-link" href={`/t/${leadMeta.msgStr}`}>
+                Read more &rarr;
+              </a>
+              <span class="read-more-meta">({leadPreview.readTime})</span>
+            </div>
+          </article>
+
+          {leftItems.map(({ topic, meta, preview }) => (
+            <>
+              <div class="story-ornament" aria-hidden="true">&middot; &middot; &middot;</div>
+              <article class="story-item" id={`post-${meta.msgStr}`}>
+                <h2 class="story-item-title">
+                  <a href={`/t/${meta.msgStr}`}>{topic.data.title}</a>
+                </h2>
+                {meta.strap && <p class="story-strap">{meta.strap}</p>}
+                <div class="story-byline">
+                  <span>
+                    by <a href={`/~${meta.handle}`}>~{meta.handle}</a>
+                  </span>
+                  <span>&middot;</span>
+                  <a href={`/b/${topic.data.area.id}`}>{meta.boardTitle}</a>
+                  <span>&middot;</span>
+                  <a href={`/t/${meta.msgStr}`}>#{meta.msgStr}</a>
+                  <span>&middot;</span>
+                  <a class="status-tag" href={`/tag/${getPrimaryTag(topic.data.tags)}`}>
+                    [{getPrimaryTag(topic.data.tags)}]
+                  </a>
+                </div>
+                <div class="prose story-prose">
+                  {preview.paragraphs.map((p) => (
+                    <p set:html={formatPreviewHtml(p)} />
+                  ))}
+                </div>
+                <div class="story-more">
+                  <a class="read-more-link" href={`/t/${meta.msgStr}`}>
+                    Read more &rarr;
+                  </a>
+                  <span class="read-more-meta">({preview.readTime})</span>
+                </div>
+              </article>
+            </>
+          ))}
+        </div>
+
+        {!isSingleCol && (
+          <div class="broadsheet-secondary">
+            <div class="story-ornament mobile-flow-ornament" aria-hidden="true">
+              &middot; &middot; &middot;
+            </div>
+            {rightItems.map(({ topic, meta, preview }, idx) => (
+              <>
+                {idx > 0 && (
+                  <div class="story-ornament" aria-hidden="true">&middot; &middot; &middot;</div>
+                )}
+                <article class="story-item" id={`post-${meta.msgStr}`}>
+                  <h2 class="story-item-title">
+                    <a href={`/t/${meta.msgStr}`}>{topic.data.title}</a>
+                  </h2>
+                  {meta.strap && <p class="story-strap">{meta.strap}</p>}
+                  <div class="story-byline">
+                    <span>
+                      by <a href={`/~${meta.handle}`}>~{meta.handle}</a>
+                    </span>
+                    <span>&middot;</span>
+                    <a href={`/b/${topic.data.area.id}`}>{meta.boardTitle}</a>
+                    <span>&middot;</span>
+                    <a href={`/t/${meta.msgStr}`}>#{meta.msgStr}</a>
+                    <span>&middot;</span>
+                    <a class="status-tag" href={`/tag/${getPrimaryTag(topic.data.tags)}`}>
+                      [{getPrimaryTag(topic.data.tags)}]
+                    </a>
+                  </div>
+                  <div class="prose story-prose">
+                    {preview.paragraphs.map((p) => (
+                      <p set:html={formatPreviewHtml(p)} />
+                    ))}
+                  </div>
+                  <div class="story-more">
+                    <a class="read-more-link" href={`/t/${meta.msgStr}`}>
+                      Read more &rarr;
+                    </a>
+                    <span class="read-more-meta">({preview.readTime})</span>
+                  </div>
+                </article>
+              </>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  <div class="scissors-rule scissors-rule--edition-end" aria-hidden="true">
+    <span class="scissors-line scissors-before-bottom">{'- '.repeat(120)}</span>
+    <span class="scissors-icon ansi-amber">8&lt;</span>
+    <span class="scissors-line scissors-after-bottom">{' -'.repeat(40)}</span>
+  </div>
+</section>

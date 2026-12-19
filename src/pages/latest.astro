@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditionComplete from '../components/EditionComplete.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+import { formatEdition } from '../utils/poll';
+
+const editions = (await getCollection('editions')).sort((a, b) => a.data.edition - b.data.edition);
+const latestEdition = editions[editions.length - 1];
+const prevEdition = editions.length > 1 ? editions[editions.length - 2] : null;
+
+const members = await getCollection('members');
+const boards = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const editionTopics = (await getCollection('topics')).filter(
+  (t) => t.data.edition === latestEdition.data.edition
+);
+
+const editionStr = formatEdition(latestEdition.data.edition);
+---
+
+<BaseLayout title={`Latest — Edition #${editionStr}: ${latestEdition.data.title}`}>
+  <EditionComplete
+    editionEntry={latestEdition}
+    topics={editionTopics}
+    members={members}
+    boards={boards}
+  />
+
+  <section class="subscribe-strip subscribe-strip--edition" aria-label="Weekly newsletter">
+    <p class="subscribe-strip-copy">
+      Complete plain-text edition every Wednesday at 02:00 UTC.{' '}
+      <a href="/subscribe">[Details &rarr;]</a>
+    </p>
+    <SubscribeForm idPrefix="latest" compact />
+  </section>
+
+  <nav class="serial-nav" aria-label="Latest edition navigation">
+    <span>
+      {
+        prevEdition ? (
+          <a href={`/e/${formatEdition(prevEdition.data.edition)}`}>
+            &larr; Edition #{formatEdition(prevEdition.data.edition)}
+          </a>
+        ) : (
+          <span class="msg-label">First edition</span>
+        )
+      }
+    </span>
+    <a href={`/e/${editionStr}`}>Permalink /e/{editionStr}</a>
+    <a href={`/e/${editionStr}.txt`}>Plain .txt</a>
+    <a href="/">Front Page</a>
+    <a href="/archive">Back Issues</a>
+  </nav>
+</BaseLayout>

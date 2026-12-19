@@ -1,0 +1,27 @@
+---
+import { VERDICT_META, type VerdictData } from '../utils/verdict';
+
+interface Props {
+  verdict?: VerdictData;
+}
+
+const { verdict } = Astro.props;
+const meta = verdict ? VERDICT_META[verdict.rating] : null;
+const note = verdict?.note?.trim();
+---
+
+{
+  meta && (
+    <aside
+      class={`verdict-line verdict-line--${meta.tone}`}
+      aria-label={`Review verdict: ${meta.label}`}
+    >
+      <span class="verdict-head">
+        <span class="verdict-prefix">VERDICT :</span>
+        <span class="verdict-meter" aria-hidden="true"><span class="verdict-bracket">[</span><span class="verdict-blocks">{meta.meter}</span><span class="verdict-bracket">]</span></span>
+        <span class="verdict-rate" title={meta.meaning}>{meta.label}</span>
+      </span>
+      {note && <span class="verdict-note">{note}</span>}
+    </aside>
+  )
+}

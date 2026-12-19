@@ -1,0 +1,135 @@
+Simplicity is prerequisite for reliability.
+  -- Edsger W. Dijkstra
+%
+When in doubt, use brute force.
+  -- Ken Thompson
+%
+Fools ignore complexity. Pragmatists suffer it. Some avoid it. Geniuses remove it.
+  -- Alan J. Perlis
+%
+Beware of bugs in the above code; I have only proved it correct, not tried it.
+  -- Donald E. Knuth
+%
+The purpose of computing is insight, not numbers.
+  -- Richard W. Hamming
+%
+Make everything as simple as possible, but not simpler.
+  -- Attributed to Albert Einstein
+%
+One man's constant is another man's variable.
+  -- Alan J. Perlis
+%
+Syntactic sugar causes cancer of the semicolon.
+  -- Alan J. Perlis
+%
+If you have a procedure with ten parameters, you probably missed some.
+  -- Alan J. Perlis
+%
+A language that doesn't affect the way you think about programming is not worth knowing.
+  -- Alan J. Perlis
+%
+Simplicity does not precede complexity, but follows it.
+  -- Alan J. Perlis
+%
+Premature optimization is the root of all evil.
+  -- Donald E. Knuth
+%
+Debugging is twice as hard as writing the code in the first place.
+  -- Brian W. Kernighan
+%
+Controlling complexity is the essence of computer programming.
+  -- Brian W. Kernighan
+%
+Keep it simple: as simple as possible, and no simpler, even when no one is looking.
+%
+A program is a spell cast over a machine; try not to forget what it summons.
+%
+Do not attribute to malice that which is adequately explained by stupidity.
+  -- Hanlon's Razor
+%
+Perfection is achieved not when there is nothing more to add, but when nothing is left to take away.
+  -- Antoine de Saint-Exupéry
+%
+Access to tools is access to agency.
+  -- Whole Earth Catalog ethos
+%
+Stay hungry. Stay foolish.
+  -- Whole Earth Epilog (1974)
+%
+Information wants to be free, because it has become so cheap to distribute.
+  -- Stewart Brand
+%
+Have nothing in your houses that you do not know to be useful, or believe to be beautiful.
+  -- William Morris
+%
+You don't just use a bulletin board; you inhabit it.
+  -- The WELL tradition
+%
+Silence is not empty; it is full of answers waiting for the room to quiet down.
+%
+Honor thy error as a hidden intention.
+  -- Brian Eno & Peter Schmidt (Oblique Strategies)
+%
+Repetition is a form of change.
+  -- Brian Eno & Peter Schmidt (Oblique Strategies)
+%
+What mistakes did you make last time? Repeat one on purpose.
+  -- Brian Eno & Peter Schmidt (Oblique Strategies)
+%
+Use fewer notes, leave longer tails.
+%
+Nothing is a mistake if you write it down cleanly enough to argue with later.
+%
+Writing is thinking made inspectable on disk.
+%
+Words are my matter, my stuff.
+  -- Ursula K. Le Guin
+%
+Read everything as a draft; publish before it turns polite.
+%
+A plain text file will outlive every platform currently demanding your attention.
+%
+The best format is the one you can still read with `cat` thirty years later.
+%
+Software rots fastest where its authors were proudest of the scaffolding.
+%
+It is easier to build a cathedral of dependencies than to sweep one clean porch.
+%
+There is nothing so useless as doing efficiently that which should not be done at all.
+  -- Peter Drucker
+%
+I love deadlines. I like the whooshing sound they make as they fly by.
+  -- Douglas Adams
+%
+In the beginning the Universe was created. This has made a lot of people very angry.
+  -- Douglas Adams
+%
+Everything should be made of plain text, or at least apologize clearly when it isn't.
+%
+A fast computer running slow software is just an expensive space heater.
+%
+If a tool requires an account to remember your own thoughts, it owns you.
+%
+Never trust a bridge you haven't walked across, or software whose source you cannot read.
+%
+A small website you run yourself beats a large platform waiting to pivot.
+%
+Latency is a design flaw pretending to be atmosphere.
+%
+The network is unreliable; write as though the next mail run isn't until Wednesday.
+%
+Make tools small enough to understand in a quiet afternoon.
+%
+The difference between an essay and a log entry is only how stubbornly you revised the ending.
+%
+Don't mistake motion for traffic, or noise for conversation.
+%
+Good tools disappear until they break; great tools teach you how they work while you use them.
+%
+Half of craft is knowing which complexity to leave out of the room.
+%
+Give me a quiet directory of Markdown files and a good grep before a hundred dashboards.
+%
+Most problems look smaller once you reduce them to twenty lines of text.
+%
+What we leave out of the edition matters as much as what gets delivered.

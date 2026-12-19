@@ -1,0 +1,211 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import DropCapProse from './DropCapProse.astro';
+import VerdictLine from './VerdictLine.astro';
+import { getPrimaryTag } from '../data/tags';
+import { getArticleArt } from '../utils/asciiArt';
+import { getTopicFigureOffset, orderEditionTopics, stripMarkdownImages } from '../utils/figures';
+import {
+  formatEdition,
+  formatMsgId,
+  getExcerpt,
+  getReadingTime,
+} from '../utils/poll';
+import { stripMarkdownPullQuotes } from '../utils/pullQuotes';
+
+interface Props {
+  editionEntry: CollectionEntry<'editions'>;
+  topics: CollectionEntry<'topics'>[];
+  members: CollectionEntry<'members'>[];
+  boards: CollectionEntry<'areas'>[];
+}
+
+const { editionEntry, topics, members, boards } = Astro.props;
+
+const memberMap = new Map(members.map((m) => [m.id, m]));
+const boardMap = new Map(boards.map((b) => [b.id, b]));
+
+function wordCount(body: string | undefined): number {
+  const clean = body ? stripMarkdownPullQuotes(stripMarkdownImages(body)) : '';
+  return clean ? clean.split(/\s+/).filter(Boolean).length : 0;
+}
+
+const orderedTopics = orderEditionTopics(topics);
+
+const totalWords = orderedTopics.reduce((sum, t) => sum + wordCount(t.body), 0);
+const totalReadMinutes = Math.max(1, Math.round(totalWords / 220));
+
+const { Content: IntroContent } = await render(editionEntry);
+const editionStr = formatEdition(editionEntry.data.edition);
+
+const renderedStories = await Promise.all(
+  orderedTopics.map(async (topic, idx) => {
+    const { Content } = await render(topic);
+    const author = memberMap.get(topic.data.author.id);
+    const board = boardMap.get(topic.data.area.id);
+    const msgStr = formatMsgId(topic.data.msgId);
+    const handle = author?.data.handle ?? topic.data.author.id;
+    const boardTitle = board?.data.title ?? topic.data.area.id;
+    const strap = getExcerpt(topic.data.excerpt, topic.body);
+    const readTime = getReadingTime(topic.body);
+    const articleArt = getArticleArt(topic.id, topic.data.area.id, topic.data.art);
+    const figureStart = getTopicFigureOffset(topic, topics);
+    const tags = topic.data.tags ?? [];
+    const primaryTag = getPrimaryTag(tags);
+    const secondaryTags = tags.slice(1);
+
+    return {
+      topic,
+      Content,
+      isLead: idx === 0,
+      msgStr,
+      handle,
+      boardTitle,
+      strap,
+      readTime,
+      articleArt,
+      figureStart,
+      primaryTag,
+      secondaryTags,
+    };
+  })
+);
+---
+
+<section class="newsletter-edition edition-complete" aria-labelledby="edition-heading">
+  <header class="broadsheet-head">
+    <div class="folio-blocks" aria-hidden="true">{'░'.repeat(160)}</div>
+    <div class="broadsheet-folio">
+      <span>EDITION #{editionStr} &middot; COMPLETE ISSUE</span>
+      <span>DELIVERED {editionEntry.data.deliveredAt}</span>
+      <span>
+        {orderedTopics.length} {orderedTopics.length === 1 ? 'STORY' : 'STORIES'} &middot;{' '}
+        {totalReadMinutes} MIN READ
+      </span>
+    </div>
+
+    <h1 class="broadsheet-title" id="edition-heading">{editionEntry.data.title}</h1>
+
+    <div class="broadsheet-intro">
+      <IntroContent />
+    </div>
+  </header>
+
+  <div class="reading-column">
+    <nav class="edition-toc" aria-label={`Contents of Edition #${editionStr}`}>
+      <div class="edition-toc-head">
+        <span class="edition-toc-label">In this edition</span>
+        <a class="edition-toc-txt" href={`/e/${editionStr}.txt`}>plain .txt digest &rarr;</a>
+      </div>
+      <ol class="edition-toc-list">
+        {
+          renderedStories.map((story) => (
+            <li class="edition-toc-item">
+              <span class="ledger-id">#{story.msgStr}</span>
+              <a class="edition-toc-title" href={`#post-${story.msgStr}`}>
+                {story.topic.data.title}
+              </a>
+              <span class="edition-toc-meta">
+                {story.boardTitle} &middot; {story.readTime}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="edition-full-list">
+      {
+        renderedStories.map((story, idx) => (
+          <>
+            {idx > 0 && (
+              <div class="story-ornament edition-story-sep" aria-hidden="true">
+                &middot; &middot; &middot;
+              </div>
+            )}
+            <article class="edition-full-story" id={`post-${story.msgStr}`}>
+              <header class="edition-story-head">
+                <div class="story-byline edition-story-byline">
+                  {story.isLead && (
+                    <>
+                      <span>LEAD</span>
+                      <span>&middot;</span>
+                    </>
+                  )}
+                  <span>
+                    by <a href={`/~${story.handle}`}>~{story.handle}</a>
+                  </span>
+                  <span>&middot;</span>
+                  <a href={`/b/${story.topic.data.area.id}`}>{story.boardTitle}</a>
+                  <span>&middot;</span>
+                  <a href={`/t/${story.msgStr}`}>#{story.msgStr}</a>
+                  <span>&middot;</span>
+                  <a class="status-tag" href={`/tag/${story.primaryTag}`}>
+                    [{story.primaryTag}]
+                  </a>
+                  {story.secondaryTags.map((tag) => (
+                    <>
+                      <span>&middot;</span>
+                      <a class="tag-link" href={`/tag/${tag}`}>
+                        #{tag}
+                      </a>
+                    </>
+                  ))}
+                  <span>&middot;</span>
+                  <span>{story.readTime}</span>
+                </div>
+
+                <h2 class="edition-full-title">
+                  <a href={`/t/${story.msgStr}`}>{story.topic.data.title}</a>
+                </h2>
+
+                {story.strap && <p class="story-strap edition-full-strap">{story.strap}</p>}
+
+                {story.topic.data.projectUrl && (
+                  <p class="edition-story-link">
+                    <span class="msg-label">LINK :</span>{' '}
+                    <a
+                      href={story.topic.data.projectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {story.topic.data.projectUrl}
+                    </a>
+                  </p>
+                )}
+              </header>
+
+              <DropCapProse
+                artHtml={story.articleArt.html}
+                edition={editionEntry.data.edition}
+                figureStart={story.figureStart}
+              >
+                <story.Content />
+              </DropCapProse>
+
+              <VerdictLine verdict={story.topic.data.verdict} />
+
+              <footer class="edition-story-foot">
+                <a href={`/t/${story.msgStr}`}>Permalink #{story.msgStr}</a>
+                <span>&middot;</span>
+                <a href={`/raw/${story.msgStr}.txt`}>Raw .txt</a>
+                <span>&middot;</span>
+                <a
+                  href={`mailto:letters@stubbornape.com?subject=${encodeURIComponent(`Re: #${story.msgStr} — ${story.topic.data.title}`)}`}
+                >
+                  Send a letter
+                </a>
+              </footer>
+            </article>
+          </>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="scissors-rule scissors-rule--edition-end" aria-hidden="true">
+    <span class="scissors-line scissors-before-bottom">{'- '.repeat(120)}</span>
+    <span class="scissors-icon ansi-amber">8&lt;</span>
+    <span class="scissors-line scissors-after-bottom">{' -'.repeat(40)}</span>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+import {
+  NEWSLETTER_ACTION,
+  NEWSLETTER_EMAIL_FIELD,
+  NEWSLETTER_MAILTO,
+} from '../utils/poll';
+
+interface Props {
+  idPrefix: string;
+  compact?: boolean;
+}
+
+const { idPrefix, compact = false } = Astro.props;
+const inputId = `${idPrefix}-email`;
+const isConfigured = Boolean(NEWSLETTER_ACTION);
+---
+
+<form
+  class={compact ? 'sub-form sub-form--compact' : 'sub-form'}
+  action={isConfigured ? NEWSLETTER_ACTION : undefined}
+  method={isConfigured ? 'post' : undefined}
+  data-sub-configured={isConfigured ? 'true' : 'false'}
+  data-sub-mailto={NEWSLETTER_MAILTO}
+>
+  {isConfigured && <input type="hidden" name="embed" value="1" />}
+  <label class="sr-only" for={inputId}>Email address</label>
+  <input
+    class="sub-input"
+    id={inputId}
+    type="email"
+    name={NEWSLETTER_EMAIL_FIELD}
+    required
+    autocomplete="email"
+    inputmode="email"
+    placeholder="you@example.com"
+  />
+  <button class="sub-submit" type="submit">[subscribe]</button>
+  <span class="sub-status" role="status" aria-live="polite"></span>
+</form>

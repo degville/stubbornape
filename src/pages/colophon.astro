@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { WEB1_BADGES } from '../utils/asciiArt';
+import { NODE_NAME, NODE_STRAP, formatEdition } from '../utils/poll';
+
+const editions = (await getCollection('editions')).sort((a, b) => b.data.edition - a.data.edition);
+const latestEdition = editions[0];
+---
+
+<BaseLayout
+  title="Colophon"
+  description={`About ${NODE_NAME} (${NODE_STRAP}): weekly Wednesday editions, newsprint letters, BBS boards, and static architecture.`}
+>
+  <div class="reading-column">
+    <h1 class="article-title">Colophon</h1>
+    <div class="prose">
+      <p>
+        <strong>{NODE_NAME}</strong> (<em>{NODE_STRAP}</em>) is a small, static publication inspired
+        by late-1980s bulletin board systems (like The WELL), FidoNet mail runs, and print
+        newspapers—paired with modern readability and zero tracking.
+      </p>
+      <h2>Meaningful Constraints</h2>
+      <p>
+        <strong>Wednesday Mail Runs:</strong> New writing is compiled and delivered once a week every{' '}
+        <strong>Wednesday at 02:00 UTC</strong>. Nothing changes in between drops, removing the itch
+        to refresh a stream and letting each edition arrive as something you can finish reading.
+      </p>
+      <p>
+        <strong>Curated Membership &amp; Desks:</strong> Everyone may read, subscribe by{' '}
+        <a href="/subscribe">email</a> or <a href="/rss.xml">RSS</a>, or fetch plain-text posts at{' '}
+        <code>/raw/&lt;id&gt;.txt</code>{' '}
+        across our three <a href="/boards">Boards</a> (<em>craft</em>, <em>tools</em>, and{' '}
+        <em>culture</em>), tied together by curated cross-board subject tags with their own{' '}
+        <code>/tag/&lt;tag&gt;/rss.xml</code> feeds. Only contributors with commit access to the
+        source repository can publish.
+      </p>
+      <p>
+        <strong>Letters to the Editor:</strong> Instead of real-time comment threads, reader
+        correspondence sent to{' '}
+        <a href="mailto:letters@stubbornape.com">letters@stubbornape.com</a> is queued in Git and
+        printed selectively on our newsprint <a href="/letters">Letters</a> page during Wednesday
+        edition syncs.
+      </p>
+      <h2>Reading &amp; Parity</h2>
+      <p>
+        Monospace frames the BBS identity chrome—the stubborn ape masthead, FidoNet message ledgers,
+        left-gutter figure tags (<code>FIG. 042.01</code>), the three-month{' '}
+        <a href="/archive">Back Issues</a> release calendar, and footer cookies from{' '}
+        <code>fortunes.txt</code>—while body prose uses comfortable proportional typography (with
+        <code>[paper/terminal]</code> and <code>[serif/sans/mono]</code> switches in the
+        header) and static search across every back issue.
+      </p>
+      <p>
+        <strong>Current Edition:</strong> Packet #{latestEdition ? formatEdition(latestEdition.data.edition) : '000'}.
+      </p>
+    </div>
+
+    <section class="colophon-badges" aria-labelledby="badges-heading">
+      <h2 id="badges-heading">Node Badges (88&times;31, ASCII Edition)</h2>
+      <div class="badge-strip">
+        {
+          WEB1_BADGES.map((badge) =>
+            badge.href ? (
+              <a class="badge-link" href={badge.href} aria-label={badge.label}>
+                <pre class="ascii-badge" aria-hidden="true" set:html={badge.html} />
+              </a>
+            ) : (
+              <span class="badge-link" title={badge.label}>
+                <pre class="ascii-badge" aria-label={badge.label} set:html={badge.html} />
+              </span>
+            )
+          )
+        }
+      </div>
+    </section>
+
+    <nav class="serial-nav">
+      <a href="/">&larr; Front Page</a>
+      <a href="/boards">Boards</a>
+      <a href="/letters">Letters</a>
+      <a href="/archive">Back Issues</a>
+    </nav>
+  </div>
+</BaseLayout>

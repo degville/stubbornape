@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditionNewsletter from '../components/EditionNewsletter.astro';
+import { formatEdition } from '../utils/poll';
+
+const boards = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const members = await getCollection('members');
+const topics = (await getCollection('topics')).sort((a, b) => b.data.msgId - a.data.msgId);
+const editions = (await getCollection('editions')).sort((a, b) => b.data.edition - a.data.edition);
+
+const latestEdition = editions[0];
+const latestTopics = topics.filter((t) => t.data.edition === latestEdition.data.edition);
+const pastEditions = editions.filter((e) => e.data.edition !== latestEdition.data.edition);
+const publishedLetters = (await getCollection('letters')).filter((l) =>
+  Boolean(l.data.publishedAt),
+);
+---
+
+<BaseLayout title="Front Page">
+  <EditionNewsletter
+    editionEntry={latestEdition}
+    topics={latestTopics}
+    members={members}
+    boards={boards}
+  />
+
+  <aside class="explore-strip" aria-label="Explore the archive">
+    <div class="explore-row">
+      <span class="explore-label">Subscribe</span>
+      <span class="explore-links">
+        <a href="/subscribe">
+          Complete plain-text edition every Wednesday at 02:00 UTC &rarr;
+        </a>
+      </span>
+    </div>
+
+    <div class="explore-row">
+      <span class="explore-label">Editions</span>
+      <span class="explore-links">
+        {
+          pastEditions.map((ed, idx) => {
+            const edStr = formatEdition(ed.data.edition);
+            return (
+              <>
+                {idx > 0 && <span class="explore-sep">&middot;</span>}
+                <a href={`/e/${edStr}`}>#{edStr}</a>
+              </>
+            );
+          })
+        }
+        <span class="explore-sep">&middot;</span>
+        <a href="/archive">Back issues &amp; search &rarr;</a>
+      </span>
+    </div>
+
+    <div class="explore-row">
+      <span class="explore-label">Letters</span>
+      <span class="explore-links">
+        <a href="/letters">
+          Read correspondence ({publishedLetters.length}) &rarr;
+        </a>
+        <span class="explore-sep">&middot;</span>
+        <a href="mailto:letters@stubbornape.com">letters@stubbornape.com</a>
+      </span>
+    </div>
+
+    <div class="explore-row">
+      <span class="explore-label">Boards</span>
+      <span class="explore-links">
+        {
+          boards.map((board, idx) => {
+            const count = topics.filter((t) => t.data.area.id === board.id).length;
+            return (
+              <>
+                {idx > 0 && <span class="explore-sep">&middot;</span>}
+                <a href={`/b/${board.id}`}>
+                  {board.data.title} ({count})
+                </a>
+              </>
+            );
+          })
+        }
+      </span>
+    </div>
+
+    <div class="explore-row">
+      <span class="explore-label">Writers</span>
+      <span class="explore-links">
+        {
+          members.map((member, idx) => {
+            const count = topics.filter((t) => t.data.author.id === member.id).length;
+            return (
+              <>
+                {idx > 0 && <span class="explore-sep">&middot;</span>}
+                <a href={`/~${member.data.handle}`}>
+                  ~{member.data.handle}
+                  {count > 0 ? ` (${count})` : ''}
+                </a>
+              </>
+            );
+          })
+        }
+      </span>
+    </div>
+  </aside>
+</BaseLayout>

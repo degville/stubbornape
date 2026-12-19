@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackIssuesView from '../../components/BackIssuesView.astro';
+import { formatMonthLabel, getEditionMonths } from '../../utils/calendar';
+import { formatEdition } from '../../utils/poll';
+
+export async function getStaticPaths() {
+  const editions = await getCollection('editions');
+  const months = getEditionMonths(
+    editions.map((ed) => ({
+      edition: ed.data.edition,
+      editionStr: formatEdition(ed.data.edition),
+      title: ed.data.title,
+      deliveredAt: ed.data.deliveredAt,
+    }))
+  );
+
+  return months.map((ym) => ({
+    params: { ym },
+    props: { ym, monthLabel: formatMonthLabel(ym) },
+  }));
+}
+
+const { ym, monthLabel } = Astro.props;
+---
+
+<BaseLayout title={`Back Issues — ${monthLabel}`}>
+  <BackIssuesView anchorYm={ym} />
+</BaseLayout>

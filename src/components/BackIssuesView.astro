@@ -1,0 +1,625 @@
+---
+import { getCollection } from 'astro:content';
+import {
+  CALENDAR_WEEKDAYS,
+  buildArchiveCalendar,
+  formatMonthLabel,
+  getDefaultAnchorYm,
+  getEditionMonths,
+} from '../utils/calendar';
+import { TAG_IDS } from '../data/tags';
+import { formatEdition } from '../utils/poll';
+
+interface Props {
+  anchorYm?: string;
+}
+
+const boards = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const members = await getCollection('members');
+const topics = (await getCollection('topics')).sort((a, b) => b.data.msgId - a.data.msgId);
+const editions = (await getCollection('editions')).sort((a, b) => b.data.edition - a.data.edition);
+
+const calendarEditions = editions.map((ed) => ({
+  edition: ed.data.edition,
+  editionStr: formatEdition(ed.data.edition),
+  title: ed.data.title,
+  strap: (ed.body ?? '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/`([^`]+)`/g, '$1'),
+  deliveredAt: ed.data.deliveredAt,
+  topicCount: topics.filter((t) => t.data.edition === ed.data.edition).length,
+}));
+
+const defaultYm = getDefaultAnchorYm(calendarEditions);
+const resolvedYm = Astro.props.anchorYm ?? defaultYm;
+const activeMonthLabel = formatMonthLabel(resolvedYm);
+const calendarMonths = buildArchiveCalendar(calendarEditions, resolvedYm);
+
+const monthEditions = calendarEditions.filter((ed) =>
+  ed.deliveredAt.startsWith(resolvedYm)
+);
+
+const editionMonthsAsc = getEditionMonths(calendarEditions).slice().reverse();
+const curIdx = editionMonthsAsc.indexOf(resolvedYm);
+const prevArchiveYm = curIdx > 0 ? editionMonthsAsc[curIdx - 1] : null;
+const nextArchiveYm =
+  curIdx !== -1 && curIdx < editionMonthsAsc.length - 1
+    ? editionMonthsAsc[curIdx + 1]
+    : null;
+
+const latestDeliveredIso = calendarEditions.reduce(
+  (max, ed) => (ed.deliveredAt > max ? ed.deliveredAt : max),
+  ''
+);
+const todayIso = new Date().toISOString().slice(0, 10);
+
+const activeTags = TAG_IDS.filter((tag) =>
+  topics.some((t) => (t.data.tags ?? []).includes(tag))
+);
+---
+
+<h1 class="article-title">Back Issues</h1>
+
+<section class="cal-strip" aria-label="Release calendar">
+  <div class="cal-head">
+    <div class="cal-head-left">
+      <span>Release Calendar</span>
+      <span class="cal-nav">
+        <button class="cal-nav-btn" id="cal-prev" type="button" aria-label="Previous month">
+          [&larr;]
+        </button>
+        <button class="cal-nav-btn" id="cal-next" type="button" aria-label="Next month">
+          [&rarr;]
+        </button>
+        <button
+          class="cal-nav-btn"
+          id="cal-reset"
+          type="button"
+          aria-label="Return to current month"
+          hidden={resolvedYm === defaultYm}
+        >
+          [now]
+        </button>
+      </span>
+    </div>
+    <span class="cal-legend">
+      <span class="cal-legend-item">
+        <span class="cal-swatch" aria-hidden="true">16</span> delivered
+      </span>
+      <span class="cal-legend-item">
+        <span class="cal-swatch cal-swatch--upcoming" aria-hidden="true">23</span> upcoming wed
+      </span>
+    </span>
+  </div>
+  <div class="cal-months" id="cal-months">
+    {
+      calendarMonths.map((month) => (
+        <div class:list={['cal-month', { 'cal-month--active': month.isCurrent }]}>
+          <div class="cal-title">
+            {month.isCurrent ? (
+              `[${month.label}]`
+            ) : (
+              <button
+                class="cal-title-btn"
+                type="button"
+                data-ym={month.ym}
+                title={`Jump to ${month.label}`}
+              >
+                {month.label}
+              </button>
+            )}
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            {CALENDAR_WEEKDAYS.map((wd) => (
+              <span>{wd}</span>
+            ))}
+          </div>
+          <div class="cal-days">
+            {month.cells.map((cell) =>
+              cell.day === null ? (
+                <span class="cal-day cal-day--empty" aria-hidden="true" />
+              ) : cell.edition ? (
+                <a
+                  class="cal-day cal-day--release"
+                  href={`/e/${cell.edition.editionStr}`}
+                  title={`Edition #${cell.edition.editionStr}: ${cell.edition.title} (${cell.iso})`}
+                  aria-label={`Edition #${cell.edition.editionStr}, ${cell.edition.title}, delivered ${cell.iso}`}
+                >
+                  {cell.day}
+                </a>
+              ) : cell.isUpcoming ? (
+                <span
+                  class="cal-day cal-day--upcoming"
+                  title={`Next Wednesday edition due (${cell.iso})`}
+                >
+                  {cell.day}
+                </span>
+              ) : (
+                <span class="cal-day">{cell.day}</span>
+              )
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  {
+    (prevArchiveYm || nextArchiveYm || resolvedYm !== defaultYm) && (
+      <div class="cal-foot">
+        <span>
+          {prevArchiveYm ? (
+            <a href={`/archive/${prevArchiveYm}`}>&larr; {formatMonthLabel(prevArchiveYm)}</a>
+          ) : (
+            <span class="ansi-muted">Earliest archived month</span>
+          )}
+        </span>
+        <span>
+          {resolvedYm !== defaultYm && <a href="/archive">Current month</a>}
+        </span>
+        <span>
+          {nextArchiveYm && (
+            <a href={`/archive/${nextArchiveYm}`}>{formatMonthLabel(nextArchiveYm)} &rarr;</a>
+          )}
+        </span>
+      </div>
+    )
+  }
+</section>
+
+<section aria-labelledby="editions">
+  <div class="section-header" style="margin-top: 1.5rem;">
+    <h2 id="editions">Editions &mdash; {activeMonthLabel}</h2>
+    <span class="section-note" id="editions-count">{monthEditions.length} delivered</span>
+  </div>
+  <div id="editions-body">
+    {
+      monthEditions.length > 0 ? (
+        <ul class="editions-ledger">
+          {monthEditions.map((ed) => (
+            <li class="edition-row">
+              <a class="board-code" href={`/e/${ed.editionStr}`}>
+                #{ed.editionStr}
+              </a>
+              <div class="edition-row-main">
+                <a class="edition-row-title" href={`/e/${ed.editionStr}`}>
+                  {ed.title}
+                </a>
+                {ed.strap && <p class="edition-row-strap">{ed.strap}</p>}
+              </div>
+              <span class="board-count">
+                {ed.deliveredAt} &middot; {ed.topicCount} posted
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="empty-state">No editions delivered in {activeMonthLabel}.</p>
+      )
+    }
+  </div>
+</section>
+
+<section aria-labelledby="search">
+  <div class="section-header">
+    <h2 id="search">Search All Issues</h2>
+    <span class="section-note" id="archive-count">{topics.length} posts indexed</span>
+  </div>
+
+  <div class="filter-bar" role="search" aria-label="Search all issues">
+    <input
+      class="filter-input"
+      id="filter-query"
+      type="search"
+      placeholder="Search titles, excerpts, or ~author... (press /)"
+      aria-label="Search all posts"
+    />
+    <select class="filter-select" id="filter-board" aria-label="Filter by board">
+      <option value="">All boards</option>
+      {boards.map((b) => <option value={b.id}>{b.data.title}</option>)}
+    </select>
+    <select class="filter-select" id="filter-tag" aria-label="Filter by tag">
+      <option value="">All tags</option>
+      {activeTags.map((tag) => <option value={tag}>#{tag}</option>)}
+    </select>
+  </div>
+
+  <p class="search-hint" id="search-hint">
+    Type a keyword or pick a board/tag to search across every past edition.
+  </p>
+  <ol class="topic-ledger" id="topic-ledger" hidden></ol>
+  <p class="empty-state" id="archive-empty" hidden>No posts match the current search.</p>
+</section>
+
+<section aria-labelledby="roster">
+  <div class="section-header">
+    <h2 id="roster">Writers</h2>
+    <span class="section-note">{members.length} contributors</span>
+  </div>
+  <ul class="roster-list">
+    {
+      members.map((member) => {
+        const count = topics.filter((t) => t.data.author.id === member.id).length;
+        return (
+          <li class="roster-row">
+            <div class="roster-who">
+              <a class="roster-handle" href={`/~${member.data.handle}`}>
+                ~{member.data.handle}
+              </a>
+              <span>{member.data.name}</span>
+              <span class="roster-role">&mdash; {member.data.role}</span>
+            </div>
+            <span class="roster-role">
+              {count} posted &middot; joined {member.data.joined}
+            </span>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<script
+  type="application/json"
+  id="cal-data"
+  set:html={JSON.stringify({
+    editions: calendarEditions,
+    defaultYm,
+    initialYm: resolvedYm,
+    latestDeliveredIso,
+    todayIso,
+  })}
+/>
+
+<script is:inline>
+  (function () {
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* --- Interactive 3-month Release Calendar --- */
+    const calDataEl = document.getElementById('cal-data');
+    const calMonthsEl = document.getElementById('cal-months');
+    const calPrevBtn = document.getElementById('cal-prev');
+    const calNextBtn = document.getElementById('cal-next');
+    const calResetBtn = document.getElementById('cal-reset');
+    const editionsHeadingEl = document.getElementById('editions');
+    const editionsCountEl = document.getElementById('editions-count');
+    const editionsBodyEl = document.getElementById('editions-body');
+
+    if (calDataEl && calMonthsEl && editionsHeadingEl && editionsCountEl && editionsBodyEl) {
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December',
+      ];
+      const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+      const data = JSON.parse(calDataEl.textContent || '{}');
+      const allEditions = Array.isArray(data.editions) ? data.editions : [];
+      const defaultYm = data.defaultYm;
+      const latestDeliveredIso = data.latestDeliveredIso || '';
+      const todayIso = data.todayIso || '';
+      let activeYm = data.initialYm || defaultYm;
+
+      const byDate = new Map();
+      allEditions.forEach(function (ed) {
+        if (!byDate.has(ed.deliveredAt)) byDate.set(ed.deliveredAt, ed);
+      });
+
+      function shiftYm(ym, delta) {
+        const parts = ym.split('-');
+        const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1 + delta, 1));
+        return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0');
+      }
+
+      function labelForYm(ym) {
+        const parts = ym.split('-');
+        return (MONTH_NAMES[Number(parts[1]) - 1] || parts[1]) + ' ' + parts[0];
+      }
+
+      function buildMonth(ym, isCurrent) {
+        const parts = ym.split('-');
+        const y = Number(parts[0]);
+        const m = Number(parts[1]) - 1;
+        const first = new Date(Date.UTC(y, m, 1));
+        const daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+        const leading = (first.getUTCDay() + 6) % 7;
+        const cells = [];
+        for (let i = 0; i < leading; i++) cells.push({ day: null });
+        let upcomingCount = 0;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const iso = ym + '-' + String(d).padStart(2, '0');
+          const edition = byDate.get(iso) || null;
+          const utcDay = new Date(Date.UTC(y, m, d)).getUTCDay();
+          const isUpcoming =
+            !edition &&
+            utcDay === 3 &&
+            iso >= todayIso &&
+            (!latestDeliveredIso || iso > latestDeliveredIso);
+          if (isUpcoming) upcomingCount++;
+          cells.push({ day: d, iso: iso, edition: edition, isUpcoming: isUpcoming });
+        }
+        while (cells.length % 7 !== 0) cells.push({ day: null });
+        return {
+          ym: ym,
+          label: labelForYm(ym),
+          isCurrent: isCurrent,
+          cells: cells,
+          upcomingCount: upcomingCount,
+        };
+      }
+
+      function renderCalendar(centerYm) {
+        activeYm = centerYm;
+        const months = [-1, 0, 1].map(function (offset) {
+          return buildMonth(shiftYm(centerYm, offset), offset === 0);
+        });
+
+        calMonthsEl.innerHTML = months
+          .map(function (month) {
+            const titleHtml = month.isCurrent
+              ? '[' + esc(month.label) + ']'
+              : '<button class="cal-title-btn" type="button" data-ym="' +
+                esc(month.ym) +
+                '" title="Jump to ' +
+                esc(month.label) +
+                '">' +
+                esc(month.label) +
+                '</button>';
+
+            const weekdaysHtml = WEEKDAYS.map(function (wd) {
+              return '<span>' + wd + '</span>';
+            }).join('');
+
+            const daysHtml = month.cells
+              .map(function (cell) {
+                if (cell.day === null) {
+                  return '<span class="cal-day cal-day--empty" aria-hidden="true"></span>';
+                }
+                if (cell.edition) {
+                  return (
+                    '<a class="cal-day cal-day--release" href="/e/' +
+                    esc(cell.edition.editionStr) +
+                    '" title="Edition #' +
+                    esc(cell.edition.editionStr) +
+                    ': ' +
+                    esc(cell.edition.title) +
+                    ' (' +
+                    esc(cell.iso) +
+                    ')" aria-label="Edition #' +
+                    esc(cell.edition.editionStr) +
+                    ', ' +
+                    esc(cell.edition.title) +
+                    ', delivered ' +
+                    esc(cell.iso) +
+                    '">' +
+                    cell.day +
+                    '</a>'
+                  );
+                }
+                if (cell.isUpcoming) {
+                  return (
+                    '<span class="cal-day cal-day--upcoming" title="Next Wednesday edition due (' +
+                    esc(cell.iso) +
+                    ')">' +
+                    cell.day +
+                    '</span>'
+                  );
+                }
+                return '<span class="cal-day">' + cell.day + '</span>';
+              })
+              .join('');
+
+            return (
+              '<div class="cal-month' +
+              (month.isCurrent ? ' cal-month--active' : '') +
+              '">' +
+              '<div class="cal-title">' + titleHtml + '</div>' +
+              '<div class="cal-weekdays" aria-hidden="true">' + weekdaysHtml + '</div>' +
+              '<div class="cal-days">' + daysHtml + '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        const activeMonth = months[1];
+        const matchingEditions = allEditions.filter(function (ed) {
+          return ed.deliveredAt.startsWith(centerYm);
+        });
+
+        editionsHeadingEl.innerHTML = 'Editions &mdash; ' + esc(activeMonth.label);
+
+        if (matchingEditions.length > 0) {
+          editionsCountEl.textContent = matchingEditions.length + ' delivered';
+          editionsBodyEl.innerHTML =
+            '<ul class="editions-ledger">' +
+            matchingEditions
+              .map(function (ed) {
+                const strapHtml = ed.strap
+                  ? '<p class="edition-row-strap">' + esc(ed.strap) + '</p>'
+                  : '';
+                return (
+                  '<li class="edition-row">' +
+                  '<a class="board-code" href="/e/' + esc(ed.editionStr) + '">#' + esc(ed.editionStr) + '</a>' +
+                  '<div class="edition-row-main">' +
+                  '<a class="edition-row-title" href="/e/' + esc(ed.editionStr) + '">' + esc(ed.title) + '</a>' +
+                  strapHtml +
+                  '</div>' +
+                  '<span class="board-count">' + esc(ed.deliveredAt) + ' &middot; ' + ed.topicCount + ' posted</span>' +
+                  '</li>'
+                );
+              })
+              .join('') +
+            '</ul>';
+        } else if (centerYm > defaultYm) {
+          editionsCountEl.textContent = activeMonth.upcomingCount + ' upcoming wednesdays';
+          editionsBodyEl.innerHTML =
+            '<p class="empty-state">Upcoming month &mdash; scheduled for every Wednesday (' +
+            activeMonth.upcomingCount +
+            ' Wednesdays in ' +
+            esc(activeMonth.label) +
+            ').</p>';
+        } else {
+          editionsCountEl.textContent = '0 delivered';
+          editionsBodyEl.innerHTML =
+            '<p class="empty-state">No editions delivered in ' + esc(activeMonth.label) + '.</p>';
+        }
+
+        if (calResetBtn) {
+          calResetBtn.hidden = centerYm === defaultYm;
+        }
+      }
+
+      calPrevBtn?.addEventListener('click', function () {
+        renderCalendar(shiftYm(activeYm, -1));
+      });
+      calNextBtn?.addEventListener('click', function () {
+        renderCalendar(shiftYm(activeYm, 1));
+      });
+      calResetBtn?.addEventListener('click', function () {
+        renderCalendar(defaultYm);
+      });
+      calMonthsEl.addEventListener('click', function (e) {
+        const btn = e.target && e.target.closest ? e.target.closest('.cal-title-btn') : null;
+        if (!btn) return;
+        const targetYm = btn.getAttribute('data-ym');
+        if (targetYm) renderCalendar(targetYm);
+      });
+    }
+
+    /* --- Global Search --- */
+    const queryInput = document.getElementById('filter-query');
+    const boardSelect = document.getElementById('filter-board');
+    const tagSelect = document.getElementById('filter-tag');
+    const ledgerEl = document.getElementById('topic-ledger');
+    const countEl = document.getElementById('archive-count');
+    const hintEl = document.getElementById('search-hint');
+    const emptyEl = document.getElementById('archive-empty');
+
+    let indexPromise = null;
+    let cachedItems = null;
+
+    function loadIndex() {
+      if (cachedItems) return Promise.resolve(cachedItems);
+      if (!indexPromise) {
+        indexPromise = fetch('/search.json')
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function (items) {
+            cachedItems = Array.isArray(items) ? items : [];
+            return cachedItems;
+          });
+      }
+      return indexPromise;
+    }
+
+    function renderRows(items) {
+      if (!ledgerEl) return;
+      ledgerEl.innerHTML = items
+        .map(function (item) {
+          const edLink = item.editionStr
+            ? '<a href="/e/' + esc(item.editionStr) + '">ed. #' + esc(item.editionStr) + '</a>'
+            : '';
+          const excerptHtml = item.excerpt
+            ? '<p class="ledger-excerpt">' + esc(item.excerpt) + '</p>'
+            : '';
+          return (
+            '<li class="ledger-row">' +
+            '<span class="ledger-id">#' + esc(item.msgStr) + '</span>' +
+            '<div class="ledger-main">' +
+            '<a class="ledger-title" href="/t/' + esc(item.msgStr) + '">' + esc(item.title) + '</a>' +
+            excerptHtml +
+            '<div class="ledger-meta">' +
+            '<a href="/b/' + esc(item.boardId) + '">' + esc(item.boardTitle) + '</a>' +
+            '<a href="/~' + esc(item.handle) + '">~' + esc(item.handle) + '</a>' +
+            '<span>posted <time datetime="' + esc(item.publishedAt) + '">' + esc(item.publishedAt) + '</time></span>' +
+            '<span>' + esc(item.readTime) + '</span>' +
+            edLink +
+            '</div></div>' +
+            '<div class="ledger-aside"><a class="status-tag" href="/tag/' +
+            esc(item.primaryTag || 'dispatch') +
+            '">[' +
+            esc(item.primaryTag || 'dispatch') +
+            ']</a></div>' +
+            '</li>'
+          );
+        })
+        .join('');
+    }
+
+    function applySearch() {
+      const q = (queryInput && queryInput.value ? queryInput.value : '').trim().toLowerCase();
+      const board = boardSelect ? boardSelect.value : '';
+      const tag = tagSelect ? tagSelect.value : '';
+      const active = Boolean(q || board || tag);
+
+      if (!active) {
+        if (ledgerEl) {
+          ledgerEl.hidden = true;
+          ledgerEl.innerHTML = '';
+        }
+        if (hintEl) hintEl.hidden = false;
+        if (emptyEl) emptyEl.hidden = true;
+        if (countEl && cachedItems) {
+          countEl.textContent = cachedItems.length + ' posts indexed';
+        }
+        return;
+      }
+
+      if (hintEl) hintEl.hidden = true;
+      loadIndex().then(function (items) {
+        const matches = items.filter(function (item) {
+          const matchQ = !q || item.searchBlob.includes(q);
+          const matchBoard = !board || item.boardId === board;
+          const matchTag = !tag || (Array.isArray(item.tags) && item.tags.includes(tag));
+          return matchQ && matchBoard && matchTag;
+        });
+        if (countEl) {
+          countEl.textContent = matches.length + ' of ' + items.length + ' shown';
+        }
+        if (ledgerEl) {
+          if (matches.length > 0) {
+            renderRows(matches);
+            ledgerEl.hidden = false;
+          } else {
+            ledgerEl.hidden = true;
+            ledgerEl.innerHTML = '';
+          }
+        }
+        if (emptyEl) emptyEl.hidden = matches.length > 0;
+      });
+    }
+
+    queryInput?.addEventListener('input', applySearch);
+    boardSelect?.addEventListener('change', applySearch);
+    tagSelect?.addEventListener('change', applySearch);
+
+    document.addEventListener('keydown', function (e) {
+      if (
+        e.key === '/' &&
+        document.activeElement &&
+        !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)
+      ) {
+        e.preventDefault();
+        queryInput?.focus();
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get('q');
+    const initialTag = params.get('tag');
+    if (initialQ && queryInput) {
+      queryInput.value = initialQ;
+    }
+    if (initialTag && tagSelect) {
+      tagSelect.value = initialTag;
+    }
+    if (initialQ || initialTag) {
+      applySearch();
+    }
+  })();
+</script>

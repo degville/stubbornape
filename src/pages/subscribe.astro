@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SubscribeForm from '../components/SubscribeForm.astro';
+import { NODE_NAME, NEWSLETTER_MAILTO, formatEdition } from '../utils/poll';
+
+const editions = (await getCollection('editions')).sort((a, b) => b.data.edition - a.data.edition);
+const latestEdition = editions[0];
+const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : null;
+---
+
+<BaseLayout
+  title="Subscribe"
+  description={`Every Wednesday at 02:00 UTC, the complete ${NODE_NAME} edition in plain text. Nothing in between. No tracking.`}
+>
+  <article class="reading-column">
+    <h1 class="article-title">Subscribe</h1>
+
+    <div class="msg-header msg-header--wide">
+      <div class="msg-header-row">
+        <span class="msg-label">CADENCE :</span>
+        <span>Every Wednesday, 02:00 UTC</span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">FORMAT :</span>
+        <span>Complete plain-text edition</span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">TRACKING :</span>
+        <span>None (no pixels, no click trackers)</span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">DELIVERY :</span>
+        <span>Email or RSS</span>
+      </div>
+    </div>
+
+    <aside
+      class="subscribe-banner"
+      id="subscribe-banner"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></aside>
+
+    <div class="prose">
+      <h2>What arrives</h2>
+      <p>
+        Once a week, on Wednesday at 02:00 UTC, the complete edition of {NODE_NAME} arrives as clean
+        UTF-8 plain text: every piece from that issue in full, nothing cut short, and nothing sent in
+        between editions.
+        {latestEdStr && (
+          <>
+            {' '}You can read{' '}
+            <a href={`/e/${latestEdStr}.txt`}>Edition #{latestEdStr} as plain .txt</a> to see
+            exactly what lands in your inbox.
+          </>
+        )}
+        {' '}Replying to any Wednesday email goes straight to{' '}
+        <a href="mailto:letters@stubbornape.com">letters@stubbornape.com</a> for the{' '}
+        <a href="/letters">Letters</a> column.
+      </p>
+
+      <h2>What your email is used for</h2>
+      <p>
+        Nothing beyond delivering Wednesday&rsquo;s mail run. Addresses are never sold, shared, or
+        added to any other list. Messages carry no open-tracking pixels, no wrapped links, and no
+        third-party analytics. Every edition includes a plain one-click unsubscribe link, or you can
+        write to <a href={`mailto:${NEWSLETTER_MAILTO}`}>{NEWSLETTER_MAILTO}</a> to be removed
+        immediately.
+      </p>
+    </div>
+
+    <section class="subscribe-box" aria-labelledby="join-heading">
+      <h2 class="subscribe-box-title" id="join-heading">Join the Wednesday mail run</h2>
+      <SubscribeForm idPrefix="page" />
+    </section>
+
+    <div class="prose">
+      <h2>Prefer a feed reader?</h2>
+      <p>
+        Every post is published simultaneously to our full-text{' '}
+        <a href="/rss.xml">main RSS feed</a>, with individual per-tag feeds listed on the{' '}
+        <a href="/boards">Boards</a> directory. No email address required.
+      </p>
+    </div>
+
+    <nav class="serial-nav" aria-label="Subscribe navigation">
+      <a href="/">&larr; Front Page</a>
+      {latestEdStr && <a href={`/e/${latestEdStr}`}>Latest Edition</a>}
+      <a href="/archive">Back Issues</a>
+      <a href="/colophon">Colophon</a>
+    </nav>
+  </article>
+
+  <script is:inline>
+    (function () {
+      var banner = document.getElementById('subscribe-banner');
+      if (!banner) return;
+      var params = new URLSearchParams(window.location.search);
+      var msg = '';
+      if (params.has('subscribed')) {
+        banner.classList.add('subscribe-banner--pending');
+        msg = 'Check your inbox for the confirmation link to complete your subscription.';
+      } else if (params.has('confirmed')) {
+        banner.classList.add('subscribe-banner--confirmed');
+        msg = "Confirmed — you're on the list for Wednesday's 02:00 UTC edition.";
+      }
+      if (!msg) return;
+      var tag = document.createElement('span');
+      tag.className = 'subscribe-banner-tag';
+      tag.textContent = '[MAIL RUN]';
+      banner.appendChild(tag);
+      banner.appendChild(document.createTextNode(msg));
+      banner.hidden = false;
+    })();
+  </script>
+</BaseLayout>

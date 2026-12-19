@@ -1,0 +1,94 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPrimaryTag } from '../data/tags';
+import { formatMsgId, getExcerpt, getReadingTime } from '../utils/poll';
+
+export async function getStaticPaths() {
+  const members = await getCollection('members');
+  return members.map((member) => ({
+    params: { handle: member.data.handle },
+    props: { member },
+  }));
+}
+
+const { member } = Astro.props;
+const { Content } = await render(member);
+const topics = (await getCollection('topics'))
+  .filter((t) => t.data.author.id === member.id)
+  .sort((a, b) => b.data.msgId - a.data.msgId);
+---
+
+<BaseLayout title={`~${member.data.handle} (.plan)`}>
+  <div class="reading-column">
+    <h1 class="article-title">~{member.data.handle}</h1>
+    <div class="msg-header">
+      <div class="msg-header-row">
+        <span class="msg-label">NAME :</span>
+        <span>{member.data.name}</span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">ROLE :</span>
+        <span>{member.data.role}</span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">JOINED :</span>
+        <span>{member.data.joined}</span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">TOPICS :</span>
+        <span>{topics.length}</span>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top: 0;">
+      <h2>.plan</h2>
+    </div>
+    <div class="prose">
+      <Content />
+    </div>
+
+    <div class="sig-block">{`--\n${member.data.sig.trim()}`}</div>
+
+    <div class="section-header">
+      <h2>Posted by ~{member.data.handle}</h2>
+      <span class="section-note">{topics.length} posted</span>
+    </div>
+    <ol class="topic-ledger">
+      {
+        topics.map((topic) => {
+          const msgStr = formatMsgId(topic.data.msgId);
+          const excerpt = getExcerpt(topic.data.excerpt, topic.body);
+          const readTime = getReadingTime(topic.body);
+          return (
+            <li class="ledger-row">
+              <span class="ledger-id">#{msgStr}</span>
+              <div class="ledger-main">
+                <a class="ledger-title" href={`/t/${msgStr}`}>
+                  {topic.data.title}
+                </a>
+                {excerpt && <p class="ledger-excerpt">{excerpt}</p>}
+                <div class="ledger-meta">
+                  <a href={`/b/${topic.data.area.id}`}>{topic.data.area.id}</a>
+                  <span>
+                    posted <time datetime={topic.data.publishedAt}>{topic.data.publishedAt}</time>
+                  </span>
+                  <span>{readTime}</span>
+                </div>
+              </div>
+              <div class="ledger-aside">
+                <a class="status-tag" href={`/tag/${getPrimaryTag(topic.data.tags)}`}>
+                  [{getPrimaryTag(topic.data.tags)}]
+                </a>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <nav class="serial-nav" aria-label="Profile navigation">
+      <a href="/">&larr; Back to Lobby</a>
+    </nav>
+  </div>
+</BaseLayout>

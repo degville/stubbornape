@@ -1,0 +1,72 @@
+# Design Document: Stubborn Ape (`stubbornape.com`)
+
+## 1. Core Concept
+
+A small, invite-only static publication (`stubborn ape // craft, tools & culture`) that pairs the **calm, batched, human-scaled culture** of late-1980s/1990s BBSes (specifically The WELL) and **FidoNet** with **modern readability, accessibility, and newspaper broadsheet structure**.
+
+Everyone can read. Only contributors with commit access to the repository can publish. There are no user accounts, no live comment boxes, no algorithms, and no tracking.
+
+---
+
+## 2. Meaningful Constraints vs. Artificial Limitations
+
+Every constraint we keep should **actively improve writing, reading, or community**—never exist purely to make the site harder to use for nostalgia's sake.
+
+### Keep (Beneficial Constraints)
+1. **Batching Over Streaming (Wednesday Editions)**
+   - The site rebuilds and publishes once a week (**Wednesday at 02:00 UTC**), with nothing modified in between drops.
+   - *Benefit*: Removes the pressure of real-time publishing and compulsive refreshing. What's there is there—delivered as a finite edition you can finish reading.
+2. **Curated Membership (Git as Roster)**
+   - Only repository contributors publish (`graham`, `shane`, `andreia`), using Unix `~handle (Full Name)` identity across the site.
+   - *Benefit*: High signal, real accountability, and zero account/moderation overhead.
+3. **Visible Imperfection & Revision**
+   - Topics carry plain status markers (`[essay]`, `[dispatch]`, `[rough]`, `[fragment]`, `[reply]`, `[errata]`) and dated addenda.
+   - *Benefit*: Lowers the bar to sharing honest, unfinished human thinking in public.
+4. **Slow Correspondence (`/letters`)**
+   - Instead of reflexive live comments, readers write to `letters@stubbornape.com`. Letters sit queued in Git without `publishedAt` until an editor sets `publishedAt` (with an optional selective reply) for a Wednesday edition sync.
+   - *Benefit*: Thoughtful newsprint correspondence without comment-box noise.
+5. **No Attention Traps**
+   - No infinite scroll, no analytics, no popups, no engagement metrics, no algorithmic "recommended" feeds.
+
+### Avoid (Artificial Limitations)
+- **No cramped monospace-only prose**: Use monospace for the *BBS identity layer* (masthead, metadata headers, message IDs, timestamps, `.sig` blocks, calendar, hairline rules). Use comfortable proportional typography (warm serif default, plus Sans/Mono toggles) for long-form reading.
+- **No artificially narrow everything**: Keep long-form prose at an ergonomically optimal `~65ch` measure, while letting broadsheet spreads, board scan tables, and the 3-month archive calendar breathe across `.shell` (`54rem`).
+- **No blind clicking**: Show short excerpts, reading times, and clear metadata in topic lists so readers can browse effortlessly.
+- **No illegible image filters**: Technical screenshots render crisp and full-colour inside `1px` archival plate frames (`FIG. 042.01`), paired with dashed monospace captions and left-gutter links rather than destructive dithering.
+
+---
+
+## 3. UI & Visual Language
+
+- **Card-Free Web 1.0 Layout**: Zero shaded cards, rounded panels, or pill boxes. Structure comes from open typography, whitespace, dashed rules, and `8< - - -` tear-off scissors framing the active edition.
+- **Dual House Marks**:
+  - **Stubborn Ape** (`d(\o o/)b`) anchors the masthead alongside `stubborn ape // craft, tools & culture`, `"new post every wednesday - nothing in between"`, and `"next edition arrives wed ..."`. The matching sideways brow **`>8|`** serves as both the `16×16` browser-tab favicon and a quiet inline end-of-story tombstone tucked after the final sentence of article prose.
+  - **Night Owl** (`(o,o)`) is preserved as a house emblem on the newsprint `/letters` page and for `art: editorial` / `art: owl` posts.
+- **Broadsheet Front-Page Edition (`/`)**: Opens with a uniform amber `░` block bar, dateline folio, and editor's note above a height-balanced two-column spread: 1 Lead story (with Unicode half-block drop cap and right-floated 3-line ASCII woodcut) paired with up to 2 companion dispatches separated by a `· · ·` dinkus, plus a 4-row `Explore` strip (`Editions`, `Letters`, `Boards`, `Writers`) below the bottom scissors.
+- **Archive Without Infinite Scroll (`/archive`)**: Centered interactive 3-month `cal` calendar (`Prev | [Current] | Next`) showing delivered amber dates and upcoming cyan Wednesdays, scoping the Editions ledger strictly to the selected middle month, paired with lazy static `/search.json` global search.
+- **Boards Directory & Curated Tags (`/boards`, `/tag/[tag]`)**: Double-bordered ANSI directory header and latest-3-posts terminal scan blocks across the three boards (**`craft`**, **`tools`**, **`culture`**), plus a schema-enforced curated subject tag index (`/tag/[tag]`) with per-tag RSS feeds (`/tag/[tag]/rss.xml`). Keep tags off the Front Page broadsheet.
+- **Archival Figure Plates & Pull Quotes (`/t/[id]`)**: Plain Markdown images optimize to WebP and automatically wrap into text-width `<figure class="plate">` frames with clickable left-gutter `FIG. XXX.YY` (edition.image) labels linking to the full-size image, dashed caption dividers, and `[FIG. XXX.YY: ...]` parity in `/raw/<id>.txt`, `/e/<edition>.txt`, and `/rss.xml`. Sparing `> [!pull]` pull quotes share the same left-gutter geometry with an opening half-block `“`, inline tucked `”`, and ASCII-ruled parity in raw text and RSS.
+- **Unified Curated Tags**: Replaces a separate status field with schema-enforced `tags` covering both form (`essay`, `dispatch`, `oped`, `interview`, `reply`) and subject (`music`, `small-web`, `bbs`, `terminal`, `writing`, `games`, `linux`, `hardware`). `tags[0]` acts as the green lead badge on the Front Page and ledgers, while all other tags stay off the Front Page.
+- **Optional Review Verdict (`verdict:`)**: Reviews may include an optional Verdict block (`pass` `[░   ]`, `mixed` `[▒▒  ]`, `recommended` `[▓▓▓ ]`, `essential` `[████]`, plus an optional one-line `note`) cleanly at the end of `/t/[id]` above the author `.sig`, on complete editions, and in `/raw/<id>.txt`, `/e/<edition>.txt`, and RSS—kept off the Front Page so readers finish the piece before the verdict.
+- **Fortune EOF Footer**: Static `%`-delimited `src/data/fortunes.txt` cookies served via `/fortunes.json` and rotated quietly above `[EOF · stubborn ape]`.
+
+---
+
+## 4. Information Architecture & Routes
+
+| Route | Purpose |
+| :--- | :--- |
+| `/` | **Front Page**: Single-screen two-column **Latest Edition** broadsheet + quiet 4-row **Explore** strip. |
+| `/latest` | **Latest Edition (Complete)**: Full-text readable copy of the latest edition (no `Read more`) with TOC and `/e/[edition].txt` link. |
+| `/e/[edition]` & `/e/[edition].txt` | **Complete Edition & Plain-Text Digest**: Full-text web edition (`#039`–`#042`) with `Prev / Next` navigation, plus a plain-text UTF-8 edition digest ready for newsletter delivery. |
+| `/archive` & `/archive/[ym]` | **Back Issues**: Interactive 3-month `cal` release calendar, monthly editions with straps, lazy `/search.json` search, and Writers roster. |
+| `/boards` | **Boards Directory**: Extreme BBS-styled message rooms showing the latest 3 dispatches per board. |
+| `/b/[board]` | **Board Ledger**: Board ASCII emblem, description, and all posted topics. |
+| `/tag/[tag]` & `/tag/[tag]/rss.xml` | **Tag Ledger & Feed**: Cross-board curated tag view (`#music`, `#small-web`, `#bbs`, etc.) and dedicated RSS 2.0 feed. |
+| `/t/[id]` | **Topic Reader**: FidoNet header ledger, drop cap, right-floated ASCII woodcut, `FIG. XXX.YY` image plates, optional verdict, `.sig`, letter tie-backs, and serial nav. |
+| `/letters` | **Letters to the Editor**: Newsprint correspondence column queued until published on Wednesday syncs. |
+| `/~[handle]` | **Member `.plan` Page**: Unix `finger`-inspired profile (`~graham`, `~shane`, `~andreia`) with `.plan`, `.sig`, and authored topics. |
+| `/raw/[id].txt` | **Plain-Text Endpoint**: Clean ASCII/UTF-8 text version of each topic. |
+| `/colophon` | **Colophon**: Node ethos, Wednesday schedule, and 88×31 ASCII badge grid. |
+| `/subscribe` | **Subscribe**: Weekly plain-text newsletter contract (Wednesday `02:00 UTC`, zero tracking), sample `.txt` link, and RSS alternative. |
+| `/rss.xml` | **RSS 2.0 Feed**: Full-text static XML feed updated on each Wednesday edition. |

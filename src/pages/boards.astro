@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TAG_IDS, getPrimaryTag } from '../data/tags';
+import { formatMsgId } from '../utils/poll';
+
+const boards = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const members = await getCollection('members');
+const topics = (await getCollection('topics')).sort((a, b) => b.data.msgId - a.data.msgId);
+
+const memberMap = new Map(members.map((m) => [m.id, m]));
+---
+
+<BaseLayout
+  title="Boards"
+  description="BBS-style boards directory with the latest three dispatches across craft, tools, and culture, plus cross-board subject tags."
+>
+  <h1 class="sr-only">Boards Directory</h1>
+
+  <header class="bbs-banner">
+    <div class="bbs-banner-main">
+      <span>STUBBORN APE :: BOARDS DIRECTORY</span>
+      <span class="bbs-banner-stat">
+        [{String(boards.length).padStart(2, '0')} ROOMS &middot; {String(topics.length).padStart(2, '0')} MSGS &middot; NODE 01]
+      </span>
+    </div>
+    <div class="bbs-banner-sub">
+      <span>SYSOP: <a href="/~graham">~graham</a></span>
+      <span>MAIL RUN: WED 02:00 UTC</span>
+      <span>PROTO: HTTP / RAW .TXT / RSS</span>
+    </div>
+  </header>
+
+  <section class="bbs-dir" aria-labelledby="dir-heading">
+    <p class="bbs-dir-intro" id="dir-heading">
+      Boards are standing topic rooms fed by weekly Wednesday editions.
+      Browse the latest three dispatches in each room below or enter a board for its full ledger.
+    </p>
+  </section>
+
+  <div class="bbs-rooms">
+    {
+      boards.map((board) => {
+        const boardTopics = topics.filter((t) => t.data.area.id === board.id);
+        const latestThree = boardTopics.slice(0, 3);
+        const countPad = String(boardTopics.length).padStart(2, '0');
+
+        return (
+          <section
+            class="bbs-board-block"
+            id={`board-${board.data.code}`}
+            aria-labelledby={`heading-${board.id}`}
+          >
+            <div class="bbs-board-bar">
+              <h2 class="bbs-board-bar-title" id={`heading-${board.id}`}>
+                <span class="ansi-muted">&boxdr;&horbar;</span> [{board.data.code}]{' '}
+                <a href={`/b/${board.id}`}>{board.data.title.toUpperCase()}</a>
+              </h2>
+              <span class="bbs-bar-rule" aria-hidden="true" />
+              <span class="bbs-board-bar-meta">
+                {countPad} MSGS <span class="ansi-muted">&horbar;&boxdl;</span>
+              </span>
+            </div>
+
+            <div class="bbs-board-intro">
+              <p class="bbs-board-summary">{board.data.description}</p>
+            </div>
+
+            <div class="bbs-scan-head" aria-hidden="true">
+              <span></span>
+              <span>MSG#</span>
+              <span>POSTED</span>
+              <span>BY</span>
+              <span>TAG</span>
+              <span>SUBJECT</span>
+            </div>
+
+            <ol class="bbs-scan-list">
+              {latestThree.map((topic) => {
+                const author = memberMap.get(topic.data.author.id);
+                const handle = author?.data.handle ?? topic.data.author.id;
+                const msgStr = formatMsgId(topic.data.msgId);
+                return (
+                  <li class="bbs-scan-row">
+                    <span class="bbs-ptr" aria-hidden="true">&gt;</span>
+                    <span class="bbs-msg-id">#{msgStr}</span>
+                    <time class="bbs-msg-date" datetime={topic.data.publishedAt}>
+                      {topic.data.publishedAt}
+                    </time>
+                    <a class="bbs-msg-author" href={`/~${handle}`}>
+                      ~{handle}
+                    </a>
+                    <a class="bbs-msg-status" href={`/tag/${getPrimaryTag(topic.data.tags)}`}>
+                      [{getPrimaryTag(topic.data.tags)}]
+                    </a>
+                    <a class="bbs-msg-subj" href={`/t/${msgStr}`}>
+                      {topic.data.title}
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+
+            <div class="bbs-prompt">
+              <span class="bbs-prompt-ps1">
+                node01:/b/{board.id}$ <a href={`/b/${board.id}`}>enter board &rarr;</a>
+              </span>
+              <span class="bbs-prompt-meta">
+                showing latest {latestThree.length} of {boardTopics.length}
+              </span>
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <section class="bbs-tags-index" aria-labelledby="tags-heading">
+    <div class="bbs-board-bar">
+      <h2 class="bbs-board-bar-title" id="tags-heading">
+        <span class="ansi-muted">&boxdr;&horbar;</span> TAGS
+      </h2>
+      <span class="bbs-bar-rule" aria-hidden="true" />
+      <span class="bbs-board-bar-meta">
+        CROSS-BOARD &middot; PER-TAG RSS{' '}
+        <span class="ansi-muted">&horbar;&boxdl;</span>
+      </span>
+    </div>
+    <p class="bbs-tags-note">
+      Curated tags cover both form (<em>essay</em>, <em>dispatch</em>, <em>oped</em>, <em>interview</em>, <em>reply</em>) and subject across <em>craft</em>, <em>tools</em>, and <em>culture</em>—each with its own ledger and RSS feed.
+    </p>
+    <div class="bbs-tags-list">
+      {
+        TAG_IDS.map((tag) => ({
+          tag,
+          count: topics.filter((t) => (t.data.tags ?? []).includes(tag)).length,
+        }))
+          .filter((entry) => entry.count > 0)
+          .map(({ tag, count }, idx) => (
+            <>
+              {idx > 0 && <span class="explore-sep">&middot;</span>}
+              <a class="tag-link" href={`/tag/${tag}`}>
+                #{tag} ({count})
+              </a>
+            </>
+          ))
+      }
+    </div>
+  </section>
+
+  <nav class="serial-nav" aria-label="Footer navigation">
+    <a href="/">&larr; Front Page</a>
+    <a href="/archive">Back Issues</a>
+    <a href="/letters">Letters</a>
+    <a href="/colophon">Colophon</a>
+  </nav>
+</BaseLayout>

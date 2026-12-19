@@ -1,0 +1,31 @@
+---
+import { injectProseArtHtml } from '../utils/asciiArt';
+import { injectHtmlDropCap } from '../utils/dropCap';
+import { enhanceHtmlFigures } from '../utils/figures';
+import { enhanceHtmlPullQuotes } from '../utils/pullQuotes';
+
+interface Props {
+  artHtml?: string;
+  edition?: number;
+  figureStart?: number;
+}
+
+const { artHtml, edition, figureStart } = Astro.props;
+const html = await Astro.slots.render('default');
+const withFigures = enhanceHtmlFigures(html, edition, figureStart ?? 0);
+const withPullQuotes = enhanceHtmlPullQuotes(withFigures);
+const withArt = artHtml ? injectProseArtHtml(withPullQuotes, artHtml, 38) : withPullQuotes;
+const withDropCap = injectHtmlDropCap(withArt);
+
+function injectEndMark(content: string): string {
+  const trimmed = content.trimEnd();
+  if (/<\/p>$/i.test(trimmed)) {
+    return trimmed.replace(/<\/p>$/i, '<span class="end-mark" aria-hidden="true">&gt;8|</span></p>');
+  }
+  return `${trimmed}<div class="end-mark end-mark--block" aria-hidden="true">&gt;8|</div>`;
+}
+
+const transformed = injectEndMark(withDropCap);
+---
+
+<div class="prose" set:html={transformed} />

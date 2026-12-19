@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditionComplete from '../../components/EditionComplete.astro';
+import SubscribeForm from '../../components/SubscribeForm.astro';
+import { formatEdition } from '../../utils/poll';
+
+export async function getStaticPaths() {
+  const editions = (await getCollection('editions')).sort((a, b) => a.data.edition - b.data.edition);
+  return editions.map((editionEntry, idx) => ({
+    params: { edition: formatEdition(editionEntry.data.edition) },
+    props: {
+      editionEntry,
+      prevEdition: idx > 0 ? editions[idx - 1] : null,
+      nextEdition: idx < editions.length - 1 ? editions[idx + 1] : null,
+    },
+  }));
+}
+
+const { editionEntry, prevEdition, nextEdition } = Astro.props;
+const members = await getCollection('members');
+const boards = (await getCollection('areas')).sort((a, b) => a.data.order - b.data.order);
+const editionTopics = (await getCollection('topics')).filter(
+  (t) => t.data.edition === editionEntry.data.edition
+);
+
+const editionStr = formatEdition(editionEntry.data.edition);
+---
+
+<BaseLayout
+  title={`Edition #${editionStr}: ${editionEntry.data.title}`}
+  description={`Edition #${editionStr} delivered ${editionEntry.data.deliveredAt}: ${editionEntry.data.title}.`}
+>
+  <EditionComplete
+    editionEntry={editionEntry}
+    topics={editionTopics}
+    members={members}
+    boards={boards}
+  />
+
+  <section class="subscribe-strip subscribe-strip--edition" aria-label="Weekly newsletter">
+    <p class="subscribe-strip-copy">
+      Complete plain-text edition every Wednesday at 02:00 UTC.{' '}
+      <a href="/subscribe">[Details &rarr;]</a>
+    </p>
+    <SubscribeForm idPrefix={`edition-${editionStr}`} compact />
+  </section>
+
+  <nav class="serial-nav" aria-label="Edition navigation">
+    <span>
+      {
+        prevEdition ? (
+          <a href={`/e/${formatEdition(prevEdition.data.edition)}`}>
+            &larr; Edition #{formatEdition(prevEdition.data.edition)}
+          </a>
+        ) : (
+          <span class="msg-label">First edition</span>
+        )
+      }
+    </span>
+    <a href={`/e/${editionStr}.txt`}>Plain .txt</a>
+    <a href="/">Front Page</a>
+    <a href="/archive">Back Issues</a>
+    <span>
+      {
+        nextEdition ? (
+          <a href={`/e/${formatEdition(nextEdition.data.edition)}`}>
+            Edition #{formatEdition(nextEdition.data.edition)} &rarr;
+          </a>
+        ) : (
+          <span class="msg-label">Latest edition</span>
+        )
+      }
+    </span>
+  </nav>
+</BaseLayout>
