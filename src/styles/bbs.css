@@ -1042,6 +1042,19 @@ a.status-tag:hover {
   letter-spacing: -0.01em;
 }
 
+.article-title--with-strap {
+  margin-bottom: 0.45rem;
+}
+
+.article-strap {
+  font-family: var(--font-prose);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.48;
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+}
+
 .msg-header {
   font-family: var(--font-mono);
   border-top: 1px dashed var(--border);

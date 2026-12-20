@@ -42,6 +42,7 @@ const topicLetters = allLetters
 const msgStr = formatMsgId(topic.data.msgId);
 const readTime = getReadingTime(topic.body);
 const articleExcerpt = getExcerpt(topic.data.excerpt, topic.body);
+const articleStrap = topic.data.excerpt?.trim() || '';
 const articleArt = getArticleArt(topic.id, topic.data.area.id, topic.data.art);
 const figureStart = getTopicFigureOffset(topic, allTopics);
 const handle = author?.data.handle ?? topic.data.author.id;
@@ -55,7 +56,10 @@ const sigParts = author ? `--\n${author.data.sig.trim()}`.split(sigToken) : [];
   ogType="article"
 >
   <article class="reading-column">
-    <h1 class="article-title">{topic.data.title}</h1>
+    <h1 class={articleStrap ? 'article-title article-title--with-strap' : 'article-title'}>
+      {topic.data.title}
+    </h1>
+    {articleStrap && <p class="article-strap">{articleStrap}</p>}
 
     <div class="msg-header">
       <div class="msg-header-row">
