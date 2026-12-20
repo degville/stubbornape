@@ -432,35 +432,6 @@ export function getStoryBreakArt(
   }
 }
 
-export function getBoardEmblem(boardId: string): string {
-  switch (boardId) {
-    case 'craft':
-      return [
-        `${sp('ansi-amber', '.------------.')}`,
-        `${sp('ansi-amber', '|')} ${sp('ansi-green', 'draft · make')} ${sp('ansi-amber', '|')}`,
-        `${sp('ansi-amber', "`------------'")}`,
-      ].join('\n');
-    case 'tools':
-      return [
-        `${sp('ansi-amber', '[o]')}${sp('ansi-cyan', '~~~/\\/\\~~~')}${sp('ansi-amber', '[o]')}`,
-        `${sp('ansi-amber', '|#|')}  ${sp('ansi-green', 'tools')}   ${sp('ansi-amber', '|#|')}`,
-        `${sp('ansi-muted', "`-'")} ${sp('ansi-magenta', 'utility ')} ${sp('ansi-muted', "`-'")}`,
-      ].join('\n');
-    case 'culture':
-      return [
-        `${sp('ansi-magenta', '\\_/')}   ${sp('ansi-amber', '[BOOKS]')}`,
-        `${sp('ansi-green', '(oo)')}   ${sp('ansi-amber', '|music|')}`,
-        `${sp('ansi-muted', '/  \\')}  ${sp('ansi-amber', '[PLAY_]')}`,
-      ].join('\n');
-    default:
-      return [
-        `${sp('ansi-amber', '.------------.')}`,
-        `${sp('ansi-amber', '|')} ${sp('ansi-green', '&gt;_ make -j')} ${sp('ansi-amber', '|')}`,
-        `${sp('ansi-amber', "`------------'")}`,
-      ].join('\n');
-  }
-}
-
 export interface Web1Badge {
   id: string;
   label: string;

@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPrimaryTag } from '../../data/tags';
-import { getBoardEmblem } from '../../utils/asciiArt';
 import { formatEdition, formatMsgId, getExcerpt, getReadingTime } from '../../utils/poll';
 
 export async function getStaticPaths() {
@@ -23,11 +22,8 @@ const topics = (await getCollection('topics'))
 ---
 
 <BaseLayout title={`Board: ${board.data.title}`} description={board.data.description}>
-  <div class="board-hero">
-    <pre class="board-emblem" aria-hidden="true" set:html={getBoardEmblem(board.id)} />
-    <h1 class="article-title">{board.data.title}</h1>
-  </div>
-  <div class="msg-header">
+  <h1 class="article-title"><span class="board-prompt" aria-hidden="true">&gt;</span> {board.data.title}</h1>
+  <div class="msg-header msg-header--no-top">
     <div class="msg-header-row">
       <span class="msg-label">BOARD :</span>
       <span>{board.data.code} &middot; {board.data.title}</span>

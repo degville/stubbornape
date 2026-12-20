@@ -1063,6 +1063,13 @@ a.board-code:hover {
   margin: 0 0 1.25rem;
 }
 
+.board-prompt {
+  font-family: var(--font-mono);
+  color: var(--ansi-amber);
+  font-weight: 700;
+  margin-right: 0.1ch;
+}
+
 .msg-header {
   font-family: var(--font-mono);
   border-top: 1px dashed var(--border);
@@ -1073,6 +1080,11 @@ a.board-code:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 0.3rem 1.5rem;
+}
+
+.msg-header--no-top {
+  border-top: none;
+  padding-top: 0;
 }
 
 .msg-header-row {
@@ -1401,27 +1413,7 @@ a.plate-code:hover {
   margin-bottom: 0.3rem;
 }
 
-/* Board Emblems, 88x31 Badges, & Article Stamps */
-.board-hero {
-  display: flex;
-  align-items: center;
-  gap: 1.15rem;
-  margin-bottom: 1.1rem;
-}
-
-.board-hero .article-title {
-  margin: 0;
-}
-
-.board-emblem {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  line-height: 1.22;
-  user-select: none;
-  flex-shrink: 0;
-}
-
+/* 88x31 Badges */
 .badge-strip {
   display: grid;
   grid-template-columns: repeat(3, max-content);
