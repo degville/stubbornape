@@ -1831,9 +1831,9 @@ a.plate-code:hover {
 /* Extreme BBS Aesthetic Boards Directory (/boards) */
 .bbs-banner {
   font-family: var(--font-mono);
-  border: 3px double var(--ansi-amber);
-  padding: 0.65rem 0.95rem;
-  margin: 0.9rem 0 1.35rem;
+  border-bottom: 1px dashed var(--border);
+  padding: 0.15rem 0 0.65rem;
+  margin: 0.6rem 0 1.25rem;
 }
 
 .bbs-banner-main {
