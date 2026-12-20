@@ -303,7 +303,7 @@ function formatBodyForFixedWidthHtml(txt) {
 
       if (trimmed === verdictRule && bodyLines[j + 2]?.trim() === verdictRule) {
         const verdictText = bodyLines[j + 1].trim();
-        const vm = /^VERDICT\s*:\s*(\[[^\]]+\]\s+\S+)([\s\S]*)$/.exec(verdictText);
+        const vm = /^VERDICT\s*:\s*(\S+)([\s\S]*)$/.exec(verdictText);
         if (vm) {
           out.push(
             `<p style="${FONT} margin: 18px 0; padding: 8px 0; border-top: 1px dashed ${MUTED}; border-bottom: 1px dashed ${MUTED}; white-space: pre-wrap;"><span style="color: ${MUTED};">VERDICT : </span><strong style="color: ${ACCENT};">${escapeHtml(vm[1])}</strong>${escapeHtml(vm[2])}</p>`

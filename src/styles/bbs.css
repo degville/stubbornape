@@ -1341,15 +1341,6 @@ a.plate-code:hover {
   letter-spacing: 0.04em;
 }
 
-.verdict-bracket {
-  color: var(--muted);
-}
-
-.verdict-blocks {
-  white-space: pre;
-  letter-spacing: 0.02em;
-}
-
 .verdict-rate {
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -1359,22 +1350,18 @@ a.plate-code:hover {
   color: var(--ink);
 }
 
-.verdict-line--amber .verdict-blocks,
 .verdict-line--amber .verdict-rate {
   color: var(--ansi-amber);
 }
 
-.verdict-line--green .verdict-blocks,
 .verdict-line--green .verdict-rate {
   color: var(--ansi-green);
 }
 
-.verdict-line--cyan .verdict-blocks,
 .verdict-line--cyan .verdict-rate {
   color: var(--ansi-cyan);
 }
 
-.verdict-line--coral .verdict-blocks,
 .verdict-line--coral .verdict-rate {
   color: var(--ansi-coral);
 }

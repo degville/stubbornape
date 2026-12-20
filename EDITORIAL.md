@@ -131,16 +131,16 @@ For reviews, add an optional **Verdict** tearline at the end of the post (kept o
 
 ```yaml
 verdict:
-  rating: "essential"   # "pass" | "mixed" | "recommended" | "essential"
+  rating: "essential"   # "skip" | "mixed" | "recommended" | "essential"
   note: "Local Markdown plus a live link graph—worth a permanent slot." # optional
 ```
 
-| `rating` | Rendered meter | Meaning |
+| `rating` | Rendered label | Meaning |
 | :--- | :--- | :--- |
-| `pass` | `[░   ] PASS` | Pass — skip (coral) |
-| `mixed` | `[▒▒  ] MIXED` | Mixed — interesting with caveats (cyan) |
-| `recommended` | `[▓▓▓ ] RECOMMENDED` | Recommended (green) |
-| `essential` | `[████] ESSENTIAL` | Essential (amber) |
+| `skip` | `SKIP` | Skip — not worth your time (coral) |
+| `mixed` | `MIXED` | Mixed — interesting with caveats (cyan) |
+| `recommended` | `RECOMMENDED` | Recommended (green) |
+| `essential` | `ESSENTIAL` | Essential (amber) |
 
 Renders cleanly at the end of the review above the author `.sig` on `/t/[id]` (and above the story footer on `/e/[edition]` and `/latest`), with matching `- - -` ASCII-ruled parity in `/raw/<id>.txt`, `/e/<edition>.txt`, and RSS ([src/utils/verdict.ts](src/utils/verdict.ts)).
 

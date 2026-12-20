@@ -18,7 +18,6 @@ const note = verdict?.note?.trim();
     >
       <span class="verdict-head">
         <span class="verdict-prefix">VERDICT :</span>
-        <span class="verdict-meter" aria-hidden="true"><span class="verdict-bracket">[</span><span class="verdict-blocks">{meta.meter}</span><span class="verdict-bracket">]</span></span>
         <span class="verdict-rate" title={meta.meaning}>{meta.label}</span>
       </span>
       {note && <span class="verdict-note">{note}</span>}
