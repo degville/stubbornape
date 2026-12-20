@@ -796,9 +796,10 @@ a:hover {
 .cal-swatch--upcoming,
 .cal-day--upcoming {
   background: transparent;
-  color: var(--ansi-cyan);
-  border: 1px dashed var(--ansi-cyan);
-  font-weight: 600;
+  color: var(--ansi-amber);
+  border: 1px solid transparent;
+  border-bottom-color: var(--ansi-amber);
+  font-weight: 400;
 }
 
 .cal-day--release:hover {
@@ -877,7 +878,14 @@ a.status-tag:hover {
 .board-code {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--muted);
+  font-weight: 700;
+  color: var(--ansi-amber);
+  text-decoration: none;
+}
+
+a.board-code:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .board-count {
@@ -1679,6 +1687,62 @@ a.plate-code:hover {
   color: var(--ink);
 }
 
+.letter-entry {
+  position: relative;
+}
+
+.letter-gutter {
+  position: absolute;
+  top: 0.08rem;
+  right: calc(100% + 1.15rem);
+  width: 8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.16rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.letter-gutter .letter-id {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.letter-gutter .letter-id:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.letter-gutter-ref {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.letter-gutter-branch {
+  color: var(--border-strong);
+  user-select: none;
+}
+
+.letter-gutter-ref a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.letter-gutter-ref a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.letter-kicker-id {
+  display: none;
+}
+
 .letter-kicker {
   display: flex;
   flex-wrap: wrap;
@@ -1725,9 +1789,8 @@ a.plate-code:hover {
 }
 
 .letter-reply {
-  margin: 1rem 0 0 1.25rem;
-  padding: 0.1rem 0 0.1rem 1rem;
-  border-left: 1px dashed var(--border-strong);
+  margin: 1rem 0 0 0.75rem;
+  padding: 0;
   font-family: var(--font-prose);
   font-size: 0.98rem;
   line-height: 1.65;
@@ -1743,11 +1806,25 @@ a.plate-code:hover {
 }
 
 .letter-reply-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 700;
   color: var(--ansi-amber);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.letter-reply-branch {
+  color: var(--border-strong);
+  font-weight: 400;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.letter-reply-body {
+  padding-left: 2.35rem;
 }
 
 .letter-invite {
@@ -2211,11 +2288,36 @@ a.bbs-msg-status:hover {
     font-size: 0.62rem;
     top: 0.14rem;
   }
+
+  .letter-gutter {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    align-items: baseline;
+    text-align: left;
+    margin-bottom: 0.15rem;
+  }
+
+  .letter-gutter-ref {
+    display: none;
+  }
+
+  .letter-kicker-id {
+    display: inline;
+  }
 }
 
 @media (max-width: 720px) {
   .shell {
     padding: 1.15rem 1rem 3.5rem;
+  }
+
+  .letter-reply {
+    margin-left: 0.25rem;
+  }
+
+  .letter-reply-body {
+    padding-left: 1.6rem;
   }
 
   .broadsheet-folio {

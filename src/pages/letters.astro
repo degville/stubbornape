@@ -75,20 +75,29 @@ const renderedLetters = await Promise.all(
                 </div>
               )}
               <article class="letter-entry" id={`letter-${letterStr}`}>
-                <div class="letter-kicker">
-                  <span class="letter-id">LETTER #{letterStr}</span>
+                <div class="letter-gutter">
+                  <a class="letter-id" href={`#letter-${letterStr}`}>MAIL #{letterStr}</a>
                   {referencedTopic && (
-                    <>
-                      <span>&middot;</span>
-                      <span>
-                        RE:{' '}
-                        <a href={`/t/${formatMsgId(referencedTopic.data.msgId)}`}>
-                          #{formatMsgId(referencedTopic.data.msgId)} &mdash; {referencedTopic.data.title}
-                        </a>
-                      </span>
-                    </>
+                    <span class="letter-gutter-ref">
+                      <span class="letter-gutter-branch" aria-hidden="true">&boxur;&horbar;&horbar;</span>{' '}
+                      <a href={`/t/${formatMsgId(referencedTopic.data.msgId)}`}>
+                        #{formatMsgId(referencedTopic.data.msgId)}
+                      </a>
+                    </span>
                   )}
                 </div>
+
+                {referencedTopic && (
+                  <div class="letter-kicker">
+                    <span>
+                      RE:{' '}
+                      <a href={`/t/${formatMsgId(referencedTopic.data.msgId)}`}>
+                        <span class="letter-kicker-id">#{formatMsgId(referencedTopic.data.msgId)} &mdash; </span>
+                        {referencedTopic.data.title}
+                      </a>
+                    </span>
+                  </div>
+                )}
 
                 <h2 class="letter-subject">{letter.data.subject}</h2>
 
@@ -104,19 +113,24 @@ const renderedLetters = await Promise.all(
                 {letter.data.reply && replyParagraphs.length > 0 && (
                   <aside class="letter-reply" aria-label="Editorial reply">
                     <div class="letter-reply-label">
-                      {replyMember ? (
-                        <>
-                          <a href={`/~${replyMember.data.handle}`}>~{replyMember.data.handle}</a> replies:
-                        </>
-                      ) : letter.data.reply.by === 'eds' ? (
-                        'Eds. reply:'
-                      ) : (
-                        `~${letter.data.reply.by} replies:`
-                      )}
+                      <span class="letter-reply-branch" aria-hidden="true">&boxur;&horbar;&horbar;</span>
+                      <span>
+                        {replyMember ? (
+                          <>
+                            <a href={`/~${replyMember.data.handle}`}>~{replyMember.data.handle}</a> replies:
+                          </>
+                        ) : letter.data.reply.by === 'eds' ? (
+                          'Eds. reply:'
+                        ) : (
+                          `~${letter.data.reply.by} replies:`
+                        )}
+                      </span>
                     </div>
-                    {replyParagraphs.map((para) => (
-                      <p>{para}</p>
-                    ))}
+                    <div class="letter-reply-body">
+                      {replyParagraphs.map((para) => (
+                        <p>{para}</p>
+                      ))}
+                    </div>
                   </aside>
                 )}
               </article>
