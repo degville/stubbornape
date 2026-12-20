@@ -15,21 +15,7 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
   title="Boards"
   description="BBS-style boards directory with the latest three dispatches across craft, tools, and culture, plus cross-board subject tags."
 >
-  <h1 class="sr-only">Boards directory</h1>
-
-  <header class="bbs-banner">
-    <div class="bbs-banner-main">
-      <span>STUBBORN APE :: BOARDS DIRECTORY</span>
-      <span class="bbs-banner-stat">
-        [{String(boards.length).padStart(2, '0')} ROOMS &middot; {String(topics.length).padStart(2, '0')} MSGS &middot; NODE 01]
-      </span>
-    </div>
-    <div class="bbs-banner-sub">
-      <span>SYSOP: <a href="/~graham">~graham</a></span>
-      <span>MAIL RUN: WED 02:00 UTC</span>
-      <span>PROTO: HTTP / RAW .TXT / RSS</span>
-    </div>
-  </header>
+  <h1 class="article-title">Boards</h1>
 
   <section class="bbs-dir" aria-labelledby="dir-heading">
     <p class="bbs-dir-intro" id="dir-heading">

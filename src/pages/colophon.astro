@@ -6,6 +6,7 @@ import { NODE_NAME, NODE_STRAP, formatEdition } from '../utils/poll';
 
 const editions = (await getCollection('editions')).sort((a, b) => b.data.edition - a.data.edition);
 const latestEdition = editions[0];
+const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : null;
 ---
 
 <BaseLayout
@@ -14,66 +15,149 @@ const latestEdition = editions[0];
 >
   <div class="reading-column">
     <h1 class="article-title">Colophon</h1>
-    <div class="prose">
-      <p>
+
+    <div class="msg-header msg-header--wide">
+      <div class="msg-header-row">
+        <span class="msg-label">NODE :</span>
+        <span>{NODE_NAME} // zone 1/node 1</span>
+      </div>
+      <div class="msg-header-row">
+        <span class="msg-label">SYSOP :</span>
+        <span><a href="/~graham">~graham</a></span>
+      </div>
+      {latestEdStr && (
+        <div class="msg-header-row">
+          <span class="msg-label">EDITION :</span>
+          <span><a href={`/e/${latestEdStr}`}>Packet #{latestEdStr}</a></span>
+        </div>
+      )}
+      <div class="msg-header-row">
+        <span class="msg-label">MAIL RUN :</span>
+        <span>Wednesdays, 02:00 UTC</span>
+      </div>
+      <div class="msg-header-row full-span">
+        <span class="msg-label">PROTO :</span>
+        <span>HTML / raw .txt / RSS / email</span>
+      </div>
+      <div class="msg-header-row full-span">
+        <span class="msg-label">LICENSE :</span>
+        <span>AGPL-3.0 (code) &middot; CC BY-NC-SA 4.0 (writing)</span>
+      </div>
+    </div>
+
+    <div class="sysinfo-doc">
+      <p class="sysinfo-lead">
         <strong>{NODE_NAME}</strong> (<em>{NODE_STRAP}</em>) is a small, static publication inspired
         by late-1980s bulletin board systems (like The WELL), FidoNet mail runs, and print
         newspapers—paired with modern readability and zero tracking.
       </p>
-      <h2>Meaningful constraints</h2>
-      <p>
-        <strong>Wednesday mail runs:</strong> New writing is compiled and delivered once a week every{' '}
-        <strong>Wednesday at 02:00 UTC</strong>. Nothing changes in between drops, removing the itch
-        to refresh a stream and letting each edition arrive as something you can finish reading.
-      </p>
-      <p>
-        <strong>Curated membership &amp; desks:</strong> Everyone may read, subscribe by{' '}
-        <a href="/subscribe">email</a> or <a href="/rss.xml">RSS</a>, or fetch plain-text posts at{' '}
-        <code>/raw/&lt;id&gt;.txt</code>{' '}
-        across our three <a href="/boards">boards</a> (<em>craft</em>, <em>tools</em>, and{' '}
-        <em>culture</em>), tied together by curated cross-board subject tags with their own{' '}
-        <code>/tag/&lt;tag&gt;/rss.xml</code> feeds. Only contributors with commit access to the
-        source repository can publish.
-      </p>
-      <p>
-        <strong>Letters to the editor:</strong> Instead of real-time comment threads, reader
-        correspondence sent to{' '}
-        <a href="mailto:letters@stubbornape.com">letters@stubbornape.com</a> is queued in Git and
-        printed selectively on our newsprint <a href="/letters">letters</a> page during Wednesday
-        edition syncs.
-      </p>
-      <h2>Reading &amp; parity</h2>
-      <p>
-        Monospace frames the BBS identity chrome—the stubborn ape masthead, FidoNet message ledgers,
-        left-gutter figure tags (<code>FIG. 042.01</code>), the three-month{' '}
-        <a href="/archive">back issues</a> release calendar, and footer cookies from{' '}
-        <code>fortunes.txt</code>—while body prose uses comfortable proportional typography (with
-        <code>[paper/terminal]</code> and <code>[serif/sans/mono]</code> switches in the
-        header) and static search across every back issue.
-      </p>
-      <p>
-        <strong>Current edition:</strong> Packet #{latestEdition ? formatEdition(latestEdition.data.edition) : '000'}.
-      </p>
-    </div>
 
-    <section class="colophon-badges" aria-labelledby="badges-heading">
-      <h2 id="badges-heading">Node badges (88&times;31, ASCII edition)</h2>
-      <div class="badge-strip">
-        {
-          WEB1_BADGES.map((badge) =>
-            badge.href ? (
-              <a class="badge-link" href={badge.href} aria-label={badge.label}>
-                <pre class="ascii-badge" aria-hidden="true" set:html={badge.html} />
-              </a>
-            ) : (
-              <span class="badge-link" title={badge.label}>
-                <pre class="ascii-badge" aria-label={badge.label} set:html={badge.html} />
-              </span>
+      <section class="sysinfo-section" aria-labelledby="constraints-heading">
+        <div class="bbs-board-bar">
+          <h2 class="bbs-board-bar-title" id="constraints-heading">
+            <span class="ansi-muted">&boxdr;&horbar;</span> [01]{' '}
+            <span class="sysinfo-bar-name">Meaningful constraints</span>
+          </h2>
+          <span class="bbs-bar-rule" aria-hidden="true" />
+          <span class="bbs-board-bar-meta">
+            SYSTEM.INFO <span class="ansi-muted">&horbar;&boxdl;</span>
+          </span>
+        </div>
+        <dl class="sysinfo-list">
+          <div class="sysinfo-item">
+            <dt>Wednesday mail runs</dt>
+            <dd>
+              New writing is compiled and delivered once a week every{' '}
+              <strong>Wednesday at 02:00 UTC</strong>. Nothing changes in between drops, removing
+              the itch to refresh a stream and letting each edition arrive as something you can
+              finish reading.
+            </dd>
+          </div>
+          <div class="sysinfo-item">
+            <dt>Curated membership &amp; desks</dt>
+            <dd>
+              Everyone may read, subscribe by <a href="/subscribe">email</a> or{' '}
+              <a href="/rss.xml">RSS</a>, or fetch plain-text posts at{' '}
+              <code>/raw/&lt;id&gt;.txt</code> across our three <a href="/boards">boards</a> (
+              <em>craft</em>, <em>tools</em>, and <em>culture</em>), tied together by curated
+              cross-board subject tags with their own <code>/tag/&lt;tag&gt;/rss.xml</code> feeds.
+              Only contributors with commit access to the source repository can publish.
+            </dd>
+          </div>
+          <div class="sysinfo-item">
+            <dt>Letters to the editor</dt>
+            <dd>
+              Instead of real-time comment threads, reader correspondence sent to{' '}
+              <a href="mailto:letters@stubbornape.com">letters@stubbornape.com</a> is queued in Git
+              and printed selectively on our newsprint <a href="/letters">letters</a> page during
+              Wednesday edition syncs.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="sysinfo-section" aria-labelledby="parity-heading">
+        <div class="bbs-board-bar">
+          <h2 class="bbs-board-bar-title" id="parity-heading">
+            <span class="ansi-muted">&boxdr;&horbar;</span> [02]{' '}
+            <span class="sysinfo-bar-name">Reading &amp; parity</span>
+          </h2>
+          <span class="bbs-bar-rule" aria-hidden="true" />
+          <span class="bbs-board-bar-meta">
+            TYPOGRAPHY <span class="ansi-muted">&horbar;&boxdl;</span>
+          </span>
+        </div>
+        <dl class="sysinfo-list">
+          <div class="sysinfo-item">
+            <dt>Monospace chrome, readable prose</dt>
+            <dd>
+              Monospace frames the BBS identity chrome—the stubborn ape masthead, FidoNet message
+              ledgers, left-gutter figure tags (<code>FIG. 042.01</code>), the three-month{' '}
+              <a href="/archive">back issues</a> release calendar, and footer cookies from{' '}
+              <code>fortunes.txt</code>—while body prose uses comfortable proportional typography
+              (with <code>[paper/terminal]</code> and <code>[serif/sans/mono]</code> switches in the
+              header) and static search across every back issue.
+            </dd>
+          </div>
+          <div class="sysinfo-item">
+            <dt>Plain-text parity</dt>
+            <dd>
+              Every story is served cleanly at <code>/raw/&lt;id&gt;.txt</code>, every complete
+              edition at <code>/e/&lt;edition&gt;.txt</code>, alongside full-text RSS feeds and the
+              Wednesday plain-text email dispatch.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="sysinfo-section colophon-badges" aria-labelledby="badges-heading">
+        <div class="bbs-board-bar">
+          <h2 class="bbs-board-bar-title" id="badges-heading">
+            <span class="ansi-muted">&boxdr;&horbar;</span> [03]{' '}
+            <span class="sysinfo-bar-name">Node badges</span>
+          </h2>
+          <span class="bbs-bar-rule" aria-hidden="true" />
+          <span class="bbs-board-bar-meta">
+            88&times;31 ASCII <span class="ansi-muted">&horbar;&boxdl;</span>
+          </span>
+        </div>
+        <div class="badge-strip">
+          {
+            WEB1_BADGES.map((badge) =>
+              badge.href ? (
+                <a class="badge-link" href={badge.href} aria-label={badge.label}>
+                  <pre class="ascii-badge" aria-hidden="true" set:html={badge.html} />
+                </a>
+              ) : (
+                <span class="badge-link" title={badge.label}>
+                  <pre class="ascii-badge" aria-label={badge.label} set:html={badge.html} />
+                </span>
+              )
             )
-          )
-        }
-      </div>
-    </section>
+          }
+        </div>
+      </section>
+    </div>
 
     <nav class="serial-nav">
       <a href="/">&larr; Front page</a>
