@@ -402,14 +402,23 @@ a:hover {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--ink);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
   gap: 0.35rem 1rem;
   padding: 0.2rem 0 0;
   margin-bottom: 0.55rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+}
+
+.broadsheet-folio > :nth-child(2) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.broadsheet-folio > :nth-child(3) {
+  text-align: right;
 }
 
 .edition-num-link {
@@ -2194,6 +2203,17 @@ a.bbs-msg-status:hover {
 @media (max-width: 720px) {
   .shell {
     padding: 1.15rem 1rem 3.5rem;
+  }
+
+  .broadsheet-folio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .broadsheet-folio > :nth-child(2),
+  .broadsheet-folio > :nth-child(3) {
+    text-align: left;
   }
 
   .edition-row {
