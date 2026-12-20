@@ -164,7 +164,7 @@ const sigParts = author ? `--\n${author.data.sig.trim()}`.split(sigToken) : [];
         childResponses.length > 0 ||
         (topic.data.replies && topic.data.replies.length > 0)) && (
         <section class="responses-block" aria-label="Letters and responses">
-          <div class="motd-title">Letters &amp; Responses</div>
+          <div class="motd-title">Letters &amp; responses</div>
           {topicLetters.map((letter) => {
             const letterStr = formatMsgId(letter.data.letterId);
             return (

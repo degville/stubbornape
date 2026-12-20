@@ -35,7 +35,9 @@ const scissorsPos: [number, number] = isLetters
       ? [7, 3]
       : isColophon
         ? [9, 1]
-        : [1, 9];
+        : isSubscribe
+          ? [1, 0]
+          : [1, 9];
 ---
 
 <!doctype html>
@@ -101,9 +103,9 @@ const scissorsPos: [number, number] = isLetters
         </div>
         <nav class="masthead-nav" aria-label="Primary">
           <div class="nav-links">
-            <a href="/" aria-current={isFrontPage ? 'page' : undefined}>Front Page</a>
+            <a href="/" aria-current={isFrontPage ? 'page' : undefined}>Front page</a>
             <a href="/letters" aria-current={isLetters ? 'page' : undefined}>Letters</a>
-            <a href="/archive" aria-current={isBackIssues ? 'page' : undefined}>Back Issues</a>
+            <a href="/archive" aria-current={isBackIssues ? 'page' : undefined}>Back issues</a>
             <a href="/boards" aria-current={isBoards ? 'page' : undefined}>Boards</a>
             <a href="/colophon" aria-current={isColophon ? 'page' : undefined}>Colophon</a>
           </div>
