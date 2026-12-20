@@ -115,9 +115,9 @@ const scissorsPos: [number, number] = isLetters
               id="theme-toggle"
               type="button"
               aria-label="Toggle color theme"
-              title="Toggle theme (paper / terminal)"
+              title="Toggle theme (light / dark)"
             >
-              [paper]
+              [light]
             </button>
             <button
               class="toggle-btn"
@@ -166,7 +166,7 @@ const scissorsPos: [number, number] = isLetters
 
         function syncLabels() {
           const isTerm = root.getAttribute('data-theme') === 'terminal';
-          if (themeBtn) themeBtn.textContent = isTerm ? '[terminal]' : '[paper]';
+          if (themeBtn) themeBtn.textContent = isTerm ? '[dark]' : '[light]';
           const prose = root.getAttribute('data-prose') || 'serif';
           if (proseBtn) proseBtn.textContent = '[' + prose + ']';
         }

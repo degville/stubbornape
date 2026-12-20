@@ -714,12 +714,12 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.25rem 2rem;
+  gap: 1rem 1.25rem;
 }
 
 .cal-month {
-  font-size: 0.78rem;
-  line-height: 1.45;
+  font-size: 0.74rem;
+  line-height: 1.42;
 }
 
 .cal-title {
@@ -755,8 +755,8 @@ a:hover {
 .cal-weekdays,
 .cal-days {
   display: grid;
-  grid-template-columns: repeat(7, 2.9ch);
-  gap: 0.12rem 0.2rem;
+  grid-template-columns: repeat(7, 2.75ch);
+  gap: 0.1rem 0.14rem;
   text-align: right;
 }
 
@@ -828,12 +828,39 @@ a:hover {
 }
 
 .edition-row {
-  display: grid;
-  grid-template-columns: 5ch 1fr auto;
-  gap: 0.35rem 1rem;
-  padding: 0.7rem 0;
+  position: relative;
+  display: block;
+  min-height: 3.1rem;
+  padding: 0.75rem 0;
   border-bottom: 1px dashed var(--border);
-  align-items: start;
+}
+
+.edition-gutter {
+  position: absolute;
+  top: 0.85rem;
+  right: calc(100% + 1.15rem);
+  width: 8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.12rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  line-height: 1.35;
+}
+
+.edition-gutter-date {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.edition-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
 }
 
 .edition-row-main {
@@ -1957,17 +1984,20 @@ a.plate-code:hover {
 
 .bbs-scan-head,
 .bbs-scan-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 0.85rem 2.9rem 5.6rem 5.4rem 6.4rem 1fr;
-  gap: 0.2rem 0.7rem;
+  grid-template-columns: 0.75rem minmax(0, 1fr) 4.9rem 5.9rem;
+  gap: 0.2rem 0.65rem;
   align-items: baseline;
-  padding: 0.34rem 0.35rem;
+  padding: 0.48rem 0.25rem;
 }
 
 .bbs-scan-head {
   font-size: 0.7rem;
   color: var(--muted);
   letter-spacing: 0.08em;
+  padding-top: 0.25rem;
+  padding-bottom: 0.35rem;
 }
 
 .bbs-scan-list {
@@ -1978,6 +2008,29 @@ a.plate-code:hover {
 
 .bbs-scan-row {
   font-size: 0.8rem;
+  min-height: 2.85rem;
+}
+
+.bbs-scan-gutter {
+  position: absolute;
+  top: 0.52rem;
+  right: calc(100% + 1.15rem);
+  width: 8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.08rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  line-height: 1.28;
+}
+
+.bbs-scan-head .bbs-scan-gutter {
+  top: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 
 .bbs-scan-row:last-child {
@@ -2007,7 +2060,8 @@ a.plate-code:hover {
 
 .bbs-msg-date {
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
 }
 
 .bbs-msg-author {
@@ -2309,6 +2363,56 @@ a.bbs-msg-status:hover {
   .letter-kicker-id {
     display: inline;
   }
+
+  .edition-row {
+    min-height: 0;
+  }
+
+  .edition-gutter {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.55rem;
+    text-align: left;
+    margin-bottom: 0.18rem;
+  }
+
+  .bbs-scan-head {
+    display: none;
+  }
+
+  .bbs-scan-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.18rem 0.65rem;
+    padding: 0.48rem 0.1rem;
+    min-height: 0;
+  }
+
+  .bbs-scan-gutter {
+    position: static;
+    width: auto;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+    text-align: left;
+  }
+
+  .bbs-ptr {
+    display: none;
+  }
+
+  .bbs-msg-status {
+    margin-left: auto;
+  }
+
+  .bbs-msg-subj {
+    flex: 1 0 100%;
+    order: 5;
+  }
 }
 
 @media (max-width: 720px) {
@@ -2335,14 +2439,6 @@ a.bbs-msg-status:hover {
     text-align: left;
   }
 
-  .edition-row {
-    grid-template-columns: 5ch 1fr;
-  }
-
-  .edition-row .board-count {
-    grid-column: 1 / -1;
-  }
-
   .ledger-row {
     grid-template-columns: 1fr;
     gap: 0.3rem;
@@ -2350,30 +2446,6 @@ a.bbs-msg-status:hover {
 
   .ledger-aside {
     margin-top: 0.15rem;
-  }
-
-  .bbs-scan-head {
-    display: none;
-  }
-
-  .bbs-scan-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.18rem 0.65rem;
-    padding: 0.48rem 0.1rem;
-  }
-
-  .bbs-ptr {
-    display: none;
-  }
-
-  .bbs-msg-status {
-    margin-left: auto;
-  }
-
-  .bbs-msg-subj {
-    flex: 1 0 100%;
   }
 
   .bbs-board-bar-meta {

@@ -15,6 +15,7 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
   title="Boards"
   description="BBS-style boards directory with the latest three dispatches across craft, tools, and culture, plus cross-board subject tags."
 >
+  <div class="reading-column">
   <h1 class="article-title">Boards</h1>
 
   <section class="bbs-dir" aria-labelledby="dir-heading">
@@ -53,12 +54,11 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
             </div>
 
             <div class="bbs-scan-head" aria-hidden="true">
+              <span class="bbs-scan-gutter">MSG# / DATE</span>
               <span></span>
-              <span>MSG#</span>
-              <span>POSTED</span>
+              <span>SUBJECT</span>
               <span>BY</span>
               <span>TAG</span>
-              <span>SUBJECT</span>
             </div>
 
             <ol class="bbs-scan-list">
@@ -68,19 +68,21 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
                 const msgStr = formatMsgId(topic.data.msgId);
                 return (
                   <li class="bbs-scan-row">
+                    <div class="bbs-scan-gutter">
+                      <span class="bbs-msg-id">#{msgStr}</span>
+                      <time class="bbs-msg-date" datetime={topic.data.publishedAt}>
+                        {topic.data.publishedAt}
+                      </time>
+                    </div>
                     <span class="bbs-ptr" aria-hidden="true">&gt;</span>
-                    <span class="bbs-msg-id">#{msgStr}</span>
-                    <time class="bbs-msg-date" datetime={topic.data.publishedAt}>
-                      {topic.data.publishedAt}
-                    </time>
+                    <a class="bbs-msg-subj" href={`/t/${msgStr}`}>
+                      {topic.data.title}
+                    </a>
                     <a class="bbs-msg-author" href={`/~${handle}`}>
                       ~{handle}
                     </a>
                     <a class="bbs-msg-status" href={`/tag/${getPrimaryTag(topic.data.tags)}`}>
                       [{getPrimaryTag(topic.data.tags)}]
-                    </a>
-                    <a class="bbs-msg-subj" href={`/t/${msgStr}`}>
-                      {topic.data.title}
                     </a>
                   </li>
                 );
@@ -140,4 +142,5 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
     <a href="/letters">Letters</a>
     <a href="/colophon">Colophon</a>
   </nav>
+  </div>
 </BaseLayout>

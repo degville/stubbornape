@@ -59,6 +59,7 @@ const activeTags = TAG_IDS.filter((tag) =>
 );
 ---
 
+<div class="reading-column">
 <h1 class="article-title">Back issues</h1>
 
 <section class="cal-strip" aria-label="Release calendar">
@@ -178,18 +179,21 @@ const activeTags = TAG_IDS.filter((tag) =>
         <ul class="editions-ledger">
           {monthEditions.map((ed) => (
             <li class="edition-row">
-              <a class="board-code" href={`/e/${ed.editionStr}`}>
-                #{ed.editionStr}
-              </a>
-              <div class="edition-row-main">
-                <a class="edition-row-title" href={`/e/${ed.editionStr}`}>
-                  {ed.title}
+              <div class="edition-gutter">
+                <a class="board-code" href={`/e/${ed.editionStr}`}>
+                  #{ed.editionStr}
                 </a>
+                <span class="edition-gutter-date">{ed.deliveredAt}</span>
+              </div>
+              <div class="edition-row-main">
+                <div class="edition-row-head">
+                  <a class="edition-row-title" href={`/e/${ed.editionStr}`}>
+                    {ed.title}
+                  </a>
+                  <span class="board-count">{ed.topicCount} posted</span>
+                </div>
                 {ed.strap && <p class="edition-row-strap">{ed.strap}</p>}
               </div>
-              <span class="board-count">
-                {ed.deliveredAt} &middot; {ed.topicCount} posted
-              </span>
             </li>
           ))}
         </ul>
@@ -258,6 +262,7 @@ const activeTags = TAG_IDS.filter((tag) =>
     }
   </ul>
 </section>
+</div>
 
 <script
   type="application/json"
@@ -443,12 +448,17 @@ const activeTags = TAG_IDS.filter((tag) =>
                   : '';
                 return (
                   '<li class="edition-row">' +
+                  '<div class="edition-gutter">' +
                   '<a class="board-code" href="/e/' + esc(ed.editionStr) + '">#' + esc(ed.editionStr) + '</a>' +
+                  '<span class="edition-gutter-date">' + esc(ed.deliveredAt) + '</span>' +
+                  '</div>' +
                   '<div class="edition-row-main">' +
+                  '<div class="edition-row-head">' +
                   '<a class="edition-row-title" href="/e/' + esc(ed.editionStr) + '">' + esc(ed.title) + '</a>' +
+                  '<span class="board-count">' + ed.topicCount + ' posted</span>' +
+                  '</div>' +
                   strapHtml +
                   '</div>' +
-                  '<span class="board-count">' + esc(ed.deliveredAt) + ' &middot; ' + ed.topicCount + ' posted</span>' +
                   '</li>'
                 );
               })
