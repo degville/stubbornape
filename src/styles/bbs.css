@@ -1706,10 +1706,44 @@ a.plate-code:hover {
 }
 
 .subscribe-box {
+  position: relative;
   margin: 1.75rem 0 2rem;
   padding: 1.1rem 0;
   border-top: 1px dashed var(--border-strong);
   border-bottom: 1px dashed var(--border);
+}
+
+.sub-section {
+  position: relative;
+  margin-top: 2.1rem;
+}
+
+.sub-section:first-child {
+  margin-top: 0;
+}
+
+.sub-section > h2 {
+  margin-top: 0;
+  line-height: 1.45;
+}
+
+.sub-gutter {
+  position: absolute;
+  top: 0.14rem;
+  right: calc(100% + 1.15rem);
+  width: 8rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ansi-amber);
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.subscribe-box .sub-gutter {
+  top: 1.12rem;
 }
 
 .subscribe-box-title {
@@ -2438,6 +2472,19 @@ a.bbs-msg-status:hover {
 
   .sysinfo-badge-row .sysinfo-gutter {
     margin-bottom: 0.45rem;
+  }
+
+  .sub-gutter {
+    position: static;
+    display: block;
+    width: auto;
+    text-align: left;
+    line-height: 1.35;
+    margin-bottom: 0.12rem;
+  }
+
+  .subscribe-box .sub-gutter {
+    margin-bottom: 0.2rem;
   }
 
   .bbs-scan-head {
