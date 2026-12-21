@@ -43,22 +43,6 @@ export function getBlockDropCap(char: string): string | null {
   return rows ? rows.join('\n') : null;
 }
 
-export interface SplitDropCap {
-  letter: string;
-  art: string;
-  rest: string;
-}
-
-export function splitDropCap(text: string): SplitDropCap | null {
-  const trimmed = text.trimStart();
-  const match = /^([A-Za-z0-9])([\s\S]*)$/.exec(trimmed);
-  if (!match) return null;
-  const letter = match[1];
-  const art = getBlockDropCap(letter);
-  if (!art) return null;
-  return { letter, art, rest: match[2] };
-}
-
 /**
  * Replaces the opening alphanumeric character of the first `<p>` in rendered
  * Markdown HTML with a 3-line half-block drop cap + `.sr-only` letter.

@@ -8,8 +8,6 @@ export const OWL_MARK = [
   `  ${sp('ansi-coral', '" "')}`,
 ].join('\n');
 
-export const APE_INLINE = `${sp('ansi-amber', 'd(')}${sp('ansi-coral', '\\')}${sp('ansi-cyan', 'o o')}${sp('ansi-coral', '/')}${sp('ansi-amber', ')b')}`;
-
 export interface LeadArt {
   html: string;
   lines: number;
@@ -320,116 +318,6 @@ export function injectProseArtHtml(
     `<div class="ascii-inset ascii-inset--block" aria-hidden="true">${artHtml}</div>` +
     rest
   );
-}
-
-/**
- * 2-line thematic ASCII spot illustration for companion dispatches.
- */
-export function getStoryBreakArt(
-  topicId: string,
-  boardId: string,
-  artKey?: string
-): string {
-  const key = resolveArtKey(topicId, boardId, artKey);
-
-  switch (key) {
-    case 'owl':
-    case 'editorial':
-      return [
-        `  ${OWL_INLINE}  ${sp('ansi-muted', '── editorial')}`,
-        `  ${sp('ansi-amber', '/)')}${sp('ansi-green', '_')}${sp('ansi-amber', ')')}   ${sp('ansi-muted', 'house note')}`,
-      ].join('\n');
-    case 'chess':
-      return [
-        `  ${sp('ansi-amber', '[r][ ][b][q]')}   ${sp('ansi-green', 'e2 -&gt; e4')}`,
-        `  ${sp('ansi-cyan', '[p][p][ ][p]')}   ${sp('ansi-muted', '1... c5')}`,
-      ].join('\n');
-    case 'granular':
-      return [
-        `  ${sp('ansi-amber', '..:.:*:.')}  ${sp('ansi-cyan', '/\\')}  ${sp('ansi-amber', '..:*:..')}`,
-        `  ${sp('ansi-coral', '::..:..')}  ${sp('ansi-cyan', '/  \\/')}  ${sp('ansi-muted', 'grain · lfo')}`,
-      ].join('\n');
-    case 'diskgraph':
-      return [
-        `  ${sp('ansi-green', '▁▂▄▇█▆▃▂▁')}  ${sp('ansi-amber', '/dev/nvme0')}`,
-        `  ${sp('ansi-muted', '─────────  500ms I/O')}`,
-      ].join('\n');
-    case 'gopher':
-      return [
-        `  ${sp('ansi-amber', '[0]')} ${sp('ansi-muted', 'text')}  ${sp('ansi-cyan', '──')}  ${sp('ansi-amber', '[1]')} ${sp('ansi-muted', 'menu')}`,
-        `  ${sp('ansi-cyan', 'gopher://')}  ${sp('ansi-muted', 'plain index')}`,
-      ].join('\n');
-    case 'rss':
-      return [
-        `  ${sp('ansi-amber', '((o))')}  ${sp('ansi-cyan', 'feed.xml')}  ${sp('ansi-muted', '──&gt;')}  ${sp('ansi-green', 'txt')}`,
-        `         ${sp('ansi-muted', 'plain subscriptions')}`,
-      ].join('\n');
-    case 'bookmarks':
-      return [
-        `  ${sp('ansi-green', '[+]')} ${sp('ansi-amber', 'url')}   ${sp('ansi-muted', '──')}  ${sp('ansi-cyan', '#tag  #log')}`,
-        `      ${sp('ansi-muted', 'local · searchable')}`,
-      ].join('\n');
-    case 'arcade':
-      return [
-        `    ${sp('ansi-amber', '__o__')}   ${sp('ansi-coral', '*')}    ${sp('ansi-cyan', 'o')}   ${sp('ansi-muted', '.')}`,
-        `  ${sp('ansi-green', '_/_\\_/_\\_/\\__/\\_/\\__')}`,
-      ].join('\n');
-    case 'ansi-draw':
-      return [
-        `  ${sp('ansi-coral', '░')}${sp('ansi-amber', '▒')}${sp('ansi-green', '▓')}${sp('ansi-cyan', '█')}  ${sp('ansi-muted', 'palette 0..255')}`,
-        `  ${sp('ansi-amber', 'cp437')} ${sp('ansi-muted', '· frame 01/12')}`,
-      ].join('\n');
-    case 'bbs':
-      return [
-        `  ${sp('ansi-amber', '[board]')} ${sp('ansi-muted', '──')} ${sp('ansi-cyan', '[msg]')} ${sp('ansi-muted', '──')} ${sp('ansi-green', '[file]')}`,
-        `    ${sp('ansi-muted', 'one room at a time')}`,
-      ].join('\n');
-    case 'engine':
-      return [
-        `  ${sp('ansi-cyan', '+---+')}  ${sp('ansi-amber', 'scene')} ${sp('ansi-muted', '-&gt;')} ${sp('ansi-green', 'node')}`,
-        `  ${sp('ansi-cyan', '|   |')}  ${sp('ansi-muted', 'vulkan · 2d/3d')}`,
-      ].join('\n');
-    case 'modular':
-      return [
-        `  ${sp('ansi-amber', '[vco]')}${sp('ansi-muted', '--&gt;')}${sp('ansi-cyan', '[vcf]')}${sp('ansi-muted', '--&gt;')}${sp('ansi-green', '[out]')}`,
-        `    ${sp('ansi-muted', 'patch cables · cv/gate')}`,
-      ].join('\n');
-    case 'sysex':
-      return [
-        `  ${sp('ansi-cyan', 'F0 43')} ${sp('ansi-amber', '[sysex dump]')} ${sp('ansi-cyan', 'F7')}`,
-        `  ${sp('ansi-muted', 'python adaption · patches')}`,
-      ].join('\n');
-    case 'manuscript':
-      return [
-        `  ${sp('ansi-amber', '# ch.01')} ${sp('ansi-muted', '──&gt;')} ${sp('ansi-cyan', '## scene')}`,
-        `  ${sp('ansi-green', '% notes')} ${sp('ansi-muted', '──&gt;')} ${sp('ansi-magenta', '@cast')}`,
-      ].join('\n');
-    case 'graph':
-      return [
-        `  ${sp('ansi-amber', '[note]')}${sp('ansi-muted', '──')}${sp('ansi-cyan', '[link]')}${sp('ansi-muted', '──')}${sp('ansi-green', '[vault]')}`,
-        `    ${sp('ansi-muted', 'plain markdown graph')}`,
-      ].join('\n');
-    case 'tools':
-      return [
-        `  ${sp('ansi-amber', '&gt; [tool]')}  ${sp('ansi-muted', '──')}  ${sp('ansi-cyan', '[bench]')}`,
-        `    ${sp('ansi-muted', 'built to be picked up &amp; used')}`,
-      ].join('\n');
-    case 'culture':
-      return [
-        `  ${sp('ansi-amber', '[#][o][+]')}  ${sp('ansi-muted', 'books · music · play')}`,
-        `  ${sp('ansi-cyan', '[ ][*][ ]')}  ${sp('ansi-muted', 'life around the tools')}`,
-      ].join('\n');
-    case 'craft':
-      return [
-        `  ${sp('ansi-amber', '[0]')} ${sp('ansi-muted', 'sketch')}  ${sp('ansi-muted', '──')}  ${sp('ansi-cyan', '[1]')} ${sp('ansi-muted', 'method')}`,
-        `  ${sp('ansi-muted', 'notes on how good work gets built')}`,
-      ].join('\n');
-    default:
-      return [
-        `  ${sp('ansi-amber', '&gt; [tool]')} ${sp('ansi-muted', '──')} ${sp('ansi-green', 'plain text')}`,
-        `    ${sp('ansi-muted', 'small · inspectable')}`,
-      ].join('\n');
-  }
 }
 
 export interface Web1Badge {

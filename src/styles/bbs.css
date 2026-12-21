@@ -965,8 +965,9 @@ a.board-code:hover {
 }
 
 .ledger-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 4.2rem 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 0.35rem 1rem;
   padding: 1rem 0;
   border-bottom: 1px dashed var(--border);
@@ -982,6 +983,16 @@ a.board-code:hover {
   font-size: 0.82rem;
   color: var(--muted);
   white-space: nowrap;
+}
+
+.ledger-row .ledger-id {
+  position: absolute;
+  top: 1.15rem;
+  right: calc(100% + 1.15rem);
+  width: 8rem;
+  text-align: right;
+  color: var(--ansi-amber);
+  font-weight: 700;
 }
 
 .ledger-main {
@@ -2376,6 +2387,14 @@ a.bbs-msg-status:hover {
     gap: 0.55rem;
     text-align: left;
     margin-bottom: 0.18rem;
+  }
+
+  .ledger-row .ledger-id {
+    position: static;
+    width: auto;
+    text-align: left;
+    grid-column: 1 / -1;
+    margin-bottom: -0.15rem;
   }
 
   .bbs-scan-head {

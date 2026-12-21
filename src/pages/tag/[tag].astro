@@ -32,9 +32,10 @@ const rssHref = `/tag/${tag}/rss.xml`;
   description={`${meta.description} Posts tagged #${tag} across ${boardSlugs.join(', ') || 'boards'}.`}
   extraRss={{ href: rssHref, title: `#${tag} RSS` }}
 >
-  <h1 class="article-title">#{tag}</h1>
+  <div class="reading-column">
+  <h1 class="article-title"><span class="board-prompt" aria-hidden="true">#</span>{tag}</h1>
 
-  <div class="msg-header">
+  <div class="msg-header msg-header--no-top">
     <div class="msg-header-row">
       <span class="msg-label">TAG :</span>
       <span>#{tag}</span>
@@ -117,4 +118,5 @@ const rssHref = `/tag/${tag}/rss.xml`;
     <a href={`/archive?tag=${tag}`}>Search archive</a>
     <a href={rssHref}>RSS (#{tag})</a>
   </nav>
+  </div>
 </BaseLayout>

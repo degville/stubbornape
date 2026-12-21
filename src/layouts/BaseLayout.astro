@@ -8,9 +8,11 @@ interface Props {
   description?: string;
   ogType?: 'website' | 'article';
   extraRss?: { href: string; title: string };
+  canonicalPath?: string;
+  noIndex?: boolean;
 }
 
-const { title, description, ogType = 'website', extraRss } = Astro.props;
+const { title, description, ogType = 'website', extraRss, canonicalPath, noIndex } = Astro.props;
 const pageTitle = title ? `${title} — ${NODE_NAME}` : `${NODE_NAME} // ${NODE_STRAP}`;
 const metaDescription =
   description ?? `${NODE_NAME} — ${NODE_STRAP}. New edition every Wednesday, nothing in between.`;
@@ -26,6 +28,11 @@ const isColophon = pathname === '/colophon';
 const isSubscribe = pathname === '/subscribe';
 const isNoIndex =
   import.meta.env.PUBLIC_NOINDEX === '1' || import.meta.env.PUBLIC_NOINDEX === 'true';
+const shouldNoIndex = Boolean(noIndex) || isNoIndex;
+const canonicalUrl = new URL(
+  canonicalPath ?? Astro.url.pathname,
+  Astro.site ?? 'https://stubbornape.com'
+).toString();
 
 const scissorsPos: [number, number] = isLetters
   ? [3, 7]
@@ -47,7 +54,9 @@ const scissorsPos: [number, number] = isLetters
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={metaDescription} />
-    {isNoIndex && <meta name="robots" content="noindex, nofollow" />}
+    {shouldNoIndex && <meta name="robots" content="noindex, nofollow" />}
+    {!noIndex && <link rel="canonical" href={canonicalUrl} />}
+    {!noIndex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content={NODE_NAME} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />
@@ -97,7 +106,7 @@ const scissorsPos: [number, number] = isLetters
             </div>
             <div class="masthead-strap">new post every wednesday - nothing in between</div>
             <div class="masthead-run">
-              next edition arrives <strong>{nextMailRun.toLowerCase()}</strong>
+              next edition arrives <strong id="next-mail-run">{nextMailRun.toLowerCase()}</strong>
             </div>
           </div>
         </div>
@@ -187,6 +196,32 @@ const scissorsPos: [number, number] = isLetters
         });
 
         syncLabels();
+
+        var nextRunEl = document.getElementById('next-mail-run');
+        if (nextRunEl) {
+          var now = new Date();
+          var dayNames = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+          for (var offset = 0; offset <= 7; offset++) {
+            var candidate = new Date(
+              Date.UTC(
+                now.getUTCFullYear(),
+                now.getUTCMonth(),
+                now.getUTCDate() + offset,
+                2,
+                0,
+                0
+              )
+            );
+            if (candidate.getUTCDay() === 3 && candidate.getTime() > now.getTime()) {
+              nextRunEl.textContent =
+                dayNames[candidate.getUTCDay()] +
+                ' ' +
+                candidate.toISOString().slice(0, 10) +
+                ' 02:00 utc';
+              break;
+            }
+          }
+        }
 
         var fortuneEl = document.getElementById('eof-fortune');
         if (fortuneEl) {

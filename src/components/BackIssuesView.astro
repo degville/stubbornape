@@ -65,7 +65,7 @@ const activeTags = TAG_IDS.filter((tag) =>
 <section class="cal-strip" aria-label="Release calendar">
   <div class="cal-head">
     <div class="cal-head-left">
-      <span>Release Calendar</span>
+      <span>Release calendar</span>
       <span class="cal-nav">
         <button class="cal-nav-btn" id="cal-prev" type="button" aria-label="Previous month">
           [&larr;]
@@ -306,7 +306,8 @@ const activeTags = TAG_IDS.filter((tag) =>
       const allEditions = Array.isArray(data.editions) ? data.editions : [];
       const defaultYm = data.defaultYm;
       const latestDeliveredIso = data.latestDeliveredIso || '';
-      const todayIso = data.todayIso || '';
+      const liveTodayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = liveTodayIso > (data.todayIso || '') ? liveTodayIso : (data.todayIso || '');
       let activeYm = data.initialYm || defaultYm;
 
       const byDate = new Map();
@@ -498,6 +499,10 @@ const activeTags = TAG_IDS.filter((tag) =>
         const targetYm = btn.getAttribute('data-ym');
         if (targetYm) renderCalendar(targetYm);
       });
+
+      if (liveTodayIso > (data.todayIso || '')) {
+        renderCalendar(activeYm);
+      }
     }
 
     /* --- Global Search --- */

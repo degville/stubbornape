@@ -38,39 +38,41 @@ const editionStr = formatEdition(editionEntry.data.edition);
     boards={boards}
   />
 
-  <section class="subscribe-strip subscribe-strip--edition" aria-label="Weekly newsletter">
-    <p class="subscribe-strip-copy">
-      Complete plain-text edition every Wednesday at 02:00 UTC.{' '}
-      <a href="/subscribe">[Details &rarr;]</a>
-    </p>
-    <SubscribeForm idPrefix={`edition-${editionStr}`} compact />
-  </section>
+  <div class="reading-column">
+    <section class="subscribe-strip subscribe-strip--edition" aria-label="Weekly newsletter">
+      <p class="subscribe-strip-copy">
+        Complete plain-text edition every Wednesday at 02:00 UTC.{' '}
+        <a href="/subscribe">[Details &rarr;]</a>
+      </p>
+      <SubscribeForm idPrefix={`edition-${editionStr}`} compact />
+    </section>
 
-  <nav class="serial-nav" aria-label="Edition navigation">
-    <span>
-      {
-        prevEdition ? (
-          <a href={`/e/${formatEdition(prevEdition.data.edition)}`}>
-            &larr; Edition #{formatEdition(prevEdition.data.edition)}
-          </a>
-        ) : (
-          <span class="msg-label">First edition</span>
-        )
-      }
-    </span>
-    <a href={`/e/${editionStr}.txt`}>Plain .txt</a>
-    <a href="/">Front page</a>
-    <a href="/archive">Back issues</a>
-    <span>
-      {
-        nextEdition ? (
-          <a href={`/e/${formatEdition(nextEdition.data.edition)}`}>
-            Edition #{formatEdition(nextEdition.data.edition)} &rarr;
-          </a>
-        ) : (
-          <span class="msg-label">Latest edition</span>
-        )
-      }
-    </span>
-  </nav>
+    <nav class="serial-nav" aria-label="Edition navigation">
+      <span>
+        {
+          prevEdition ? (
+            <a href={`/e/${formatEdition(prevEdition.data.edition)}`}>
+              &larr; Edition #{formatEdition(prevEdition.data.edition)}
+            </a>
+          ) : (
+            <span class="msg-label">First edition</span>
+          )
+        }
+      </span>
+      <a href={`/e/${editionStr}.txt`}>Plain .txt</a>
+      <a href="/">Front page</a>
+      <a href="/archive">Back issues</a>
+      <span>
+        {
+          nextEdition ? (
+            <a href={`/e/${formatEdition(nextEdition.data.edition)}`}>
+              Edition #{formatEdition(nextEdition.data.edition)} &rarr;
+            </a>
+          ) : (
+            <span class="msg-label">Latest edition</span>
+          )
+        }
+      </span>
+    </nav>
+  </div>
 </BaseLayout>

@@ -22,6 +22,7 @@ const topics = (await getCollection('topics'))
 ---
 
 <BaseLayout title={`Board: ${board.data.title}`} description={board.data.description}>
+  <div class="reading-column">
   <h1 class="article-title"><span class="board-prompt" aria-hidden="true">&gt;</span> {board.data.title}</h1>
   <div class="msg-header msg-header--no-top">
     <div class="msg-header-row">
@@ -83,4 +84,5 @@ const topics = (await getCollection('topics'))
     <a href="/boards">All boards</a>
     <span>{topics.length} posted on {board.data.title}</span>
   </nav>
+  </div>
 </BaseLayout>
