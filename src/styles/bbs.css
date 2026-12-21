@@ -1498,11 +1498,41 @@ a.plate-code:hover {
 }
 
 .sysinfo-item {
+  position: relative;
   margin: 0 0 1.25rem;
 }
 
 .sysinfo-item:last-child {
   margin-bottom: 0;
+}
+
+.sysinfo-badge-row {
+  position: relative;
+  margin: 1.15rem 0 0.5rem;
+}
+
+.sysinfo-badge-row .badge-strip {
+  margin: 0;
+}
+
+.sysinfo-gutter {
+  position: absolute;
+  top: 0.04rem;
+  right: calc(100% + 1.15rem);
+  width: 8rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ansi-amber);
+  line-height: 1.68;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.sysinfo-badge-row .sysinfo-gutter {
+  top: 0.1rem;
+  line-height: 1.2;
 }
 
 .sysinfo-item dt {
@@ -2395,6 +2425,19 @@ a.bbs-msg-status:hover {
     text-align: left;
     grid-column: 1 / -1;
     margin-bottom: -0.15rem;
+  }
+
+  .sysinfo-gutter {
+    position: static;
+    display: block;
+    width: auto;
+    text-align: left;
+    line-height: 1.35;
+    margin-bottom: 0.12rem;
+  }
+
+  .sysinfo-badge-row .sysinfo-gutter {
+    margin-bottom: 0.45rem;
   }
 
   .bbs-scan-head {

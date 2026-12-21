@@ -65,6 +65,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
         </div>
         <dl class="sysinfo-list">
           <div class="sysinfo-item">
+            <span class="sysinfo-gutter">01.1</span>
             <dt>Wednesday mail runs</dt>
             <dd>
               New writing is compiled and delivered once a week every{' '}
@@ -74,6 +75,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
             </dd>
           </div>
           <div class="sysinfo-item">
+            <span class="sysinfo-gutter">01.2</span>
             <dt>Curated membership &amp; desks</dt>
             <dd>
               Everyone may read, subscribe by <a href="/subscribe">email</a> or{' '}
@@ -85,6 +87,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
             </dd>
           </div>
           <div class="sysinfo-item">
+            <span class="sysinfo-gutter">01.3</span>
             <dt>Letters to the editor</dt>
             <dd>
               Instead of real-time comment threads, reader correspondence sent to{' '}
@@ -109,6 +112,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
         </div>
         <dl class="sysinfo-list">
           <div class="sysinfo-item">
+            <span class="sysinfo-gutter">02.1</span>
             <dt>Monospace chrome, readable prose</dt>
             <dd>
               Monospace frames the BBS identity chrome—the stubborn ape masthead, FidoNet message
@@ -120,6 +124,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
             </dd>
           </div>
           <div class="sysinfo-item">
+            <span class="sysinfo-gutter">02.2</span>
             <dt>Plain-text parity</dt>
             <dd>
               Every story is served cleanly at <code>/raw/&lt;id&gt;.txt</code>, every complete
@@ -141,20 +146,23 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
             88&times;31 ASCII <span class="ansi-muted">&horbar;&boxdl;</span>
           </span>
         </div>
-        <div class="badge-strip">
-          {
-            WEB1_BADGES.map((badge) =>
-              badge.href ? (
-                <a class="badge-link" href={badge.href} aria-label={badge.label}>
-                  <pre class="ascii-badge" aria-hidden="true" set:html={badge.html} />
-                </a>
-              ) : (
-                <span class="badge-link" title={badge.label}>
-                  <pre class="ascii-badge" aria-label={badge.label} set:html={badge.html} />
-                </span>
+        <div class="sysinfo-badge-row">
+          <span class="sysinfo-gutter">88&times;31</span>
+          <div class="badge-strip">
+            {
+              WEB1_BADGES.map((badge) =>
+                badge.href ? (
+                  <a class="badge-link" href={badge.href} aria-label={badge.label}>
+                    <pre class="ascii-badge" aria-hidden="true" set:html={badge.html} />
+                  </a>
+                ) : (
+                  <span class="badge-link" title={badge.label}>
+                    <pre class="ascii-badge" aria-label={badge.label} set:html={badge.html} />
+                  </span>
+                )
               )
-            )
-          }
+            }
+          </div>
         </div>
       </section>
     </div>
