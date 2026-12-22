@@ -24,7 +24,7 @@ The site keeps constraints that **actively improve writing, reading, and communi
 5. **No Attention Traps** — Zero analytics, zero cookies beyond local theme/font preferences (`bbs-theme`, `bbs-prose`), and zero infinite scroll.
 
 ### Avoided Friction
-- **Proportional prose**: Monospace is reserved for BBS identity chrome, metadata ledgers, `.sig` blocks, left-gutter figure labels, and ASCII art; long-form articles default to comfortable serif prose (`~65ch` measure) with instant `[serif/sans/mono]` and `[light/dark]` toggles.
+- **Monospace default, switchable prose**: The site defaults to monospace across both BBS identity chrome and body prose (`~65ch` measure) for an authentic bulletin board feel, with instant `[mono/serif/sans]` and `[light/dark]` toggles for long-form proportional reading.
 - **No blind clicking**: Board lists and Back Issues search include excerpts, reading times, and instant filtering.
 - **Accessibility & parity**: Semantic landmarks, `.sr-only` text parity for ASCII drop caps, responsive mobile collapse, `/raw/<id>.txt` plain-text endpoints, and full-text `/rss.xml`.
 

@@ -48,7 +48,7 @@ const scissorsPos: [number, number] = isLetters
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="terminal">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -77,13 +77,15 @@ const scissorsPos: [number, number] = isLetters
     }
     <script is:inline>
       (function () {
-        const savedTheme = localStorage.getItem('bbs-theme');
-        if (savedTheme) {
+        var savedTheme = null;
+        var savedProse = null;
+        try {
+          savedTheme = localStorage.getItem('bbs-theme');
+          savedProse = localStorage.getItem('bbs-prose');
+        } catch (_) {}
+        if (savedTheme === 'paper' || savedTheme === 'terminal') {
           document.documentElement.setAttribute('data-theme', savedTheme);
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'terminal');
         }
-        const savedProse = localStorage.getItem('bbs-prose');
         if (savedProse) {
           document.documentElement.setAttribute('data-prose', savedProse);
         }
@@ -126,16 +128,16 @@ const scissorsPos: [number, number] = isLetters
               aria-label="Toggle color theme"
               title="Toggle theme (light / dark)"
             >
-              [light]
+              [dark]
             </button>
             <button
               class="toggle-btn"
               id="prose-toggle"
               type="button"
               aria-label="Cycle reading font"
-              title="Cycle reading font (serif / sans / mono)"
+              title="Cycle reading font (mono / serif / sans)"
             >
-              [serif]
+              [mono]
             </button>
             <a
               class="toggle-btn"
@@ -171,27 +173,31 @@ const scissorsPos: [number, number] = isLetters
         const root = document.documentElement;
         const themeBtn = document.getElementById('theme-toggle');
         const proseBtn = document.getElementById('prose-toggle');
-        const fonts = ['serif', 'sans', 'mono'];
+        const fonts = ['mono', 'serif', 'sans'];
 
         function syncLabels() {
           const isTerm = root.getAttribute('data-theme') === 'terminal';
           if (themeBtn) themeBtn.textContent = isTerm ? '[dark]' : '[light]';
-          const prose = root.getAttribute('data-prose') || 'serif';
+          const prose = root.getAttribute('data-prose') || 'mono';
           if (proseBtn) proseBtn.textContent = '[' + prose + ']';
         }
 
         themeBtn?.addEventListener('click', function () {
           const next = root.getAttribute('data-theme') === 'terminal' ? 'paper' : 'terminal';
           root.setAttribute('data-theme', next);
-          localStorage.setItem('bbs-theme', next);
+          try {
+            localStorage.setItem('bbs-theme', next);
+          } catch (_) {}
           syncLabels();
         });
 
         proseBtn?.addEventListener('click', function () {
-          const current = root.getAttribute('data-prose') || 'serif';
+          const current = root.getAttribute('data-prose') || 'mono';
           const next = fonts[(fonts.indexOf(current) + 1) % fonts.length];
           root.setAttribute('data-prose', next);
-          localStorage.setItem('bbs-prose', next);
+          try {
+            localStorage.setItem('bbs-prose', next);
+          } catch (_) {}
           syncLabels();
         });
 

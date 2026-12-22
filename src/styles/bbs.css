@@ -16,8 +16,8 @@
   --crt-glow: rgba(200, 100, 0, 0.35);
   --crt-track-bg: rgba(195, 115, 10, 0.10);
   --font-mono: ui-monospace, 'SFMono-Regular', 'IBM Plex Mono', Menlo, Monaco, Consolas, monospace;
-  --font-prose: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
-  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-prose: var(--font-mono);
+  --font-ui: var(--font-mono);
 }
 
 :root[data-theme='terminal'] {
@@ -39,12 +39,12 @@
   --crt-track-bg: rgba(235, 160, 30, 0.14);
 }
 
-:root[data-prose='sans'] {
-  --font-prose: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+:root[data-prose='serif'] {
+  --font-prose: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
 }
 
-:root[data-prose='mono'] {
-  --font-prose: ui-monospace, 'SFMono-Regular', 'IBM Plex Mono', Menlo, Monaco, Consolas, monospace;
+:root[data-prose='sans'] {
+  --font-prose: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 * {
@@ -542,11 +542,6 @@ a:hover {
 }
 
 .prose.story-prose {
-  font-size: 0.9rem;
-  line-height: 1.48;
-}
-
-:root[data-prose='mono'] .prose.story-prose {
   font-size: 0.84rem;
   line-height: 1.5;
 }
@@ -1016,6 +1011,7 @@ a.board-code:hover {
 
 .ledger-excerpt {
   margin: 0.25rem 0 0.4rem;
+  font-family: var(--font-prose);
   color: var(--muted);
   font-size: 0.92rem;
   line-height: 1.5;
@@ -1150,11 +1146,6 @@ a.board-code:hover {
 .prose {
   display: flow-root;
   font-family: var(--font-prose);
-  font-size: 1.1rem;
-  line-height: 1.75;
-}
-
-:root[data-prose='mono'] .prose {
   font-size: 0.96rem;
   line-height: 1.7;
 }
@@ -1429,6 +1420,7 @@ a.plate-code:hover {
   margin-top: 2.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--border-strong);
+  font-family: var(--font-prose);
   font-size: 0.92rem;
 }
 
@@ -2632,4 +2624,15 @@ a.bbs-msg-status:hover {
   .edition-full-title {
     font-size: 1.4rem;
   }
+}
+
+/* Proportional prose size overrides (mono is default) */
+:root:is([data-prose='serif'], [data-prose='sans']) .prose {
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+:root:is([data-prose='serif'], [data-prose='sans']) .prose.story-prose {
+  font-size: 0.9rem;
+  line-height: 1.48;
 }

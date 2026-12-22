@@ -29,7 +29,7 @@ Every constraint we keep should **actively improve writing, reading, or communit
    - No infinite scroll, no analytics, no popups, no engagement metrics, no algorithmic "recommended" feeds.
 
 ### Avoid (Artificial Limitations)
-- **No cramped monospace-only prose**: Use monospace for the *BBS identity layer* (masthead, metadata headers, message IDs, timestamps, `.sig` blocks, calendar, hairline rules). Use comfortable proportional typography (warm serif default, plus Sans/Mono toggles via `[serif/sans/mono]` and theme toggle via `[light/dark]`) for long-form reading.
+- **Monospace default with proportional options**: Default to monospace across both the *BBS identity layer* (masthead, metadata headers, message IDs, timestamps, `.sig` blocks, calendar, hairline rules) and article prose for an authentic bulletin board feel, with instant `[mono/serif/sans]` and `[light/dark]` toggles in the header for readers who prefer serif or sans on longer essays.
 - **No artificially narrow everything**: Keep long-form prose at an ergonomically optimal `~65ch` measure, while letting broadsheet spreads, board scan tables, and the 3-month archive calendar breathe across `.shell` (`54rem`).
 - **No blind clicking**: Show short excerpts, reading times, and clear metadata in topic lists so readers can browse effortlessly.
 - **No illegible image filters**: Technical screenshots render crisp and full-colour inside `1px` archival plate frames (`FIG. 042.01`), paired with dashed monospace captions and left-gutter links rather than destructive dithering.
