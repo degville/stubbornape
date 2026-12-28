@@ -18,7 +18,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
 
     <div class="msg-header msg-header--wide">
       <div class="msg-header-row">
-        <span class="msg-label">NODE :</span>
+        <span class="msg-label">SITE :</span>
         <span>{NODE_NAME}</span>
       </div>
       <div class="msg-header-row">
@@ -28,11 +28,11 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
       {latestEdStr && (
         <div class="msg-header-row">
           <span class="msg-label">EDITION :</span>
-          <span><a href={`/e/${latestEdStr}`}>Packet #{latestEdStr}</a></span>
+          <span><a href={`/e/${latestEdStr}`}>Edition #{latestEdStr}</a></span>
         </div>
       )}
       <div class="msg-header-row">
-        <span class="msg-label">MAIL RUN :</span>
+        <span class="msg-label">SCHEDULE :</span>
         <span>Wednesdays, 02:00 UTC</span>
       </div>
       <div class="msg-header-row full-span">
@@ -66,7 +66,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
         <dl class="sysinfo-list">
           <div class="sysinfo-item">
             <span class="sysinfo-gutter">01.1</span>
-            <dt>Wednesday mail runs</dt>
+            <dt>Wednesday editions</dt>
             <dd>
               New writing is compiled and delivered once a week every{' '}
               <strong>Wednesday at 02:00 UTC</strong>. Nothing changes in between drops, removing
@@ -76,7 +76,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
           </div>
           <div class="sysinfo-item">
             <span class="sysinfo-gutter">01.2</span>
-            <dt>Curated membership &amp; desks</dt>
+            <dt>Curated writers &amp; boards</dt>
             <dd>
               Everyone may read, subscribe by <a href="/subscribe">email</a> or{' '}
               <a href="/rss.xml">RSS</a>, or fetch plain-text posts at{' '}
@@ -116,7 +116,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
             <dt>Monospace default, switchable prose</dt>
             <dd>
               Monospace anchors the entire site by default—from the stubborn ape masthead, FidoNet
-              message ledgers, left-gutter figure tags (<code>FIG. 042.01</code>), the three-month{' '}
+              post headers, left-gutter figure tags (<code>FIG. 042.01</code>), the three-month{' '}
               <a href="/archive">back issues</a> release calendar, and footer cookies from{' '}
               <code>fortunes.txt</code> to the article body itself—with <code>[light/dark]</code>{' '}
               and <code>[mono/serif/sans]</code> switches in the header and static search across
@@ -127,9 +127,9 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
             <span class="sysinfo-gutter">02.2</span>
             <dt>Plain-text parity</dt>
             <dd>
-              Every story is served cleanly at <code>/raw/&lt;id&gt;.txt</code>, every complete
+              Every post is served cleanly at <code>/raw/&lt;id&gt;.txt</code>, every complete
               edition at <code>/e/&lt;edition&gt;.txt</code>, alongside full-text RSS feeds and the
-              Wednesday plain-text email dispatch.
+              Wednesday plain-text email edition.
             </dd>
           </div>
         </dl>
@@ -139,7 +139,7 @@ const latestEdStr = latestEdition ? formatEdition(latestEdition.data.edition) : 
         <div class="bbs-board-bar">
           <h2 class="bbs-board-bar-title" id="badges-heading">
             <span class="ansi-muted">&boxdr;&horbar;</span> [03]{' '}
-            <span class="sysinfo-bar-name">Node badges</span>
+            <span class="sysinfo-bar-name">Site badges</span>
           </h2>
           <span class="bbs-bar-rule" aria-hidden="true" />
           <span class="bbs-board-bar-meta">

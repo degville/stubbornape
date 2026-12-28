@@ -1,3 +1,5 @@
+import { getVectorArt } from './vectorArt';
+
 const sp = (cls: string, text: string) => `<span class="${cls}">${text}</span>`;
 
 export const OWL_INLINE = `${sp('ansi-amber', '(')}${sp('ansi-cyan', 'o')}${sp('ansi-coral', ',')}${sp('ansi-cyan', 'o')}${sp('ansi-amber', ')')}`;
@@ -11,6 +13,7 @@ export const OWL_MARK = [
 export interface LeadArt {
   html: string;
   lines: number;
+  kind?: 'ascii' | 'vector';
 }
 
 function resolveArtKey(topicId: string, boardId: string, artKey?: string): string {
@@ -44,6 +47,15 @@ export function getLeadStoryArt(
   artKey?: string
 ): LeadArt {
   const key = resolveArtKey(topicId, boardId, artKey);
+
+  const vectorSvg = getVectorArt(key);
+  if (vectorSvg) {
+    return {
+      lines: 6,
+      kind: 'vector',
+      html: vectorSvg,
+    };
+  }
 
   switch (key) {
     case 'owl':
@@ -287,12 +299,16 @@ export function injectProseArtHtml(
       pieceOut += segment + delim;
       wordsSeen += countWords(segment);
       if (!injected && delim && wordsSeen >= minWordsBefore && totalWords - wordsSeen >= 18) {
-        pieceOut += `<span class="ascii-inset" aria-hidden="true">${artHtml}</span>`;
+        const cls = artHtml.trimStart().startsWith('<svg') ? 'ascii-inset vector-inset' : 'ascii-inset';
+        pieceOut += `<span class="${cls}" aria-hidden="true">${artHtml}</span>`;
         injected = true;
       }
     }
     rebuilt.push(pieceOut);
   }
+
+  const isVector = artHtml.trimStart().startsWith('<svg');
+  const insetClass = isVector ? 'ascii-inset vector-inset' : 'ascii-inset';
 
   if (injected) {
     return (
@@ -308,14 +324,14 @@ export function injectProseArtHtml(
   if (/<p[\s>]/.test(rest)) {
     return (
       html.slice(0, startIdx + fullPara.length) +
-      `<div class="ascii-inset" aria-hidden="true">${artHtml}</div>` +
+      `<div class="${insetClass}" aria-hidden="true">${artHtml}</div>` +
       rest
     );
   }
 
   return (
     html.slice(0, startIdx + fullPara.length) +
-    `<div class="ascii-inset ascii-inset--block" aria-hidden="true">${artHtml}</div>` +
+    `<div class="${insetClass} ascii-inset--block" aria-hidden="true">${artHtml}</div>` +
     rest
   );
 }
@@ -359,7 +375,7 @@ export const WEB1_BADGES: Web1Badge[] = [
   },
   {
     id: 'mail-run',
-    label: 'Mail run schedule: Wednesdays',
+    label: 'Weekly edition schedule: Wednesdays',
     href: '/latest',
     html: [
       `${sp('ansi-magenta', '+------------+')}`,

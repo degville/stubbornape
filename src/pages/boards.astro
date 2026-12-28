@@ -13,15 +13,15 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
 
 <BaseLayout
   title="Boards"
-  description="BBS-style boards directory with the latest three dispatches across craft, tools, and culture, plus cross-board subject tags."
+  description="BBS-style boards directory with the latest three posts across craft, tools, and culture, plus cross-board subject tags."
 >
   <div class="reading-column">
   <h1 class="article-title">Boards</h1>
 
   <section class="bbs-dir" aria-labelledby="dir-heading">
     <p class="bbs-dir-intro" id="dir-heading">
-      Boards are standing topic rooms fed by weekly Wednesday editions.
-      Browse the latest three dispatches in each room below or enter a board for its full ledger.
+      Boards are standing sections fed by weekly Wednesday editions.
+      Browse the latest three posts in each board below or open a board for its full archive.
     </p>
   </section>
 
@@ -45,7 +45,7 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
               </h2>
               <span class="bbs-bar-rule" aria-hidden="true" />
               <span class="bbs-board-bar-meta">
-                {countPad} MSGS <span class="ansi-muted">&horbar;&boxdl;</span>
+                {countPad} POSTS <span class="ansi-muted">&horbar;&boxdl;</span>
               </span>
             </div>
 
@@ -54,7 +54,7 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
             </div>
 
             <div class="bbs-scan-head" aria-hidden="true">
-              <span class="bbs-scan-gutter">MSG# / DATE</span>
+              <span class="bbs-scan-gutter">POST# / DATE</span>
               <span></span>
               <span>SUBJECT</span>
               <span>BY</span>
@@ -91,7 +91,7 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
 
             <div class="bbs-prompt">
               <span class="bbs-prompt-ps1">
-                node01:/b/{board.id}$ <a href={`/b/${board.id}`}>enter board &rarr;</a>
+                /b/{board.id} <a href={`/b/${board.id}`}>all posts in {board.data.title} &rarr;</a>
               </span>
               <span class="bbs-prompt-meta">
                 showing latest {latestThree.length} of {boardTopics.length}
@@ -115,7 +115,7 @@ const memberMap = new Map(members.map((m) => [m.id, m]));
       </span>
     </div>
     <p class="bbs-tags-note">
-      Curated tags cover both form (<em>essay</em>, <em>dispatch</em>, <em>oped</em>, <em>interview</em>, <em>reply</em>) and subject across <em>craft</em>, <em>tools</em>, and <em>culture</em>—each with its own ledger and RSS feed.
+      Curated tags cover both form (<em>essay</em>, <em>dispatch</em>, <em>oped</em>, <em>interview</em>, <em>reply</em>) and subject across <em>craft</em>, <em>tools</em>, and <em>culture</em>—each with its own page and RSS feed.
     </p>
     <div class="bbs-tags-list">
       {

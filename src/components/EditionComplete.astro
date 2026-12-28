@@ -76,10 +76,10 @@ const renderedStories = await Promise.all(
   <header class="broadsheet-head">
     <div class="folio-blocks" aria-hidden="true">{'░'.repeat(160)}</div>
     <div class="broadsheet-folio">
-      <span>EDITION #{editionStr} &middot; COMPLETE ISSUE</span>
+      <span>EDITION #{editionStr} &middot; FULL EDITION</span>
       <span>DELIVERED {editionEntry.data.deliveredAt}</span>
       <span>
-        {orderedTopics.length} {orderedTopics.length === 1 ? 'STORY' : 'STORIES'} &middot;{' '}
+        {orderedTopics.length} {orderedTopics.length === 1 ? 'POST' : 'POSTS'} &middot;{' '}
         {totalReadMinutes} MIN READ
       </span>
     </div>

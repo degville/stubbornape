@@ -76,7 +76,7 @@ const sigParts = author ? `--\n${author.data.sig.trim()}`.split(sigToken) : [];
         </span>
       </div>
       <div class="msg-header-row">
-        <span class="msg-label">MSG-ID :</span>
+        <span class="msg-label">POST :</span>
         <span>
           #{msgStr}
           {topic.data.edition && (
@@ -185,7 +185,7 @@ const sigParts = author ? `--\n${author.data.sig.trim()}`.split(sigToken) : [];
             return (
               <div class="response-item">
                 <div class="response-meta">
-                  Topic #{formatMsgId(resp.data.msgId)} by ~{respHandle} &middot;{' '}
+                  Post #{formatMsgId(resp.data.msgId)} by ~{respHandle} &middot;{' '}
                   {resp.data.publishedAt}
                 </div>
                 <a href={`/t/${formatMsgId(resp.data.msgId)}`}>{resp.data.title}</a>

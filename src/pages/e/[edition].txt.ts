@@ -56,7 +56,7 @@ export const GET: APIRoute = async ({ props, site }) => {
 
     return [
       dash,
-      `${idx === 0 ? 'LEAD   ' : 'STORY  '}: #${msgStr} — ${topic.data.title}`,
+      `${idx === 0 ? 'LEAD   ' : 'POST   '}: #${msgStr} — ${topic.data.title}`,
       `FROM   : ~${handle}${author ? ` (${author.data.name})` : ''}`,
       `BOARD  : ${topic.data.area.id}`,
       `TAGS   : ${tags}`,
@@ -76,7 +76,7 @@ export const GET: APIRoute = async ({ props, site }) => {
     hr,
     `${NODE_NAME.toUpperCase()} // ${NODE_STRAP}`,
     `EDITION #${editionStr} — ${editionEntry.data.title}`,
-    `DELIVERED ${editionEntry.data.deliveredAt} · ${ordered.length} ${ordered.length === 1 ? 'STORY' : 'STORIES'}`,
+    `DELIVERED ${editionEntry.data.deliveredAt} · ${ordered.length} ${ordered.length === 1 ? 'POST' : 'POSTS'}`,
     `WEB: ${baseUrl}/e/${editionStr}`,
     hr,
     ...(intro ? ['', intro] : []),

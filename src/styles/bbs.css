@@ -20,15 +20,12 @@
   --font-prose: var(--font-mono);
   --font-ui: var(--font-mono);
 
-  /* Type scale: small mono UI text -> reading sizes */
-  --fs-xs: 0.72rem;
-  --fs-sm: 0.78rem;
-  --fs-md: 0.84rem;
-  --fs-lg: 0.92rem;
-  --fs-xl: 0.96rem;
-  --fs-2xl: 1.05rem;
-  --fs-3xl: 1.1rem;
-  --fs-4xl: 1.2rem;
+  /* 5-step terminal type scale */
+  --fs-meta: 0.78rem;
+  --fs-body: 0.9rem;
+  --fs-subhead: 1.05rem;
+  --fs-title: 1.45rem;
+  --fs-h1: clamp(1.45rem, 3vw, 1.85rem);
 }
 
 :root[data-theme='terminal'] {
@@ -82,7 +79,7 @@ body {
   background: var(--accent);
   color: var(--bg);
   font-family: var(--font-mono);
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   padding: 0.5rem 0.9rem;
   z-index: 100;
 }
@@ -171,7 +168,7 @@ a:hover {
 .ascii-logo {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-body);
   line-height: 1.25;
   font-weight: 700;
   user-select: none;
@@ -180,13 +177,13 @@ a:hover {
 
 .masthead-copy {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.5;
   color: var(--muted);
 }
 
 .masthead-brand {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-body);
   margin-bottom: 0.1rem;
 }
 
@@ -225,7 +222,7 @@ a:hover {
   display: flex;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1;
   user-select: none;
   overflow: hidden;
@@ -293,7 +290,7 @@ a:hover {
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   white-space: nowrap;
 }
 
@@ -327,7 +324,7 @@ a:hover {
   border: none;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.3;
   padding: 0.1rem 0.12rem;
   cursor: pointer;
@@ -359,7 +356,7 @@ a:hover {
 
 .section-header h2 {
   font-family: var(--font-mono);
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   font-weight: 700;
   color: var(--ink);
   letter-spacing: 0.06em;
@@ -369,7 +366,7 @@ a:hover {
 
 .section-note {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
 }
 
@@ -384,7 +381,7 @@ a:hover {
 
 .motd-title {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   font-weight: 700;
   color: var(--accent);
   letter-spacing: 0.06em;
@@ -394,7 +391,7 @@ a:hover {
 
 .motd p {
   margin: 0.18rem 0;
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   line-height: 1.5;
 }
 
@@ -416,7 +413,7 @@ a:hover {
   color: var(--ansi-amber);
   padding: 0.08rem 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.05;
   white-space: nowrap;
   overflow: hidden;
@@ -426,7 +423,7 @@ a:hover {
 
 .broadsheet-folio {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--ink);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -460,7 +457,7 @@ a:hover {
 
 .broadsheet-title {
   font-family: var(--font-prose);
-  font-size: clamp(1.25rem, 2.1vw, 1.52rem);
+  font-size: var(--fs-title);
   line-height: 1.2;
   font-weight: 600;
   margin: 0 0 0.4rem;
@@ -469,7 +466,7 @@ a:hover {
 
 .broadsheet-intro {
   font-family: var(--font-prose);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-body);
   line-height: 1.5;
   color: var(--muted);
   max-width: 72ch;
@@ -522,7 +519,7 @@ a:hover {
 
 .story-lead-title {
   font-family: var(--font-prose);
-  font-size: clamp(1.15rem, 1.8vw, 1.3rem);
+  font-size: var(--fs-subhead);
   line-height: 1.22;
   font-weight: 600;
   margin: 0 0 0.3rem;
@@ -542,7 +539,7 @@ a:hover {
 
 .story-item-title {
   font-family: var(--font-prose);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-subhead);
   line-height: 1.24;
   font-weight: 600;
   margin: 0 0 0.25rem;
@@ -551,7 +548,7 @@ a:hover {
 .story-strap {
   font-family: var(--font-prose);
   font-style: italic;
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   line-height: 1.4;
   color: var(--muted);
   margin: 0 0 0.22rem;
@@ -559,7 +556,7 @@ a:hover {
 
 .story-byline {
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
@@ -568,7 +565,7 @@ a:hover {
 }
 
 .prose.story-prose {
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   line-height: 1.5;
 }
 
@@ -592,7 +589,7 @@ a:hover {
   float: left;
   white-space: pre;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1;
   color: var(--crt-head);
   text-shadow: 0 0 5px var(--crt-glow);
@@ -601,13 +598,13 @@ a:hover {
 }
 
 .prose:not(.story-prose) .ascii-dropcap {
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   margin: 0.24rem 0.65rem 0.05rem 0;
 }
 
 .story-more {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   margin-top: 0.2rem;
   display: flex;
   flex-wrap: wrap;
@@ -621,7 +618,7 @@ a:hover {
 
 .read-more-meta {
   color: var(--muted);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
 }
 
 .ascii-inset {
@@ -630,7 +627,7 @@ a:hover {
   clear: right;
   white-space: pre;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1.3;
   margin: 1.15rem 0 0.7rem 1.15rem;
   padding: 0.15rem 0 0.15rem 0.85rem;
@@ -639,9 +636,48 @@ a:hover {
 }
 
 .prose:not(.story-prose) .ascii-inset {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   margin: 1.35rem 0 0.85rem 1.4rem;
   padding: 0.2rem 0 0.2rem 1rem;
+}
+
+.vector-inset {
+  white-space: normal;
+  line-height: 0;
+  padding: 0.35rem 0 0.35rem 0.9rem;
+}
+
+.vector-art {
+  display: block;
+  width: 168px;
+  height: auto;
+  overflow: visible;
+}
+
+.prose:not(.story-prose) .vector-art {
+  width: 196px;
+}
+
+.vec-primary,
+.vec-accent {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.vec-primary {
+  stroke: var(--ansi-amber);
+  stroke-width: 1.25;
+}
+
+.vec-accent {
+  stroke: var(--ansi-cyan);
+  stroke-width: 1.35;
+}
+
+:root[data-theme='terminal'] .vector-art {
+  filter: drop-shadow(0 0 3px var(--crt-glow));
 }
 
 .ascii-inset--block {
@@ -655,7 +691,7 @@ a:hover {
   margin: 1rem 0 0.85rem;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   letter-spacing: 0.35em;
   color: var(--muted);
   user-select: none;
@@ -688,7 +724,7 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 0.9rem;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -713,7 +749,7 @@ a:hover {
   border: none;
   padding: 0 0.15rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--ink);
   cursor: pointer;
 }
@@ -746,7 +782,7 @@ a:hover {
 }
 
 .cal-month {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1.42;
 }
 
@@ -817,7 +853,7 @@ a:hover {
   display: inline-block;
   border: 1px solid transparent;
   padding: 0 0.3ch;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1.3;
 }
 
@@ -846,7 +882,7 @@ a:hover {
   margin-top: 0.9rem;
   padding-top: 0.65rem;
   border-top: 1px dotted var(--border);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
 }
 
 .editions-ledger {
@@ -875,7 +911,7 @@ a:hover {
 }
 
 .edition-gutter-date {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -894,7 +930,7 @@ a:hover {
 
 .edition-row-title {
   font-family: var(--font-prose);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-subhead);
   color: var(--ink);
   text-decoration: none;
 }
@@ -907,7 +943,7 @@ a:hover {
 .edition-row-strap {
   margin: 0.25rem 0 0;
   font-family: var(--font-prose);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-body);
   line-height: 1.48;
   color: var(--muted);
 }
@@ -915,7 +951,7 @@ a:hover {
 /* Primary Tag (Plain monospace text, no pill box) */
 .status-tag {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--ansi-green);
   white-space: nowrap;
   text-decoration: none;
@@ -929,7 +965,7 @@ a.status-tag:hover {
 /* Board & Edition Metadata Helpers */
 .board-code {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   font-weight: 700;
   color: var(--ansi-amber);
   text-decoration: none;
@@ -942,7 +978,7 @@ a.board-code:hover {
 
 .board-count {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -959,7 +995,7 @@ a.board-code:hover {
 .filter-input,
 .filter-select {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   background: var(--bg);
   color: var(--ink);
   border: 1px solid var(--border);
@@ -977,7 +1013,7 @@ a.board-code:hover {
 
 .search-hint {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
   margin: 0.35rem 0 0;
 }
@@ -1005,7 +1041,7 @@ a.board-code:hover {
 
 .ledger-id {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -1023,7 +1059,7 @@ a.board-code:hover {
 
 .ledger-title {
   font-family: var(--font-prose);
-  font-size: var(--fs-4xl);
+  font-size: var(--fs-subhead);
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
@@ -1040,13 +1076,13 @@ a.board-code:hover {
   margin: 0.25rem 0 0.4rem;
   font-family: var(--font-prose);
   color: var(--muted);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-body);
   line-height: 1.5;
 }
 
 .ledger-meta {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
   display: flex;
   flex-wrap: wrap;
@@ -1060,7 +1096,7 @@ a.board-code:hover {
 
 .empty-state {
   font-family: var(--font-mono);
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   color: var(--muted);
   padding: 1.5rem 0;
   text-align: center;
@@ -1080,7 +1116,7 @@ a.board-code:hover {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.25rem 1rem;
-  font-size: var(--fs-lg);
+  font-size: var(--fs-body);
 }
 
 .roster-who {
@@ -1097,14 +1133,14 @@ a.board-code:hover {
 
 .roster-role {
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
 }
 
 /* Topic Reader */
 .article-title {
   font-family: var(--font-prose);
-  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  font-size: var(--fs-h1);
   line-height: 1.2;
   font-weight: 600;
   margin: 0 0 1.25rem;
@@ -1118,7 +1154,7 @@ a.board-code:hover {
 .article-strap {
   font-family: var(--font-prose);
   font-style: italic;
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-body);
   line-height: 1.48;
   color: var(--muted);
   margin: 0 0 1.25rem;
@@ -1134,7 +1170,7 @@ a.board-code:hover {
 .msg-header {
   padding: 0.85rem 0;
   margin-bottom: 2.25rem;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   gap: 0.3rem 1.5rem;
@@ -1170,7 +1206,7 @@ a.board-code:hover {
 .prose {
   display: flow-root;
   font-family: var(--font-prose);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-body);
   line-height: 1.7;
 }
 
@@ -1203,7 +1239,7 @@ a.board-code:hover {
 .prose h2,
 .prose h3 {
   font-family: var(--font-mono);
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-subhead);
   margin: 2.2rem 0 0.8rem;
   letter-spacing: 0.02em;
 }
@@ -1226,7 +1262,7 @@ a.board-code:hover {
 
 .prose pre {
   font-family: var(--font-mono);
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   background: var(--surface);
   border: 1px solid var(--border);
   padding: 1rem 1.15rem;
@@ -1262,7 +1298,7 @@ a.board-code:hover {
   gap: 0.25rem;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1.4;
 }
 
@@ -1305,7 +1341,7 @@ a.plate-code:hover {
   padding-top: 0.45rem;
   border-top: 1px dashed var(--border);
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -1326,7 +1362,7 @@ a.plate-code:hover {
   display: flex;
   justify-content: flex-end;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.05;
   color: var(--ansi-amber);
   white-space: pre;
@@ -1340,7 +1376,7 @@ a.plate-code:hover {
   color: var(--ink);
   font-family: var(--font-prose);
   font-style: normal;
-  font-size: var(--fs-4xl);
+  font-size: var(--fs-subhead);
   line-height: 1.48;
   letter-spacing: -0.005em;
 }
@@ -1360,7 +1396,7 @@ a.plate-code:hover {
   top: 0.18rem;
   margin-left: 0.5rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1.05;
   color: var(--ansi-amber);
   white-space: pre;
@@ -1370,7 +1406,7 @@ a.plate-code:hover {
 .pullquote-cite {
   margin-top: 0.7rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
 }
 
@@ -1380,7 +1416,7 @@ a.plate-code:hover {
   margin: 1.25rem 0 0;
   padding: 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.55;
   display: flex;
   flex-direction: column;
@@ -1429,7 +1465,7 @@ a.plate-code:hover {
   font-family: var(--font-mono);
   margin-top: 1.45rem;
   color: var(--muted);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   white-space: pre-wrap;
   line-height: 1.55;
 }
@@ -1439,7 +1475,7 @@ a.plate-code:hover {
   padding-top: 1.25rem;
   border-top: 1px solid var(--border-strong);
   font-family: var(--font-prose);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-body);
 }
 
 .response-item {
@@ -1457,7 +1493,7 @@ a.plate-code:hover {
 .response-meta {
   font-family: var(--font-mono);
   color: var(--muted);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   margin-bottom: 0.3rem;
 }
 
@@ -1484,7 +1520,7 @@ a.plate-code:hover {
 
 .sysinfo-doc {
   font-family: var(--font-mono);
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   line-height: 1.68;
   color: var(--muted);
 }
@@ -1530,7 +1566,7 @@ a.plate-code:hover {
   top: 0.04rem;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   font-weight: 700;
   color: var(--ansi-amber);
   line-height: 1.68;
@@ -1577,7 +1613,7 @@ a.plate-code:hover {
   background: transparent;
   border: none;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1.18;
   user-select: none;
 }
@@ -1587,7 +1623,7 @@ a.plate-code:hover {
   padding-top: 0;
   border-top: none;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
   display: flex;
   flex-direction: column;
@@ -1606,7 +1642,7 @@ a.plate-code:hover {
   font-weight: 600;
   white-space: nowrap;
   text-transform: uppercase;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   letter-spacing: 0.05em;
 }
 
@@ -1629,11 +1665,11 @@ a.plate-code:hover {
   align-items: baseline;
   gap: 0.45rem 0.75rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
 }
 
 .sub-form--compact {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
 }
 
 .sub-input {
@@ -1682,7 +1718,7 @@ a.plate-code:hover {
 .sub-status {
   flex-basis: 100%;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -1708,7 +1744,7 @@ a.plate-code:hover {
 .subscribe-strip-copy {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -1747,7 +1783,7 @@ a.plate-code:hover {
 .subscribe-box-title {
   margin: 0 0 0.7rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   font-weight: 700;
   color: var(--ink);
   letter-spacing: 0.02em;
@@ -1759,7 +1795,7 @@ a.plate-code:hover {
   border-top: 1px dashed var(--ansi-amber);
   border-bottom: 1px dashed var(--ansi-amber);
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.5;
   color: var(--ink);
 }
@@ -1793,7 +1829,7 @@ a.plate-code:hover {
   right: 0;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.15;
   font-weight: 700;
   user-select: none;
@@ -1801,7 +1837,7 @@ a.plate-code:hover {
 
 .letters-note,
 .bbs-dir {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   line-height: 1.55;
   color: var(--muted);
   padding: 0.8rem 0;
@@ -1829,7 +1865,7 @@ a.plate-code:hover {
   gap: 0.16rem;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1.35;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1875,7 +1911,7 @@ a.plate-code:hover {
   flex-wrap: wrap;
   gap: 0.35rem 0.55rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -1888,14 +1924,14 @@ a.plate-code:hover {
 
 .letter-subject {
   font-family: var(--font-prose);
-  font-size: var(--fs-4xl);
+  font-size: var(--fs-subhead);
   line-height: 1.28;
   font-weight: 600;
   margin: 0.25rem 0 0.7rem;
 }
 
 .letter-prose {
-  font-size: var(--fs-2xl);
+  font-size: var(--fs-body);
   line-height: 1.68;
 }
 
@@ -1911,7 +1947,7 @@ a.plate-code:hover {
   margin-top: 0.55rem;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
 }
 
@@ -1919,7 +1955,7 @@ a.plate-code:hover {
   margin: 1rem 0 0 0.75rem;
   padding: 0;
   font-family: var(--font-prose);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--ink);
 }
@@ -1937,7 +1973,7 @@ a.plate-code:hover {
   align-items: baseline;
   gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   font-weight: 700;
   color: var(--ansi-amber);
   margin-bottom: 0.35rem;
@@ -1957,14 +1993,14 @@ a.plate-code:hover {
 .letter-invite {
   margin: 2rem 0 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
 }
 
 .subscribe-invite {
   margin: 0.45rem 0 -1.5rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
 }
 
@@ -1989,13 +2025,13 @@ a.plate-code:hover {
   align-items: center;
   gap: 0.65rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   margin-bottom: 0.75rem;
 }
 
 .bbs-board-bar-title {
   margin: 0;
-  font-size: var(--fs-md);
+  font-size: var(--fs-body);
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--ansi-amber);
@@ -2019,7 +2055,7 @@ a.plate-code:hover {
 }
 
 .bbs-board-bar-meta {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -2034,7 +2070,7 @@ a.plate-code:hover {
 .bbs-board-summary {
   margin: 0;
   font-family: var(--font-prose);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-body);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -2050,7 +2086,7 @@ a.plate-code:hover {
 }
 
 .bbs-scan-head {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--muted);
   letter-spacing: 0.08em;
   padding-top: 0.25rem;
@@ -2064,7 +2100,7 @@ a.plate-code:hover {
 }
 
 .bbs-scan-row {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   min-height: 2.85rem;
 }
 
@@ -2081,7 +2117,7 @@ a.plate-code:hover {
 
 .bbs-scan-head .bbs-scan-gutter {
   top: 0.25rem;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--muted);
   letter-spacing: 0.08em;
   white-space: nowrap;
@@ -2114,7 +2150,7 @@ a.plate-code:hover {
 
 .bbs-msg-date {
   color: var(--muted);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   white-space: nowrap;
 }
 
@@ -2129,7 +2165,7 @@ a.plate-code:hover {
 
 .bbs-msg-status {
   color: var(--ansi-green);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -2141,7 +2177,7 @@ a.bbs-msg-status:hover {
 
 .bbs-msg-subj {
   font-family: var(--font-prose);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-body);
   color: var(--ink);
   text-decoration: none;
   min-width: 0;
@@ -2159,7 +2195,7 @@ a.bbs-msg-status:hover {
   align-items: baseline;
   gap: 0.4rem 1rem;
   margin-top: 0.45rem;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
 }
 
 .bbs-prompt-ps1 {
@@ -2186,7 +2222,7 @@ a.bbs-msg-status:hover {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem 1rem;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
 }
 
 .newsletter-edition + .serial-nav {
@@ -2211,14 +2247,14 @@ a.bbs-msg-status:hover {
 }
 
 .edition-toc-label {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
 
 .edition-toc-txt {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   text-decoration: none;
 }
 
@@ -2240,12 +2276,12 @@ a.bbs-msg-status:hover {
   grid-template-columns: 4.5ch 1fr auto;
   gap: 0.15rem 0.8rem;
   align-items: baseline;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
 }
 
 .edition-toc-title {
   font-family: var(--font-prose);
-  font-size: var(--fs-xl);
+  font-size: var(--fs-body);
   color: var(--ink);
   text-decoration: none;
 }
@@ -2256,7 +2292,7 @@ a.bbs-msg-status:hover {
 }
 
 .edition-toc-meta {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   color: var(--muted);
   white-space: nowrap;
 }
@@ -2275,7 +2311,7 @@ a.bbs-msg-status:hover {
 
 .edition-full-title {
   font-family: var(--font-prose);
-  font-size: 1.65rem;
+  font-size: var(--fs-title);
   line-height: 1.22;
   font-weight: 700;
   margin: 0 0 0.4rem;
@@ -2298,7 +2334,7 @@ a.bbs-msg-status:hover {
 .edition-story-link {
   margin: 0.2rem 0 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
   overflow-wrap: anywhere;
 }
@@ -2312,7 +2348,7 @@ a.bbs-msg-status:hover {
   align-items: baseline;
   gap: 0.25rem 0.65rem;
   font-family: var(--font-mono);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   color: var(--muted);
 }
 
@@ -2328,7 +2364,7 @@ a.bbs-msg-status:hover {
   max-width: 58ch;
   margin: 2.1rem auto 0;
   font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-meta);
   line-height: 1.55;
   color: var(--muted);
   text-align: center;
@@ -2340,7 +2376,7 @@ a.bbs-msg-status:hover {
   margin-top: 0.95rem;
   text-align: center;
   color: var(--muted);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   letter-spacing: 0.12em;
 }
 
@@ -2365,6 +2401,18 @@ a.bbs-msg-status:hover {
     float: none;
     margin: 0.85rem 0;
     overflow-x: auto;
+  }
+
+  .vector-inset {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .vector-art,
+  .prose:not(.story-prose) .vector-art {
+    width: 180px;
+    max-width: 100%;
+    margin: 0 auto;
   }
 }
 
@@ -2563,7 +2611,7 @@ a.bbs-msg-status:hover {
 .bbs-tags-note {
   margin: 0 0 0.7rem;
   font-family: var(--font-prose);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-body);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -2573,7 +2621,7 @@ a.bbs-msg-status:hover {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.35rem 0.65rem;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-meta);
   padding-bottom: 0.85rem;
   border-bottom: 1px dashed var(--border-strong);
 }
@@ -2583,9 +2631,6 @@ a.bbs-msg-status:hover {
     display: none;
   }
 
-  .prose .pullquote-body {
-    font-size: var(--fs-3xl);
-  }
 
   .edition-toc-item {
     grid-template-columns: 4.5ch 1fr;
@@ -2595,18 +2640,15 @@ a.bbs-msg-status:hover {
     grid-column: 2;
   }
 
-  .edition-full-title {
-    font-size: 1.4rem;
-  }
 }
 
 /* Proportional prose size overrides (mono is default) */
 :root:is([data-prose='serif'], [data-prose='sans']) .prose {
-  font-size: var(--fs-3xl);
+  font-size: 1.1rem;
   line-height: 1.75;
 }
 
 :root:is([data-prose='serif'], [data-prose='sans']) .prose.story-prose {
-  font-size: var(--fs-lg);
+  font-size: 0.92rem;
   line-height: 1.48;
 }
