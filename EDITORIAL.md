@@ -84,12 +84,12 @@ Tags are enforced against the allowlist in [src/data/tags.ts](src/data/tags.ts) 
 - Every tag automatically generates a cross-board ledger at `/tag/<tag>` and an RSS 2.0 feed at `/tag/<tag>/rss.xml` (only populated tags are listed on `/boards` and in Back Issues' `All tags` dropdown).
 - **Adding a new tag:** Add it to `TAG_IDS` and `TAG_META` in [src/data/tags.ts](src/data/tags.ts). Because `src/content.config.ts` imports `TAG_IDS`, **restart `npm run dev`** after editing `src/data/tags.ts` so Astro reloads the updated Zod schema cleanly.
 
-### Optional ASCII woodcut overrides (`art`)
-By default, [src/utils/asciiArt.ts](src/utils/asciiArt.ts) picks a compact 3-line ASCII woodcut from the topic ID or board. You can override it with `art:` using any key in `getLeadStoryArt`:
+### Optional wireframe vector overrides (`art`)
+By default, [src/utils/vectorArt.ts](src/utils/vectorArt.ts) renders a stark 1980s 3D wireframe SVG keyed to the post ID or board (via [src/utils/asciiArt.ts](src/utils/asciiArt.ts)). You can override it with `art:` using any key:
 
-`owl`, `editorial`, `graph`, `modular`, `manuscript`, `sysex`, `engine`, `granular`, `chess`, `diskgraph`, `gopher`, `rss`, `bookmarks`, `arcade`, `ansi-draw`, `bbs`, `tools`, `culture`, `craft`.
+`graph`, `granular`, `chess`, `wad`, `radar`, `bbs`, `modular`, `diskgraph`, `gopher`, `arcade`, `manuscript`, `rss`, `sysex`, `bookmarks`, `engine`, `ansi-draw`, `craft`, `tools`, `culture`, `default`.
 
-*(The **night owl** mark is reserved for `art: "owl"` / `art: "editorial"` and the `/letters` page header.)*
+*(The ASCII **night owl** mark is preserved for `art: "owl"` / `art: "editorial"` and the `/letters` page header; the main site ape mark and 88×31 badges also stay ASCII.)*
 
 ---
 
