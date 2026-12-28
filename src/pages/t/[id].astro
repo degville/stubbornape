@@ -48,6 +48,15 @@ const figureStart = getTopicFigureOffset(topic, allTopics);
 const handle = author?.data.handle ?? topic.data.author.id;
 const sigToken = `~${handle}`;
 const sigParts = author ? `--\n${author.data.sig.trim()}`.split(sigToken) : [];
+const shortProjectUrl = topic.data.projectUrl
+  ? topic.data.projectUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '')
+  : '';
+const hasDossier = Boolean(
+  topic.data.category ||
+    topic.data.projectUrl ||
+    parentTopic ||
+    (topic.data.tags && topic.data.tags.length > 0)
+);
 ---
 
 <BaseLayout
@@ -61,95 +70,70 @@ const sigParts = author ? `--\n${author.data.sig.trim()}`.split(sigToken) : [];
     </h1>
     {articleStrap && <p class="article-strap">{articleStrap}</p>}
 
-    <div class="msg-header">
-      <div class="msg-header-row">
-        <span class="msg-label">FROM :</span>
-        <span>
-          <a href={`/~${handle}`}>~{handle}</a>
-          {author ? ` (${author.data.name})` : ''}
-        </span>
-      </div>
-      <div class="msg-header-row">
-        <span class="msg-label">BOARD :</span>
-        <span>
-          <a href={`/b/${topic.data.area.id}`}>{area?.data.title ?? topic.data.area.id}</a>
-        </span>
-      </div>
-      <div class="msg-header-row">
-        <span class="msg-label">POST :</span>
-        <span>
-          #{msgStr}
-          {topic.data.edition && (
-            <>
-              {' · '}
-              <a href={`/e/${formatEdition(topic.data.edition)}`}>
-                ed. #{formatEdition(topic.data.edition)}
-              </a>
-            </>
-          )}
-        </span>
-      </div>
-      <div class="msg-header-row">
-        <span class="msg-label">POSTED :</span>
-        <span>
-          <time datetime={topic.data.publishedAt}>{topic.data.publishedAt}</time>
-          {topic.data.updatedAt ? ` (upd. ${topic.data.updatedAt})` : ''}
-        </span>
-      </div>
-      <div class="msg-header-row">
-        <span class="msg-label">READ :</span>
-        <span>{readTime}</span>
-      </div>
-      {
-        topic.data.tags && topic.data.tags.length > 0 && (
-          <div class="msg-header-row full-span">
-            <span class="msg-label">TAGS :</span>
-            <span class="tag-inline-list">
-              {topic.data.tags.map((tag, idx) => (
-                <>
-                  {idx > 0 && <span class="ansi-muted"> · </span>}
-                  <a class={idx === 0 ? 'tag-link tag-link--primary' : 'tag-link'} href={`/tag/${tag}`}>#{tag}</a>
-                </>
-              ))}
-            </span>
-          </div>
-        )
-      }
-      {
-        topic.data.category && (
-          <div class="msg-header-row">
-            <span class="msg-label">KIND :</span>
-            <span>{topic.data.category}</span>
-          </div>
-        )
-      }
-      {
-        topic.data.projectUrl && (
-          <div class="msg-header-row full-span">
-            <span class="msg-label">LINK :</span>
-            <span>
-              <a href={topic.data.projectUrl} target="_blank" rel="noopener noreferrer">
-                {topic.data.projectUrl}
-              </a>
-            </span>
-          </div>
-        )
-      }
-      {
-        parentTopic && (
-          <div class="msg-header-row full-span">
-            <span class="msg-label">RE :</span>
-            <span>
-              <a href={`/t/${formatMsgId(parentTopic.data.msgId)}`}>
-                #{formatMsgId(parentTopic.data.msgId)} &mdash; {parentTopic.data.title}
-              </a>
-            </span>
-          </div>
-        )
-      }
+    <div class="article-byline">
+      <a href={`/~${handle}`}>~{handle}</a>{author ? ` (${author.data.name})` : ''}
+      {' · '}
+      <a href={`/b/${topic.data.area.id}`}>{area?.data.title ?? topic.data.area.id}</a>
+      {' · '}
+      <span class="ansi-amber">#{msgStr}</span>{topic.data.edition && (
+        <>
+          {' ('}
+          <a href={`/e/${formatEdition(topic.data.edition)}`}>
+            ed. #{formatEdition(topic.data.edition)}
+          </a>
+          {')'}
+        </>
+      )}
+      {' · '}
+      <time datetime={topic.data.publishedAt}>{topic.data.publishedAt}</time>{topic.data.updatedAt ? ` (upd. ${topic.data.updatedAt})` : ''}
+      {' · '}
+      {readTime}
     </div>
 
     <DropCapProse artHtml={articleArt.html} edition={topic.data.edition} figureStart={figureStart}>
+      {hasDossier && (
+        <aside slot="lead" class="post-dossier" aria-label="Post details">
+          {topic.data.category && (
+            <div class="post-dossier-row">
+              <span class="post-dossier-label">KIND</span>
+              <span class="post-dossier-value">{topic.data.category}</span>
+            </div>
+          )}
+          {topic.data.projectUrl && (
+            <div class="post-dossier-row post-dossier-row--wide">
+              <span class="post-dossier-label">LINK</span>
+              <span class="post-dossier-value">
+                <a href={topic.data.projectUrl} target="_blank" rel="noopener noreferrer">
+                  {shortProjectUrl} &#x2197;
+                </a>
+              </span>
+            </div>
+          )}
+          {parentTopic && (
+            <div class="post-dossier-row">
+              <span class="post-dossier-label">RE</span>
+              <span class="post-dossier-value">
+                <a href={`/t/${formatMsgId(parentTopic.data.msgId)}`} title={parentTopic.data.title}>
+                  #{formatMsgId(parentTopic.data.msgId)}
+                </a>
+              </span>
+            </div>
+          )}
+          {topic.data.tags && topic.data.tags.length > 0 && (
+            <div class="post-dossier-row post-dossier-row--wide">
+              <span class="post-dossier-label">TAGS</span>
+              <span class="post-dossier-value tag-inline-list">
+                {topic.data.tags.map((tag, idx) => (
+                  <>
+                    {idx > 0 && <span class="ansi-muted"> · </span>}
+                    <a class={idx === 0 ? 'tag-link tag-link--primary' : 'tag-link'} href={`/tag/${tag}`}>#{tag}</a>
+                  </>
+                ))}
+              </span>
+            </div>
+          )}
+        </aside>
+      )}
       <Content />
     </DropCapProse>
 

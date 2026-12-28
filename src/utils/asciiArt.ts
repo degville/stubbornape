@@ -82,13 +82,35 @@ const VOID_TAGS = new Set(['br', 'hr', 'img', 'input', 'meta', 'link', 'wbr']);
 export function injectProseArtHtml(
   html: string,
   artHtml: string,
-  minWordsBefore = 38
+  minWordsBefore = 38,
+  placement: 'first-para-right' | 'second-para-left' = 'first-para-right'
 ): string {
   const firstParaMatch = /(<p[^>]*>)([\s\S]*?)(<\/p>)/.exec(html);
   if (!firstParaMatch) return html;
 
   const [fullPara, openTag, innerHtml, closeTag] = firstParaMatch;
   const startIdx = firstParaMatch.index;
+  const isVector = artHtml.trimStart().startsWith('<svg');
+  const insetClass = isVector ? 'ascii-inset vector-inset' : 'ascii-inset';
+
+  if (placement === 'second-para-left') {
+    const rest = html.slice(startIdx + fullPara.length);
+    const nextPara = /<p[\s>]/.exec(rest);
+    if (nextPara) {
+      return (
+        html.slice(0, startIdx + fullPara.length) +
+        rest.slice(0, nextPara.index) +
+        `<div class="${insetClass} ascii-inset--left" aria-hidden="true">${artHtml}</div>` +
+        rest.slice(nextPara.index)
+      );
+    }
+    return (
+      html.slice(0, startIdx + fullPara.length) +
+      `<div class="${insetClass} ascii-inset--block" aria-hidden="true">${artHtml}</div>` +
+      rest
+    );
+  }
+
   const tokens = innerHtml.split(/(<[^>]+>)/g);
 
   const countWords = (text: string) =>
@@ -136,16 +158,12 @@ export function injectProseArtHtml(
       pieceOut += segment + delim;
       wordsSeen += countWords(segment);
       if (!injected && delim && wordsSeen >= minWordsBefore && totalWords - wordsSeen >= 18) {
-        const cls = artHtml.trimStart().startsWith('<svg') ? 'ascii-inset vector-inset' : 'ascii-inset';
-        pieceOut += `<span class="${cls}" aria-hidden="true">${artHtml}</span>`;
+        pieceOut += `<span class="${insetClass}" aria-hidden="true">${artHtml}</span>`;
         injected = true;
       }
     }
     rebuilt.push(pieceOut);
   }
-
-  const isVector = artHtml.trimStart().startsWith('<svg');
-  const insetClass = isVector ? 'ascii-inset vector-inset' : 'ascii-inset';
 
   if (injected) {
     return (

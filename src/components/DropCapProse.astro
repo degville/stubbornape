@@ -14,7 +14,10 @@ const { artHtml, edition, figureStart } = Astro.props;
 const html = await Astro.slots.render('default');
 const withFigures = enhanceHtmlFigures(html, edition, figureStart ?? 0);
 const withPullQuotes = enhanceHtmlPullQuotes(withFigures);
-const withArt = artHtml ? injectProseArtHtml(withPullQuotes, artHtml, 38) : withPullQuotes;
+const hasLead = Astro.slots.has('lead');
+const withArt = artHtml
+  ? injectProseArtHtml(withPullQuotes, artHtml, 38, hasLead ? 'second-para-left' : 'first-para-right')
+  : withPullQuotes;
 const withDropCap = injectHtmlDropCap(withArt);
 
 function injectEndMark(content: string): string {
@@ -28,4 +31,7 @@ function injectEndMark(content: string): string {
 const transformed = injectEndMark(withDropCap);
 ---
 
-<div class="prose" set:html={transformed} />
+<div class="prose">
+  <slot name="lead" />
+  <Fragment set:html={transformed} />
+</div>
