@@ -196,10 +196,10 @@ Letter body in Markdown...
 ## 7. Pre-Publish Checklist
 
 ```sh
-npm run check        # runs check:content && build && audit:layout
+npm run check        # runs check:content && build && audit:dist (audits the built dist/ via astro preview)
 npm run check:content # validates unique IDs, YYYY-MM-DD dates, cross-refs, tags, and lead flags
 npm run build        # validates Zod schemas, optimizes images, builds static site + .txt/RSS feeds
-npm run audit:layout # checks overflow, clipping, overlaps, images, and active nav at 360px, 390px, and 1280px
+npm run audit:layout # checks overflow, clipping, overlaps, images, and active nav at 360px, 390px, and 1280px (against the running dev server)
 npm run newsletter:draft -- --dry-run # previews latest edition email for Buttondown (no API call)
 npm run newsletter:draft              # pushes latest edition as a Buttondown draft (requires BUTTONDOWN_API_KEY)
 ```

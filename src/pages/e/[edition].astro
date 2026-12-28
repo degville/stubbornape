@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EditionComplete from '../../components/EditionComplete.astro';
-import SubscribeForm from '../../components/SubscribeForm.astro';
+import SubscribeStrip from '../../components/SubscribeStrip.astro';
 import { formatEdition } from '../../utils/poll';
 
 export async function getStaticPaths() {
@@ -39,13 +39,7 @@ const editionStr = formatEdition(editionEntry.data.edition);
   />
 
   <div class="reading-column">
-    <section class="subscribe-strip subscribe-strip--edition" aria-label="Weekly newsletter">
-      <p class="subscribe-strip-copy">
-        Complete plain-text edition every Wednesday at 02:00 UTC.{' '}
-        <a href="/subscribe">[Details &rarr;]</a>
-      </p>
-      <SubscribeForm idPrefix={`edition-${editionStr}`} compact />
-    </section>
+    <SubscribeStrip idPrefix={`edition-${editionStr}`} />
 
     <nav class="serial-nav" aria-label="Edition navigation">
       <span>

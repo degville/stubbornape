@@ -9,8 +9,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "audit:layout": "node scripts/layout-audit.mjs",
+    "audit:dist": "node scripts/audit-dist.mjs",
     "check:content": "node scripts/check-content.mjs",
-    "check": "npm run check:content && npm run build && npm run audit:layout",
+    "check": "npm run check:content && npm run build && npm run audit:dist",
     "newsletter:draft": "node scripts/newsletter-push.mjs"
   },
   "dependencies": {

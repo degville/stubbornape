@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TopicRow from '../components/TopicRow.astro';
 import { getPrimaryTag } from '../data/tags';
 import { formatMsgId, getExcerpt, getReadingTime } from '../utils/poll';
 
@@ -57,31 +58,16 @@ const topics = (await getCollection('topics'))
     <ol class="topic-ledger">
       {
         topics.map((topic) => {
-          const msgStr = formatMsgId(topic.data.msgId);
-          const excerpt = getExcerpt(topic.data.excerpt, topic.body);
-          const readTime = getReadingTime(topic.body);
           return (
-            <li class="ledger-row">
-              <span class="ledger-id">#{msgStr}</span>
-              <div class="ledger-main">
-                <a class="ledger-title" href={`/t/${msgStr}`}>
-                  {topic.data.title}
-                </a>
-                {excerpt && <p class="ledger-excerpt">{excerpt}</p>}
-                <div class="ledger-meta">
-                  <a href={`/b/${topic.data.area.id}`}>{topic.data.area.id}</a>
-                  <span>
-                    posted <time datetime={topic.data.publishedAt}>{topic.data.publishedAt}</time>
-                  </span>
-                  <span>{readTime}</span>
-                </div>
-              </div>
-              <div class="ledger-aside">
-                <a class="status-tag" href={`/tag/${getPrimaryTag(topic.data.tags)}`}>
-                  [{getPrimaryTag(topic.data.tags)}]
-                </a>
-              </div>
-            </li>
+            <TopicRow
+              msgStr={formatMsgId(topic.data.msgId)}
+              title={topic.data.title}
+              excerpt={getExcerpt(topic.data.excerpt, topic.body)}
+              readTime={getReadingTime(topic.body)}
+              publishedAt={topic.data.publishedAt}
+              tag={getPrimaryTag(topic.data.tags)}
+              board={{ id: topic.data.area.id, label: topic.data.area.id }}
+            />
           );
         })
       }

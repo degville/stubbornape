@@ -62,10 +62,12 @@ The site keeps constraints that **actively improve writing, reading, and communi
 ├── astro.config.mjs                 # Static Astro config (site: https://stubbornape.com)
 ├── package.json
 ├── public/
+│   ├── _headers                     # Cloudflare static-asset headers (immutable cache for /_astro/*)
 │   ├── favicon.svg                  # Retro terminal >8| emoticon favicon
 │   ├── favicon-32x32.png            # 32x32 PNG favicon fallback
 │   └── apple-touch-icon.png         # 180x180 square touch icon
 ├── scripts/
+│   ├── audit-dist.mjs               # Serves dist/ via `astro preview` and runs the layout audit against it
 │   ├── check-content.mjs            # Cross-file content integrity checker (IDs, dates, refs, tags, lead)
 │   ├── layout-audit.mjs             # Headless Chrome CDP layout audit (360px, 390px, 1280px)
 │   └── newsletter-push.mjs          # Zero-dep Buttondown API draft/schedule script (reads dist/e/NNN.txt)
@@ -87,6 +89,8 @@ The site keeps constraints that **actively improve writing, reading, and communi
     │   ├── EditionComplete.astro    # Complete full-text edition view with TOC (no Read more)
     │   ├── EditionNewsletter.astro  # Front Page broadsheet layout & dynamic Lead/column balancing
     │   ├── SubscribeForm.astro      # Pure-HTML utilitarian newsletter signup form
+    │   ├── SubscribeStrip.astro     # One-line subscribe strip used on /e/[edition] and /latest
+    │   ├── TopicRow.astro           # Shared ledger row for /b/[board], /tag/[tag], and /~[handle]
     │   └── VerdictLine.astro        # Optional end-of-review word-only verdict tearline
     ├── layouts/
     │   └── BaseLayout.astro         # Masthead, nav, theme/font/meta, scissors rule, fortune EOF footer
@@ -170,9 +174,10 @@ npm run dev                   # local dev server (http://localhost:4321)
 npm run dev -- --host 0.0.0.0 # accessible on local LAN
 npm run build                 # outputs static site to ./dist
 npm run preview               # preview the built ./dist directory
-npm run check                 # runs check:content && build && audit:layout
+npm run check                 # runs check:content && build && audit:dist (audits the built dist/ via astro preview)
 npm run check:content         # validates uniqueness, dates, cross-refs, tags, and lead flags
-npm run audit:layout          # headless Chrome layout & overflow audit (360px, 390px, 1280px)
+npm run audit:layout          # headless Chrome audit against the running dev server (360px, 390px, 1280px)
+npm run audit:dist            # same audit against a fresh `astro preview` of ./dist
 npm run newsletter:draft -- --dry-run # preview Buttondown email from built dist/e/NNN.txt
 ```
 

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EditionComplete from '../components/EditionComplete.astro';
-import SubscribeForm from '../components/SubscribeForm.astro';
+import SubscribeStrip from '../components/SubscribeStrip.astro';
 import { formatEdition } from '../utils/poll';
 
 const editions = (await getCollection('editions')).sort((a, b) => a.data.edition - b.data.edition);
@@ -30,13 +30,7 @@ const editionStr = formatEdition(latestEdition.data.edition);
   />
 
   <div class="reading-column">
-    <section class="subscribe-strip subscribe-strip--edition" aria-label="Weekly newsletter">
-      <p class="subscribe-strip-copy">
-        Complete plain-text edition every Wednesday at 02:00 UTC.{' '}
-        <a href="/subscribe">[Details &rarr;]</a>
-      </p>
-      <SubscribeForm idPrefix="latest" compact />
-    </section>
+    <SubscribeStrip idPrefix="latest" />
 
     <nav class="serial-nav" aria-label="Latest edition navigation">
       <span>

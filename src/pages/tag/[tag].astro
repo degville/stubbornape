@@ -1,8 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicRow from '../../components/TopicRow.astro';
 import { TAG_IDS, TAG_META, getPrimaryTag, type TagId } from '../../data/tags';
-import { formatEdition, formatMsgId, getExcerpt, getReadingTime } from '../../utils/poll';
+import { formatMsgId, getExcerpt, getReadingTime } from '../../utils/poll';
 
 export function getStaticPaths() {
   return TAG_IDS.map((tag) => ({
@@ -72,38 +73,18 @@ const rssHref = `/tag/${tag}/rss.xml`;
         {topics.map((topic) => {
           const author = memberMap.get(topic.data.author.id);
           const board = boardMap.get(topic.data.area.id);
-          const handle = author?.data.handle ?? topic.data.author.id;
-          const msgStr = formatMsgId(topic.data.msgId);
-          const excerpt = getExcerpt(topic.data.excerpt, topic.body);
-          const readTime = getReadingTime(topic.body);
           return (
-            <li class="ledger-row">
-              <span class="ledger-id">#{msgStr}</span>
-              <div class="ledger-main">
-                <a class="ledger-title" href={`/t/${msgStr}`}>
-                  {topic.data.title}
-                </a>
-                {excerpt && <p class="ledger-excerpt">{excerpt}</p>}
-                <div class="ledger-meta">
-                  <a href={`/b/${topic.data.area.id}`}>{board?.data.title ?? topic.data.area.id}</a>
-                  <a href={`/~${handle}`}>~{handle}</a>
-                  <span>
-                    posted <time datetime={topic.data.publishedAt}>{topic.data.publishedAt}</time>
-                  </span>
-                  <span>{readTime}</span>
-                  {topic.data.edition && (
-                    <a href={`/e/${formatEdition(topic.data.edition)}`}>
-                      ed. #{formatEdition(topic.data.edition)}
-                    </a>
-                  )}
-                </div>
-              </div>
-              <div class="ledger-aside">
-                <a class="status-tag" href={`/tag/${getPrimaryTag(topic.data.tags)}`}>
-                  [{getPrimaryTag(topic.data.tags)}]
-                </a>
-              </div>
-            </li>
+            <TopicRow
+              msgStr={formatMsgId(topic.data.msgId)}
+              title={topic.data.title}
+              excerpt={getExcerpt(topic.data.excerpt, topic.body)}
+              readTime={getReadingTime(topic.body)}
+              publishedAt={topic.data.publishedAt}
+              tag={getPrimaryTag(topic.data.tags)}
+              board={{ id: topic.data.area.id, label: board?.data.title ?? topic.data.area.id }}
+              handle={author?.data.handle ?? topic.data.author.id}
+              edition={topic.data.edition}
+            />
           );
         })}
       </ol>

@@ -1,0 +1,17 @@
+---
+import SubscribeForm from './SubscribeForm.astro';
+
+interface Props {
+  idPrefix: string;
+}
+
+const { idPrefix } = Astro.props;
+---
+
+<section class="subscribe-strip subscribe-strip--edition" aria-label="Weekly newsletter">
+  <p class="subscribe-strip-copy">
+    Complete plain-text edition every Wednesday at 02:00 UTC.{' '}
+    <a href="/subscribe">[Details &rarr;]</a>
+  </p>
+  <SubscribeForm idPrefix={idPrefix} compact />
+</section>

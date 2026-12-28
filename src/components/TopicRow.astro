@@ -1,0 +1,47 @@
+---
+import { formatEdition } from '../utils/poll';
+
+interface Props {
+  msgStr: string;
+  title: string;
+  excerpt?: string;
+  readTime: string;
+  publishedAt: string;
+  tag: string;
+  board?: { id: string; label: string };
+  handle?: string;
+  edition?: number;
+}
+
+const { msgStr, title, excerpt, readTime, publishedAt, tag, board, handle, edition } = Astro.props;
+---
+
+<li class="ledger-row">
+  <span class="ledger-id">#{msgStr}</span>
+  <div class="ledger-main">
+    <a class="ledger-title" href={`/t/${msgStr}`}>
+      {title}
+    </a>
+    {excerpt && <p class="ledger-excerpt">{excerpt}</p>}
+    <div class="ledger-meta">
+      {board && <a href={`/b/${board.id}`}>{board.label}</a>}
+      {handle && <a href={`/~${handle}`}>~{handle}</a>}
+      <span>
+        posted <time datetime={publishedAt}>{publishedAt}</time>
+      </span>
+      <span>{readTime}</span>
+      {
+        edition && (
+          <a href={`/e/${formatEdition(edition)}`}>
+            ed. #{formatEdition(edition)}
+          </a>
+        )
+      }
+    </div>
+  </div>
+  <div class="ledger-aside">
+    <a class="status-tag" href={`/tag/${tag}`}>
+      [{tag}]
+    </a>
+  </div>
+</li>
