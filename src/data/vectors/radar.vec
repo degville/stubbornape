@@ -1,5 +1,5 @@
 label Wireframe audio radar sweep
-camera rx=0.68 ry=-0.18 dist=4.1 scale=178 cx=90 cy=60
+camera rx=1.14 ry=0.84 rz=2.34 dist=4.1 scale=178 cx=90 cy=60
 
 # Concentric octagonal sweep rings
 ring 0,0,0 1.25 8 phase=0.3927

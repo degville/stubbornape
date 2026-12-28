@@ -1,5 +1,5 @@
 label Wireframe open manuscript
-camera rx=0.58 ry=-0.28 dist=4.3 scale=178 cx=90 cy=62
+camera rx=-0.74 ry=-2.6 rz=0 dist=4.3 scale=178 cx=90 cy=62
 
 # Open pages
 poly 0,-0.04,-0.92 -1.28,0.24,-0.92 -1.28,0.24,0.92 0,-0.04,0.92 closed

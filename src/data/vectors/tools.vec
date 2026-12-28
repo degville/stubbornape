@@ -1,5 +1,5 @@
 label Wireframe hex tool ring
-camera rx=0.44 ry=-0.44 dist=4.2 scale=178 cx=90 cy=60
+camera rx=-1.64 ry=-0.44 rz=0 dist=4.2 scale=178 cx=90 cy=60
 
 loft 1.05@-0.34 1.05@0.34 sides=6 phase=0
 ring 0,0.34,0 0.52 6 phase=0 cyan

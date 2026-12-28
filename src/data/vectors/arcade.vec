@@ -1,13 +1,12 @@
 label Wireframe lunar rover
-camera rx=0.16 ry=-0.28 dist=4.4 scale=168 cx=90 cy=68
+camera rx=-0.04 ry=0 rz=0.2 dist=4.4 scale=168 cx=90 cy=68
 
 # Rover hull and cabin
 box -0.18,0.34,0 0.62,0.18,0.32
 box -0.08,0.64,0 0.28,0.14,0.22
 
 # Wheels
-diamond -0.58,0.1,0.34 r=5 amber
-diamond 0.22,0.1,0.34 r=5 amber
+
 diamond -0.58,0.1,-0.34 r=5 amber
 diamond 0.22,0.1,-0.34 r=5 amber
 

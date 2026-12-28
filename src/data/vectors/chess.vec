@@ -1,5 +1,5 @@
 label Wireframe chess rook
-camera rx=0.38 ry=0.56 dist=4.3 scale=170 cx=86 cy=88
+camera rx=-0.72 ry=2.84 rz=-0.04 dist=4.3 scale=170 cx=92 cy=88
 
 # Stepped square-prism rook body
 loft 0.56@0 0.52@0.22 0.32@0.34 0.28@1.08 0.46@1.24 0.46@1.54 sides=4 phase=0.785398

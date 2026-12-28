@@ -1,5 +1,5 @@
 label Wireframe storage I/O bar chart
-camera rx=0.26 ry=-0.36 dist=4.5 scale=175 cx=90 cy=78
+camera rx=-0.38 ry=-0.36 rz=0 dist=4.5 scale=175 cx=90 cy=92
 
 # Four 3D I/O bars
 box -1.08,0.275,0 0.24,0.275,0.24

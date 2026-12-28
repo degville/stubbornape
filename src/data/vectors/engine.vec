@@ -1,5 +1,5 @@
 label Wireframe 3D game engine tesseract
-camera rx=0.42 ry=0.54 rz=0.12 dist=4.2 scale=185 cx=90 cy=60
+camera rx=0.02 ry=-0.1 rz=0 dist=4.2 scale=185 cx=90 cy=60
 
 # Outer cube
 box 0,0,0 0.92,0.92,0.92 amber

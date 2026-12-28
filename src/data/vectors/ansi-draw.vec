@@ -1,5 +1,5 @@
 label Wireframe ANSI drawing canvas
-camera rx=0.46 ry=-0.36 dist=4.4 scale=178 cx=90 cy=62
+camera rx=-0.42 ry=0.34 rz=0 dist=4.4 scale=178 cx=90 cy=62
 
 # Canvas frame and extruded voxel blocks
 poly -1.25,-0.02,-0.78 1.25,-0.02,-0.78 1.25,-0.02,0.78 -1.25,-0.02,0.78 closed

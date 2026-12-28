@@ -1,5 +1,5 @@
 label Wireframe bipyramid
-camera rx=0.34 ry=0.46 dist=4.2 scale=178 cx=90 cy=60
+camera rx=0.32 ry=-0.04 rz=0.06 dist=4.2 scale=178 cx=90 cy=60
 
 v top 0,1.12,0
 v bot 0,-1.12,0

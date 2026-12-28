@@ -1,5 +1,5 @@
 label Wireframe hardware synthesizer
-camera rx=0.48 ry=-0.32 dist=4.4 scale=185 cx=90 cy=66
+camera rx=-0.32 ry=2.64 rz=0.02 dist=4.4 scale=185 cx=90 cy=66
 
 # Wedge body
 v b0 -1.25,-0.22,-0.62
