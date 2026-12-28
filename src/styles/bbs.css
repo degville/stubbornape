@@ -198,6 +198,15 @@ a:hover {
   text-decoration: underline;
 }
 
+.masthead-boards a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.masthead-boards a:hover {
+  text-decoration: underline;
+}
+
 .masthead-strap {
   color: var(--ink);
 }
@@ -659,7 +668,9 @@ a:hover {
 }
 
 .vec-primary,
-.vec-accent {
+.vec-accent,
+.vec-green,
+.vec-magenta {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -674,6 +685,37 @@ a:hover {
 .vec-accent {
   stroke: var(--ansi-cyan);
   stroke-width: 1.35;
+}
+
+.vec-green {
+  stroke: var(--ansi-green);
+  stroke-width: 1.05;
+}
+
+.vec-magenta {
+  stroke: var(--ansi-magenta);
+  stroke-width: 1.05;
+}
+
+.vec-edge {
+  stroke-width: 0.9;
+  opacity: 0.85;
+}
+
+.vec-dot--amber {
+  fill: var(--ansi-amber);
+}
+
+.vec-dot--cyan {
+  fill: var(--ansi-cyan);
+}
+
+.vec-dot--green {
+  fill: var(--ansi-green);
+}
+
+.vec-dot--magenta {
+  fill: var(--ansi-magenta);
 }
 
 :root[data-theme='terminal'] .vector-art {

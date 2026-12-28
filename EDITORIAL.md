@@ -84,12 +84,43 @@ Tags are enforced against the allowlist in [src/data/tags.ts](src/data/tags.ts) 
 - Every tag automatically generates a cross-board ledger at `/tag/<tag>` and an RSS 2.0 feed at `/tag/<tag>/rss.xml` (only populated tags are listed on `/boards` and in Back Issues' `All tags` dropdown).
 - **Adding a new tag:** Add it to `TAG_IDS` and `TAG_META` in [src/data/tags.ts](src/data/tags.ts). Because `src/content.config.ts` imports `TAG_IDS`, **restart `npm run dev`** after editing `src/data/tags.ts` so Astro reloads the updated Zod schema cleanly.
 
-### Optional wireframe vector overrides (`art`)
-By default, [src/utils/vectorArt.ts](src/utils/vectorArt.ts) renders a stark 1980s 3D wireframe SVG keyed to the post ID or board (via [src/utils/asciiArt.ts](src/utils/asciiArt.ts)). You can override it with `art:` using any key:
+### Optional wireframe vector illustrations (`art` & `.vec` files)
+By default, posts display a stark 1980s wireframe SVG compiled from plain-text recipes in **`src/data/vectors/<key>.vec`** by the shared house-style compiler [src/utils/vectorCompiler.ts](src/utils/vectorCompiler.ts) (fixed `180×120` canvas, `non-scaling-stroke`, theme ANSI classes `amber`, `cyan`, `green`, `magenta`). You can override a post's illustration with `art:` using any filename stem in `src/data/vectors/`:
 
 `graph`, `granular`, `chess`, `wad`, `radar`, `bbs`, `modular`, `diskgraph`, `gopher`, `arcade`, `manuscript`, `rss`, `sysex`, `bookmarks`, `engine`, `ansi-draw`, `craft`, `tools`, `culture`, `default`.
 
 *(The ASCII **night owl** mark is preserved for `art: "owl"` / `art: "editorial"` and the `/letters` page header; the main site ape mark and 88×31 badges also stay ASCII.)*
+
+#### `.vec` file syntax
+Each file is plain, Git-diffable text with comments (`# ...`) and any mix of directives:
+
+- **Header**: `label <accessible text>`, `camera rx=<n> ry=<n> rz=<n> dist=<n> scale=<n> cx=<n> cy=<n>`
+- **3D primitives** (optional trailing color `amber|cyan|green|magenta`):
+  - `v <id> x,y,z` and `e <id1> <id2> [color]` — named vertices and edges
+  - `box cx,cy,cz hw,hh,hd [color]` — wireframe rectangular prism
+  - `line x1,y1,z1 -> x2,y2,z2 [color]` — single 3D segment
+  - `poly p1 p2 ... [closed] [color]` — 3D polyline / polygon
+  - `ring cx,cy,cz radius sides [phase=] [plane=xz|xy|yz] [color]`
+  - `loft r1@y1 r2@y2 ... [sides=4|6|8] [cx=] [cz=] [phase=] [color]` — stacked coaxial rings with struts
+  - `diamond <id|x,y,z> [r=3.5] [color]`, `quad <p1> -> <p2> [droop=30] [color]`, `arc <id|x,y,z> r=<px> [from=-55] [to=55] [color]`
+- **2D node graphs**: `node <id> <x> <y> [r=2.4] [color]` and `link <id1> <id2> [color]`
+- **ASCII block modes** (closed by `end`):
+  - `ascii-graph` — draw nodes with `a/A` (amber), `c/C` (cyan), `g/G` (green), `m/M` (magenta); uppercase makes a larger hub dot; connect neighbouring nodes with `-`, `|`, `/`, `\`.
+  - `ascii-terrain [zspan=2.0] [xspan=4.0] [height=1.4] [color=amber]` — rows of digits `0`–`9` (or `.`) projected as receding 3D wireframe wave ridges.
+
+```text
+label ASCII terrain sketch
+camera rx=0.45 ry=-0.25 dist=4.2 scale=165 cx=90 cy=78
+
+ascii-terrain zspan=2.0 xspan=4.0 height=1.4 color=amber
+0012310
+0248520
+0136210
+end
+```
+
+#### Local `/_vectors` workbench (dev only)
+Run `npm run dev` and open **`http://localhost:4322/_vectors`** to browse every `.vec` file side by side, tweak 3D `camera` angles with live sliders, **click-and-drag 2D graph nodes** (like `graph.vec`), load ASCII graph/terrain starters, and click **`[save file]`** (or press **`Cmd/Ctrl+S`**) to overwrite `src/data/vectors/<key>.vec` directly (or rename the filename input to save a new one). You can also `[copy .vec]` or `[download]`. The `/_vectors` route and save endpoint are dev-only and excluded from production `dist/` builds.
 
 ---
 

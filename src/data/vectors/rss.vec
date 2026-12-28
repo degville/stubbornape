@@ -1,0 +1,33 @@
+label Wireframe RSS dish antenna
+camera rx=-0.22 ry=-0.4 rz=0.06 dist=4.3 scale=198 cx=95 cy=61
+
+# Dish rim vertices
+v base -0.62,0.08,0
+v tip 0.22,0.26,0.1
+v r0 0.02,0.42,0.2
+v r1 -0.18,0.88,0.18
+v r2 -0.34,0.88,0.02
+v r3 -0.52,0.42,-0.18
+v r4 -0.52,-0.22,-0.18
+v r5 -0.34,-0.66,0.02
+v r6 -0.18,-0.66,0.18
+v r7 0.02,-0.22,0.2
+
+poly r0 r1 r2 r3 r4 r5 r6 r7 closed
+e base r0
+e base r1
+e base r2
+e base r3
+e base r4
+e base r5
+e base r6
+e base r7
+e base tip
+poly base -0.62,-0.82,0 -1.02,-0.96,0
+line -0.62,-0.82,0 -> -0.22,-0.96,0
+
+# Cyan broadcast arcs
+diamond tip r=3 cyan
+arc tip r=16 from=-55 to=55 cyan
+arc tip r=29 from=-55 to=55 cyan
+arc tip r=42 from=-55 to=55 cyan

@@ -1,0 +1,11 @@
+label Wireframe CRT terminal
+camera rx=0.2 ry=-0.44 dist=4.4 scale=185 cx=90 cy=62
+
+# CRT cabinet and base
+box 0,0.1,0 1.05,0.78,0.78
+box 0,-0.82,0.12 0.92,0.14,0.56
+poly -0.82,-0.48,0.8 0.82,-0.48,0.8 0.82,0.66,0.8 -0.82,0.66,0.8 closed
+
+# Cyan >_ prompt
+poly -0.54,0.22,0.82 -0.3,0.08,0.82 -0.54,-0.06,0.82 cyan
+line -0.14,-0.08,0.82 -> 0.16,-0.08,0.82 cyan

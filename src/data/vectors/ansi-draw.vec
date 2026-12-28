@@ -1,0 +1,11 @@
+label Wireframe ANSI drawing canvas
+camera rx=0.46 ry=-0.36 dist=4.4 scale=178 cx=90 cy=62
+
+# Canvas frame and extruded voxel blocks
+poly -1.25,-0.02,-0.78 1.25,-0.02,-0.78 1.25,-0.02,0.78 -1.25,-0.02,0.78 closed
+box -0.56,0.24,0.12 0.26,0.24,0.26
+box 0.18,0.44,-0.18 0.26,0.44,0.26
+
+# Cyan stylus vector
+line 1.18,1.05,0.42 -> 0.62,0.02,0.34 cyan
+diamond 0.62,0.02,0.34 r=3.8 cyan

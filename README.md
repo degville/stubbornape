@@ -82,7 +82,10 @@ The site keeps constraints that **actively improve writing, reading, and communi
     │   └── topics/                  # Numbered articles (001-mbse-bbs.md .. 014-chess-tui.md)
     ├── data/
     │   ├── fortunes.txt             # Standard %-delimited BSD fortune cookie file
-    │   └── tags.ts                  # Curated cross-board subject tag allowlist & metadata
+    │   ├── tags.ts                  # Curated cross-board subject tag allowlist & metadata
+    │   └── vectors/                 # Plain-text `.vec` wireframe & ASCII-graph recipes
+    ├── dev/
+    │   └── VectorStudio.astro       # Dev-only /_vectors workbench (injected only in `astro dev`)
     ├── components/
     │   ├── BackIssuesView.astro     # 3-month interactive calendar, monthly editions, global search
     │   ├── DropCapProse.astro       # Injects figure plates, pull quotes, floated ASCII art, drop caps, and >8| end mark
@@ -119,7 +122,8 @@ The site keeps constraints that **actively improve writing, reading, and communi
     │   └── bbs.css                  # Paper & Terminal themes, broadsheet grid, calendar, plates, BBS scan
     └── utils/
         ├── asciiArt.ts              # Night owl house mark, 88x31 badges, art key resolver
-        ├── vectorArt.ts             # Build-time 1980s 3D wireframe SVG generator for posts
+        ├── vectorArt.ts             # Loads and compiles src/data/vectors/*.vec via vectorCompiler
+        ├── vectorCompiler.ts        # Shared plain-text .vec compiler (3D meshes, 2D graphs, ASCII modes)
         ├── calendar.ts              # Monday-first 3-month calendar builder
         ├── dropCap.ts               # 36-glyph (A-Z, 0-9) 3-line Unicode half-block font
         ├── figures.ts               # Automated FIG. XXX.YY archival plates & raw/RSS image handling

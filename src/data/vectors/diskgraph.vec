@@ -1,0 +1,15 @@
+label Wireframe storage I/O bar chart
+camera rx=0.26 ry=-0.36 dist=4.5 scale=175 cx=90 cy=78
+
+# Four 3D I/O bars
+box -1.08,0.275,0 0.24,0.275,0.24
+box -0.36,0.66,0 0.24,0.66,0.24
+box 0.36,0.44,0 0.24,0.44,0.24
+box 1.08,0.82,0 0.24,0.82,0.24
+
+# Peak-hold trace
+poly -1.08,0.79,0.26 -0.36,1.56,0.26 0.36,1.12,0.26 1.08,1.88,0.26 cyan
+diamond -1.08,0.79,0.26 r=2.5 cyan
+diamond -0.36,1.56,0.26 r=2.5 cyan
+diamond 0.36,1.12,0.26 r=2.5 cyan
+diamond 1.08,1.88,0.26 r=2.5 cyan

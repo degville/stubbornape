@@ -1,0 +1,16 @@
+label Wireframe Gopher tunnel
+camera rx=0.08 ry=-0.22 dist=4.1 scale=168 cx=90 cy=60
+
+# Nested receding frames
+poly -1.42,-0.96,-1 1.42,-0.96,-1 1.42,0.96,-1 -1.42,0.96,-1 closed
+poly -1.06,-0.72,0.1 1.06,-0.72,0.1 1.06,0.72,0.1 -1.06,0.72,0.1 closed
+poly -0.7,-0.48,1.2 0.7,-0.48,1.2 0.7,0.48,1.2 -0.7,0.48,1.2 closed
+
+# Corner depth rays
+line -1.42,-0.96,-1 -> -0.7,-0.48,1.2
+line 1.42,-0.96,-1 -> 0.7,-0.48,1.2
+line 1.42,0.96,-1 -> 0.7,0.48,1.2
+line -1.42,0.96,-1 -> -0.7,0.48,1.2
+
+# Distant cursor diamond
+diamond 0,0,1.2 r=5.4 cyan

@@ -1,0 +1,36 @@
+label Wireframe Doom WAD sector hallway
+camera rx=0.06 ry=-0.18 dist=3.9 scale=170 cx=90 cy=60
+
+# Outer chamfered sector
+v o0 -0.78,-0.96,-1
+v o1 0.78,-0.96,-1
+v o2 1.42,-0.34,-1
+v o3 1.42,0.62,-1
+v o4 0.78,0.96,-1
+v o5 -0.78,0.96,-1
+v o6 -1.42,0.62,-1
+v o7 -1.42,-0.34,-1
+
+# Inner distant sector
+v i0 -0.37,-0.46,1.1
+v i1 0.37,-0.46,1.1
+v i2 0.68,-0.16,1.1
+v i3 0.68,0.3,1.1
+v i4 0.37,0.46,1.1
+v i5 -0.37,0.46,1.1
+v i6 -0.68,0.3,1.1
+v i7 -0.68,-0.16,1.1
+
+poly o0 o1 o2 o3 o4 o5 o6 o7 closed
+poly i0 i1 i2 i3 i4 i5 i6 i7 closed
+e o0 i0
+e o1 i1
+e o2 i2
+e o3 i3
+e o4 i4
+e o5 i5
+e o6 i6
+e o7 i7
+
+# Cyan portal doorway
+poly -0.24,-0.46,1.1 -0.24,0.14,1.1 0.24,0.14,1.1 0.24,-0.46,1.1 cyan

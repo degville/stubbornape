@@ -1,0 +1,11 @@
+label Wireframe audio radar sweep
+camera rx=0.68 ry=-0.18 dist=4.1 scale=178 cx=90 cy=60
+
+# Concentric octagonal sweep rings
+ring 0,0,0 1.25 8 phase=0.3927
+ring 0,0,0 0.66 8 phase=0.3927
+
+# Cyan sweep beam and ping diamond
+line 0,0,0 -> 0.62,0.02,-0.48 cyan
+diamond 0,0,0 r=2.4 cyan
+diamond 0.62,0.02,-0.48 r=4.4 cyan

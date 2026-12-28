@@ -1,0 +1,19 @@
+label Wireframe modular synth patch
+camera rx=0.22 ry=-0.42 dist=4.5 scale=182 cx=90 cy=60
+
+# Two Eurorack modules
+box -0.68,0,0 0.52,0.95,0.28
+box 0.68,0,0 0.52,0.95,0.28
+
+# Knobs
+diamond -0.68,0.52,0.3 r=5.2 amber
+diamond -0.68,0.08,0.3 r=5.2 amber
+diamond -0.68,-0.44,0.3 r=5.2 amber
+diamond 0.68,0.52,0.3 r=5.2 amber
+diamond 0.68,0.08,0.3 r=5.2 amber
+diamond 0.68,-0.44,0.3 r=5.2 amber
+
+# Sweeping cyan patch cable
+quad -0.68,-0.44,0.32 -> 0.68,0.08,0.32 droop=34 cyan
+diamond -0.68,-0.44,0.32 r=2.8 cyan
+diamond 0.68,0.08,0.32 r=2.8 cyan

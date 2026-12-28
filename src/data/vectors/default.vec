@@ -1,0 +1,15 @@
+label Wireframe tetrahedron
+camera rx=0.36 ry=0.5 dist=4.0 scale=185 cx=90 cy=62
+
+v v0 0,1.12,0
+v v1 -1.08,-0.78,0.72
+v v2 1.08,-0.78,0.72
+v v3 0,-0.78,-1.06
+
+e v0 v1
+e v0 v2
+e v0 v3
+e v1 v2
+e v2 v3
+e v3 v1
+diamond v0 r=4 cyan

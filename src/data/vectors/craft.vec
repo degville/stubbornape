@@ -1,0 +1,6 @@
+label Wireframe bevelled block
+camera rx=0.38 ry=0.56 dist=4.2 scale=178 cx=90 cy=60
+
+box 0,0,0 0.96,0.62,0.72
+line -0.96,0.62,0.72 -> 0.96,-0.62,0.72 cyan
+diamond 0,0,0.72 r=3.6 cyan
