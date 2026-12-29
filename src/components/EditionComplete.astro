@@ -52,7 +52,9 @@ const renderedStories = await Promise.all(
     const figureStart = getTopicFigureOffset(topic, topics);
     const tags = topic.data.tags ?? [];
     const primaryTag = getPrimaryTag(tags);
-    const secondaryTags = tags.slice(1);
+    const shortProjectUrl = topic.data.projectUrl
+      ? topic.data.projectUrl.replace(/^https?:\/\//i, '').replace(/\/$/, '')
+      : '';
 
     return {
       topic,
@@ -66,7 +68,7 @@ const renderedStories = await Promise.all(
       articleArt,
       figureStart,
       primaryTag,
-      secondaryTags,
+      shortProjectUrl,
     };
   })
 );
@@ -74,7 +76,6 @@ const renderedStories = await Promise.all(
 
 <section class="newsletter-edition edition-complete" aria-labelledby="edition-heading">
   <header class="broadsheet-head">
-    <div class="folio-blocks" aria-hidden="true">{'░'.repeat(160)}</div>
     <div class="broadsheet-folio">
       <span>EDITION #{editionStr} &middot; FULL EDITION</span>
       <span>DELIVERED {editionEntry.data.deliveredAt}</span>
@@ -125,6 +126,12 @@ const renderedStories = await Promise.all(
             )}
             <article class="edition-full-story" id={`post-${story.msgStr}`}>
               <header class="edition-story-head">
+                <h2 class="edition-full-title">
+                  <a href={`/t/${story.msgStr}`}>{story.topic.data.title}</a>
+                </h2>
+
+                {story.strap && <p class="story-strap edition-full-strap">{story.strap}</p>}
+
                 <div class="story-byline edition-story-byline">
                   {story.isLead && (
                     <>
@@ -143,36 +150,21 @@ const renderedStories = await Promise.all(
                   <a class="status-tag" href={`/tag/${story.primaryTag}`}>
                     [{story.primaryTag}]
                   </a>
-                  {story.secondaryTags.map((tag) => (
-                    <>
-                      <span>&middot;</span>
-                      <a class="tag-link" href={`/tag/${tag}`}>
-                        #{tag}
-                      </a>
-                    </>
-                  ))}
                   <span>&middot;</span>
                   <span>{story.readTime}</span>
+                  {story.topic.data.projectUrl && (
+                    <>
+                      <span>&middot;</span>
+                      <a
+                        href={story.topic.data.projectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {story.shortProjectUrl} &#x2197;
+                      </a>
+                    </>
+                  )}
                 </div>
-
-                <h2 class="edition-full-title">
-                  <a href={`/t/${story.msgStr}`}>{story.topic.data.title}</a>
-                </h2>
-
-                {story.strap && <p class="story-strap edition-full-strap">{story.strap}</p>}
-
-                {story.topic.data.projectUrl && (
-                  <p class="edition-story-link">
-                    <span class="msg-label">LINK :</span>{' '}
-                    <a
-                      href={story.topic.data.projectUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {story.topic.data.projectUrl}
-                    </a>
-                  </p>
-                )}
               </header>
 
               <DropCapProse
@@ -204,8 +196,8 @@ const renderedStories = await Promise.all(
   </div>
 
   <div class="scissors-rule scissors-rule--edition-end" aria-hidden="true">
-    <span class="scissors-line scissors-before-bottom">{'- '.repeat(120)}</span>
+    <span class="scissors-line scissors-before-bottom" />
     <span class="scissors-icon ansi-amber">8&lt;</span>
-    <span class="scissors-line scissors-after-bottom">{' -'.repeat(40)}</span>
+    <span class="scissors-line scissors-after-bottom" />
   </div>
 </section>

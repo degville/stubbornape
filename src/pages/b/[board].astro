@@ -26,13 +26,9 @@ const topics = (await getCollection('topics'))
   <div class="reading-column">
   <h1 class="article-title"><span class="board-prompt" aria-hidden="true">&gt;</span> {board.data.title}</h1>
   <div class="msg-header msg-header--no-top">
-    <div class="msg-header-row">
-      <span class="msg-label">BOARD :</span>
-      <span>{board.data.code} &middot; {board.data.title}</span>
-    </div>
-    <div class="msg-header-row">
+    <div class="msg-header-row full-span">
       <span class="msg-label">POSTS :</span>
-      <span>{topics.length}</span>
+      <span>{topics.length} {topics.length === 1 ? 'post' : 'posts'} &middot; [{board.data.code}]</span>
     </div>
     <div class="msg-header-row full-span">
       <span class="msg-label">DESC :</span>
@@ -63,7 +59,7 @@ const topics = (await getCollection('topics'))
   <nav class="serial-nav" aria-label="Board navigation">
     <a href="/">&larr; Front page</a>
     <a href="/boards">All boards</a>
-    <span>{topics.length} posted on {board.data.title}</span>
+    <span>{topics.length} {topics.length === 1 ? 'post' : 'posts'} in {board.data.title}</span>
   </nav>
   </div>
 </BaseLayout>

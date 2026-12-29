@@ -24,6 +24,7 @@ const ROUTES = [
   { path: '/tag/music', expectedNavHref: '/boards' },
   { path: '/t/012', expectedNavHref: null },
   { path: '/t/013', expectedNavHref: null },
+  { path: '/t/014', expectedNavHref: null },
   { path: '/e/042', expectedNavHref: '/archive' },
   { path: '/colophon', expectedNavHref: '/colophon' },
   { path: '/subscribe', expectedNavHref: null },
@@ -33,6 +34,7 @@ const ROUTES = [
 const VIEWPORTS = [
   { name: 'small-mobile', width: 360, height: 800, deviceScaleFactor: 2, mobile: true },
   { name: 'mobile', width: 390, height: 844, deviceScaleFactor: 2, mobile: true },
+  { name: 'tablet', width: 920, height: 860, deviceScaleFactor: 1, mobile: false },
   { name: 'desktop', width: 1280, height: 860, deviceScaleFactor: 1, mobile: false },
 ];
 

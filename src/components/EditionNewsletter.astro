@@ -9,7 +9,6 @@ import {
   formatPreviewHtml,
   getExcerpt,
   getStoryPreview,
-  type StoryPreview,
 } from '../utils/poll';
 
 interface Props {
@@ -49,28 +48,12 @@ function storyMeta(topic: CollectionEntry<'topics'>) {
   };
 }
 
-function estimateHeaderLines(
-  title: string,
-  strap: string,
-  charsPerTitleLine: number,
-  charsPerStrapLine: number
-): number {
-  const titleLines = Math.ceil(title.length / charsPerTitleLine) * 1.35;
-  const strapLines = strap ? Math.ceil(strap.length / charsPerStrapLine) * 0.9 : 0;
-  return titleLines + strapLines + 1.2 + 1.2; // + byline + read-more
-}
-
-function estimateBodyLines(preview: StoryPreview, charsPerLine: number): number {
-  const previewWords = preview.paragraphs.join(' ').split(/\s+/).filter(Boolean).length;
-  return Math.ceil((previewWords * 5.6) / charsPerLine);
-}
-
 const { Content: IntroContent } = await render(editionEntry);
 const editionStr = formatEdition(editionEntry.data.edition);
 const isSingleCol = remainingTopics.length === 0;
 
 const companionLimit =
-  remainingTopics.length === 1 ? 75 : remainingTopics.length === 2 ? 30 : 26;
+  remainingTopics.length === 1 ? 85 : remainingTopics.length === 2 ? 50 : 42;
 
 const allCompanions = remainingTopics.map((topic) => ({
   topic,
@@ -83,64 +66,17 @@ const leadArt = leadTopic
   ? getLeadStoryArt(leadTopic.id, leadTopic.data.area.id, leadTopic.data.art)
   : null;
 
-function sumCompanionLines(
-  items: typeof allCompanions,
-  isLeftCol: boolean
-): number {
-  const bodyCpl = isLeftCol ? 60 : 48;
-  const titleCpl = isLeftCol ? 44 : 34;
-  const strapCpl = isLeftCol ? 58 : 46;
-  let total = 0;
-  items.forEach((item, idx) => {
-    if (idx > 0) total += 2.2; // · · · ornament gap
-    total +=
-      estimateHeaderLines(item.topic.data.title, item.meta.strap, titleCpl, strapCpl) +
-      estimateBodyLines(item.preview, bodyCpl);
-  });
-  return total;
-}
-
-const leadHeaderLines =
-  leadTopic && leadMeta
-    ? estimateHeaderLines(leadTopic.data.title, leadMeta.strap, 38, 58)
-    : 0;
-const leadArtLines = 2.0;
-const baselineLeadLines = leadHeaderLines + leadArtLines + Math.round((130 * 5.6) / 52);
-
-let splitIndex = 0;
-if (allCompanions.length >= 3) {
-  let bestScore = Infinity;
-  for (let k = 0; k < allCompanions.length; k++) {
-    const leftExtra = k > 0 ? 2.2 + sumCompanionLines(allCompanions.slice(0, k), true) : 0;
-    const rightTotal = sumCompanionLines(allCompanions.slice(k), false);
-    const diff = Math.abs(baselineLeadLines + leftExtra - rightTotal);
-    const tieBreak = k === 0 ? 0.01 : 0;
-    if (diff + tieBreak < bestScore) {
-      bestScore = diff + tieBreak;
-      splitIndex = k;
-    }
-  }
-}
-
+const splitIndex = allCompanions.length >= 4 ? allCompanions.length - 3 : 0;
 const leftItems = allCompanions.slice(0, splitIndex);
 const rightItems = allCompanions.slice(splitIndex);
 
-let leadTargetWords = 130;
-if (leadTopic && leadMeta && !isSingleCol) {
-  const leftRestLines =
-    leftItems.length > 0 ? 2.2 + sumCompanionLines(leftItems, true) : 0;
-  const rightTotalLines = sumCompanionLines(rightItems, false);
-  const availableLeadBodyLines = Math.max(
-    4,
-    Math.round(rightTotalLines - leftRestLines - leadHeaderLines - leadArtLines)
-  );
-  const minWords = leftItems.length > 0 ? 115 : 95;
-  const maxWords = leftItems.length > 0 ? 165 : 190;
-  leadTargetWords = Math.max(
-    minWords,
-    Math.min(maxWords, Math.round((availableLeadBodyLines * 52) / 5.6))
-  );
-}
+const leadTargetWords = isSingleCol
+  ? 175
+  : leftItems.length > 0
+    ? 135
+    : remainingTopics.length >= 3
+      ? 175
+      : 145;
 
 const leadPreview = leadTopic ? getStoryPreview(leadTopic.body, leadTargetWords) : null;
 const rawLeadProseHtml = leadPreview
@@ -155,7 +91,6 @@ const leadProseHtml = rawLeadProseHtml
 
 <section class="newsletter-edition" aria-labelledby="edition-heading">
   <header class="broadsheet-head">
-    <div class="folio-blocks" aria-hidden="true">{'░'.repeat(160)}</div>
     <div class="broadsheet-folio">
       <span>
         <a class="edition-num-link" href={`/e/${editionStr}`}>EDITION #{editionStr}</a>
@@ -298,8 +233,8 @@ const leadProseHtml = rawLeadProseHtml
   }
 
   <div class="scissors-rule scissors-rule--edition-end" aria-hidden="true">
-    <span class="scissors-line scissors-before-bottom">{'- '.repeat(120)}</span>
+    <span class="scissors-line scissors-before-bottom" />
     <span class="scissors-icon ansi-amber">8&lt;</span>
-    <span class="scissors-line scissors-after-bottom">{' -'.repeat(40)}</span>
+    <span class="scissors-line scissors-after-bottom" />
   </div>
 </section>

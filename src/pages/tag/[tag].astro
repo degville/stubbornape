@@ -38,16 +38,6 @@ const rssHref = `/tag/${tag}/rss.xml`;
 
   <div class="msg-header msg-header--no-top">
     <div class="msg-header-row">
-      <span class="msg-label">TAG :</span>
-      <span>#{tag}</span>
-    </div>
-    <div class="msg-header-row">
-      <span class="msg-label">FEED :</span>
-      <span>
-        <a href={rssHref}>{rssHref}</a>
-      </span>
-    </div>
-    <div class="msg-header-row full-span">
       <span class="msg-label">POSTS :</span>
       <span>
         {topics.length} {topics.length === 1 ? 'post' : 'posts'}
@@ -59,6 +49,12 @@ const rssHref = `/tag/${tag}/rss.xml`;
             ))}
           </>
         )}
+      </span>
+    </div>
+    <div class="msg-header-row">
+      <span class="msg-label">FEED :</span>
+      <span>
+        <a href={rssHref}>{rssHref}</a>
       </span>
     </div>
     <div class="msg-header-row full-span">

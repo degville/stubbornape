@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
   const xml = buildRssXml({
     title: NODE_NAME,
     link: baseUrl,
-    description: `${NODE_STRAP} — new post every Wednesday, nothing in between.`,
+    description: `${NODE_STRAP} — new edition every Wednesday, nothing in between.`,
     baseUrl,
     topics,
     memberMap: new Map(members.map((m) => [m.id, m])),

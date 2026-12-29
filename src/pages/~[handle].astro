@@ -15,6 +15,8 @@ export async function getStaticPaths() {
 
 const { member } = Astro.props;
 const { Content } = await render(member);
+const areas = await getCollection('areas');
+const boardMap = new Map(areas.map((a) => [a.id, a]));
 const topics = (await getCollection('topics'))
   .filter((t) => t.data.author.id === member.id)
   .sort((a, b) => b.data.msgId - a.data.msgId);
@@ -53,7 +55,7 @@ const topics = (await getCollection('topics'))
 
     <div class="section-header">
       <h2>Posted by ~{member.data.handle}</h2>
-      <span class="section-note">{topics.length} posted</span>
+      <span class="section-note">{topics.length} {topics.length === 1 ? 'post' : 'posts'}</span>
     </div>
     <ol class="topic-ledger">
       {
@@ -66,7 +68,7 @@ const topics = (await getCollection('topics'))
               readTime={getReadingTime(topic.body)}
               publishedAt={topic.data.publishedAt}
               tag={getPrimaryTag(topic.data.tags)}
-              board={{ id: topic.data.area.id, label: topic.data.area.id }}
+              board={{ id: topic.data.area.id, label: boardMap.get(topic.data.area.id)?.data.title ?? topic.data.area.id }}
             />
           );
         })

@@ -17,7 +17,14 @@ export interface CalendarMonth {
   label: string;
   isCurrent: boolean;
   hasArchivePage: boolean;
+  upcomingCount: number;
   cells: CalendarCell[];
+}
+
+export function shiftYm(ym: string, delta: number): string {
+  const parts = ym.split('-');
+  const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1 + delta, 1));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
 }
 
 const MONTH_NAMES = [
@@ -74,7 +81,8 @@ export function getDefaultAnchorYm(editions: CalendarEdition[]): string {
  */
 export function buildArchiveCalendar(
   editions: CalendarEdition[],
-  anchorYm?: string
+  anchorYm?: string,
+  todayIsoOverride?: string
 ): CalendarMonth[] {
   const byDate = new Map<string, CalendarEdition>();
   const archiveMonths = new Set<string>();
@@ -92,7 +100,7 @@ export function buildArchiveCalendar(
     }
   }
 
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = todayIsoOverride ?? new Date().toISOString().slice(0, 10);
   const resolvedAnchor =
     anchorYm && /^\d{4}-\d{2}$/.test(anchorYm)
       ? anchorYm
@@ -112,6 +120,7 @@ export function buildArchiveCalendar(
     const leadingBlanks = (first.getUTCDay() + 6) % 7;
 
     const cells: CalendarCell[] = [];
+    let upcomingCount = 0;
     for (let i = 0; i < leadingBlanks; i++) {
       cells.push({ day: null });
     }
@@ -125,6 +134,7 @@ export function buildArchiveCalendar(
         iso >= todayIso &&
         (!latestDeliveredIso || iso > latestDeliveredIso);
 
+      if (isUpcoming) upcomingCount++;
       cells.push({
         day: d,
         iso,
@@ -141,6 +151,7 @@ export function buildArchiveCalendar(
       label: `${MONTH_NAMES[m]} ${y}`,
       isCurrent: offset === 0,
       hasArchivePage: archiveMonths.has(ym),
+      upcomingCount,
       cells,
     });
   }

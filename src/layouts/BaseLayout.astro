@@ -109,7 +109,7 @@ const scissorsPos: [number, number] = isLetters
                 <a href="/b/culture">culture</a>
               </span>
             </div>
-            <div class="masthead-strap">new post every wednesday - nothing in between</div>
+            <div class="masthead-strap">new edition every wednesday - nothing in between</div>
             <div class="masthead-run">
               next edition arrives <strong id="next-mail-run">{nextMailRun.toLowerCase()}</strong>
             </div>
@@ -154,9 +154,9 @@ const scissorsPos: [number, number] = isLetters
           aria-hidden="true"
           style={`--scissors-before: ${scissorsPos[0]}; --scissors-after: ${scissorsPos[1]};`}
         >
-          <span class="scissors-line scissors-before-top">{'- '.repeat(120)}</span>
+          <span class="scissors-line scissors-before-top" />
           <span class="scissors-icon ansi-amber">8&lt;</span>
-          <span class="scissors-line scissors-after-top">{' -'.repeat(120)}</span>
+          <span class="scissors-line scissors-after-top" />
         </div>
       </header>
 
@@ -171,123 +171,8 @@ const scissorsPos: [number, number] = isLetters
       </footer>
     </div>
 
-    <script is:inline>
-      (function () {
-        const root = document.documentElement;
-        const themeBtn = document.getElementById('theme-toggle');
-        const proseBtn = document.getElementById('prose-toggle');
-        const fonts = ['mono', 'serif', 'sans'];
-
-        function syncLabels() {
-          const isTerm = root.getAttribute('data-theme') === 'terminal';
-          if (themeBtn) themeBtn.textContent = isTerm ? '[dark]' : '[light]';
-          const prose = root.getAttribute('data-prose') || 'mono';
-          if (proseBtn) proseBtn.textContent = '[' + prose + ']';
-        }
-
-        themeBtn?.addEventListener('click', function () {
-          const next = root.getAttribute('data-theme') === 'terminal' ? 'paper' : 'terminal';
-          root.setAttribute('data-theme', next);
-          try {
-            localStorage.setItem('bbs-theme', next);
-          } catch (_) {}
-          syncLabels();
-        });
-
-        proseBtn?.addEventListener('click', function () {
-          const current = root.getAttribute('data-prose') || 'mono';
-          const next = fonts[(fonts.indexOf(current) + 1) % fonts.length];
-          root.setAttribute('data-prose', next);
-          try {
-            localStorage.setItem('bbs-prose', next);
-          } catch (_) {}
-          syncLabels();
-        });
-
-        syncLabels();
-
-        var nextRunEl = document.getElementById('next-mail-run');
-        if (nextRunEl) {
-          var now = new Date();
-          var dayNames = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-          for (var offset = 0; offset <= 7; offset++) {
-            var candidate = new Date(
-              Date.UTC(
-                now.getUTCFullYear(),
-                now.getUTCMonth(),
-                now.getUTCDate() + offset,
-                2,
-                0,
-                0
-              )
-            );
-            if (candidate.getUTCDay() === 3 && candidate.getTime() > now.getTime()) {
-              nextRunEl.textContent =
-                dayNames[candidate.getUTCDay()] +
-                ' ' +
-                candidate.toISOString().slice(0, 10) +
-                ' 02:00 utc';
-              break;
-            }
-          }
-        }
-
-        var fortuneEl = document.getElementById('eof-fortune');
-        if (fortuneEl) {
-          var pickFortune = function (list) {
-            if (!Array.isArray(list) || list.length === 0) return;
-            var last = Number(sessionStorage.getItem('bbs-fortune-last'));
-            var idx = Math.floor(Math.random() * list.length);
-            if (list.length > 1 && idx === last) {
-              idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
-            }
-            try {
-              sessionStorage.setItem('bbs-fortune-last', String(idx));
-            } catch (_) {}
-            fortuneEl.textContent = list[idx];
-          };
-
-          var cached = null;
-          try {
-            cached = sessionStorage.getItem('bbs-fortunes-v1');
-          } catch (_) {}
-
-          if (cached) {
-            try {
-              pickFortune(JSON.parse(cached));
-            } catch (_) {}
-          } else {
-            fetch('/fortunes.json')
-              .then(function (r) { return r.ok ? r.json() : null; })
-              .then(function (list) {
-                if (!Array.isArray(list) || list.length === 0) return;
-                try {
-                  sessionStorage.setItem('bbs-fortunes-v1', JSON.stringify(list));
-                } catch (_) {}
-                pickFortune(list);
-              })
-              .catch(function () {});
-          }
-        }
-
-        document.querySelectorAll('form[data-sub-configured="false"]').forEach(function (form) {
-          form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            var statusEl = form.querySelector('.sub-status');
-            var mailto = form.getAttribute('data-sub-mailto') || 'subscribe@stubbornape.com';
-            if (!statusEl) return;
-            statusEl.textContent = '';
-            statusEl.appendChild(
-              document.createTextNode('Newsletter signups open with Edition #001 — or email ')
-            );
-            var link = document.createElement('a');
-            link.href = 'mailto:' + mailto + '?subject=' + encodeURIComponent('Subscribe to stubborn ape');
-            link.textContent = mailto;
-            statusEl.appendChild(link);
-            statusEl.appendChild(document.createTextNode(' to join early.'));
-          });
-        });
-      })();
+    <script>
+      import '../scripts/site';
     </script>
   </body>
 </html>

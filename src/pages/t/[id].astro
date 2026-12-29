@@ -148,7 +148,7 @@ const hasDossier = Boolean(
         childResponses.length > 0 ||
         (topic.data.replies && topic.data.replies.length > 0)) && (
         <section class="responses-block" aria-label="Letters and responses">
-          <div class="motd-title">Letters &amp; responses</div>
+          <div class="responses-title">Letters &amp; responses</div>
           {topicLetters.map((letter) => {
             const letterStr = formatMsgId(letter.data.letterId);
             return (
@@ -196,11 +196,6 @@ const hasDossier = Boolean(
         Send a letter
       </a>{' '}
       or <a href="/letters">read the letters column &rarr;</a>
-    </p>
-
-    <p class="subscribe-invite">
-      Complete plain-text edition every Wednesday at 02:00 UTC &mdash;{' '}
-      <a href="/subscribe">subscribe &rarr;</a>
     </p>
 
     <nav class="serial-nav" aria-label="Serial topic navigation">
