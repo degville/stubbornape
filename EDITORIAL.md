@@ -20,7 +20,7 @@ Three dispatches from Wednesday's mail run: local Markdown graphs in `Obsidian`,
 
 ### Fields & behavior
 - **`edition`** *(number, required)*: Issue number. The **Front Page** (`/`), `/latest`, and `/colophon` automatically pick the highest-numbered edition — no constants to edit.
-- **`title`** *(string, required)*: Headline displayed beneath the uniform amber `░` rule.
+- **`title`** *(string, required)*: Headline displayed beneath the edition folio.
 - **`deliveredAt`** *(string, `YYYY-MM-DD`, required)*: Delivery date shown in the edition folio and highlighted in amber on the Back Issues 3-month `cal` calendar.
 - **Markdown body (editorial intro / strap)**: Everything below the closing `---` is rendered automatically in four places:
   1. **Front Page (`/`)**: Full Markdown above the two-column spread (`.broadsheet-intro`).
@@ -34,7 +34,7 @@ On both the Front Page broadsheet and the Complete Edition view, stories are ord
 2. Otherwise, first topic whose primary tag (`tags[0]`) is `"essay"`.
 3. Otherwise, longest topic by body word count (excluding images and pull quotes).
 
-On `/`, the Lead story gets the Unicode half-block drop cap and right-floated 3-line ASCII woodcut, paired with up to 2 companion dispatches in the right column (any further topics list cleanly under *Also in Edition #NNN*). On `/e/NNN` and `/latest`, every story renders in full with no `Read more` truncation.
+On `/`, the Lead story gets the Unicode half-block drop cap and right-floated `.vec` wireframe SVG, paired with companion post previews in the right column (on 5+ post editions, overflow companions flow beneath the lead in the left column). On `/e/NNN` and `/latest`, every story renders in full with no `Read more` truncation.
 
 ---
 
@@ -45,17 +45,17 @@ On `/`, the Lead story gets the Unicode half-block drop cap and right-floated 3-
 msgId: 15
 title: "Post Title"
 excerpt: "One-line broadsheet deck / summary."
-category: "Knowledge editor"          # optional: shown as KIND : in /t/<id> & raw .txt
-projectUrl: "https://example.org"     # optional: shown as LINK : in /t/<id>, /e/<ed>, raw .txt
+category: "Knowledge editor"          # optional: shown as KIND in the /t/<id> margin dossier card & raw .txt
+projectUrl: "https://example.org"     # optional: shown as a shortened LINK ↗ in the /t/<id> dossier card, /e/<ed> byline & raw .txt
 edition: 43                           # optional: assigns post to an edition
 lead: true                            # optional: force as the edition's Lead story
-art: "editorial"                      # optional: override the 3-line ASCII woodcut
+art: "editorial"                      # optional: override the .vec wireframe illustration (or 'owl' / 'editorial')
 author: graham                        # matches src/content/members/<id>.md
 area: craft                           # craft | tools | culture
 tags: ["essay", "writing", "linux"]   # 1–4 curated tags; first tag is the lead badge
 publishedAt: "2026-12-23"             # YYYY-MM-DD
 updatedAt: "2026-12-24"               # optional: shown as "(upd. YYYY-MM-DD)" on /t/<id>
-inResponseTo: 6                       # optional: links RE : #<id> and "Letters & Responses"
+inResponseTo: 6                       # optional: links RE #<id> in the /t/<id> dossier card and "Letters & responses"
 replies:                              # optional inline margin notes on /t/<id>
   - from: "~graham"
     date: "2026-12-23 (margin note)"
@@ -120,7 +120,7 @@ end
 ```
 
 #### Local `/_vectors` workbench (dev only)
-Run `npm run dev` and open **`http://localhost:4322/_vectors`** to browse every `.vec` file side by side, tweak 3D `camera` angles with live sliders, **click-and-drag 2D graph nodes** (like `graph.vec`), load ASCII graph/terrain starters, and click **`[save file]`** (or press **`Cmd/Ctrl+S`**) to overwrite `src/data/vectors/<key>.vec` directly (or rename the filename input to save a new one). You can also `[copy .vec]` or `[download]`. The `/_vectors` route and save endpoint are dev-only and excluded from production `dist/` builds.
+Run `npm run dev` and open **`http://localhost:4321/_vectors`** (substitute your port if using `--port`, e.g. `4322`) to browse every `.vec` file side by side, tweak 3D `camera` angles with live sliders, **click-and-drag 2D graph nodes** (like `graph.vec`), load ASCII graph/terrain starters, and click **`[save file]`** (or press **`Cmd/Ctrl+S`**) to overwrite `src/data/vectors/<key>.vec` directly via the dev-only `POST /__vec-save` middleware (or rename the filename input to save a new one). You can also `[copy .vec]` or `[download]`. The `/_vectors` route and save endpoint are dev-only and excluded from production `dist/` builds.
 
 ---
 
@@ -137,7 +137,7 @@ Run `npm run dev` and open **`http://localhost:4322/_vectors`** to browse every 
 - **Optimization**: Astro's built-in image pipeline optimizes local assets to WebP in `dist/_astro/`.
 - **Numbering**: Standalone image paragraphs are wrapped in `<figure class="plate">` and numbered sequentially across each edition in story order (Lead first, then remaining stories by `msgId` ascending) as **`FIG. 042.01`**, **`FIG. 042.02`**, etc. (handled by [src/utils/figures.ts](src/utils/figures.ts)). Posts without an `edition` fall back to `FIG. 01`, `FIG. 02`, ….
 - **Caption**: Uses the Markdown `"title"` string if present, falling back to `alt` text (HTML entities are normalized cleanly and duplicate `title` attributes are stripped from `<img>`).
-- **Layout**: Image fills the `65ch` reading column inside a crisp frame with a dashed caption divider below. On desktop (`> 900px`), `FIG. 042.01` sits in the **left gutter** and links directly to the full-size image; on screens `<= 900px`, it collapses above the image.
+- **Layout**: Image fills the `65ch` reading column inside a crisp frame with a dashed caption divider below. On desktop (`> 960px`), `FIG. 042.01` sits in the **left gutter** and links directly to the full-size image; on screens `<= 960px`, it collapses above the image.
 - **Plain-text & RSS parity**: In `/raw/<id>.txt`, `/e/<ed>.txt`, `/rss.xml`, and `/tag/<tag>/rss.xml`, images become `[FIG. 042.01: Caption]`. Standalone image lines are stripped from Front Page previews and reading-time word counts.
 
 ---
@@ -152,7 +152,7 @@ Use pull quotes **sparingly** to highlight a sharp sentence on individual story 
 > -- ~graham
 ```
 
-- **Opening & closing marks**: Renders an unboxed serif quote between dashed top/bottom rules, with a 3-line amber half-block opening quote (`“`) in the **left gutter** (collapsing above the text below `900px`) and a matching 180°-rotated closing quote (`”`) tucked inline right after the final word.
+- **Opening & closing marks**: Renders an unboxed serif quote between dashed top/bottom rules, with a 3-line amber half-block opening quote (`“`) in the **left gutter** (collapsing above the text below `960px`) and a matching 180°-rotated closing quote (`”`) tucked inline right after the final word.
 - **Standard blockquotes**: Any `>` blockquote *without* `[!pull]` continues to render as a regular italic left-bordered blockquote.
 - **Plain-text & RSS parity**: In `/raw/<id>.txt`, `/e/<ed>.txt`, and RSS feeds, `> [!pull]` becomes a `- - -` ASCII-ruled quote (with `  -- Attribution` if provided) without leaking `[!pull]` ([src/utils/pullQuotes.ts](src/utils/pullQuotes.ts)).
 - **Previews & reading time**: `> [!pull]` blocks are automatically stripped from excerpts, Front Page previews, and reading-time word counts so quoted words are never double-counted.
@@ -230,7 +230,7 @@ Letter body in Markdown...
 npm run check        # runs check:content && build && audit:dist (audits the built dist/ via astro preview)
 npm run check:content # validates unique IDs, YYYY-MM-DD dates, cross-refs, tags, and lead flags
 npm run build        # validates Zod schemas, optimizes images, builds static site + .txt/RSS feeds
-npm run audit:layout # checks overflow, clipping, overlaps, images, and active nav at 360px, 390px, and 1280px (against the running dev server)
+npm run audit:layout # checks overflow, clipping, overlaps, images, and active nav at 360px, 390px, 920px, and 1280px (against the running dev server)
 npm run newsletter:draft -- --dry-run # previews latest edition email for Buttondown (no API call)
 npm run newsletter:draft              # pushes latest edition as a Buttondown draft (requires BUTTONDOWN_API_KEY)
 ```

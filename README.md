@@ -1,7 +1,7 @@
 ```text
   .---.
 d(\o o/)b   stubborn ape // craft, tools & culture
- /(===)\    new post every wednesday - nothing in between
+ /(===)\    new edition every wednesday - nothing in between
 ```
 
 # stubborn ape (`stubbornape.com`)
@@ -33,15 +33,14 @@ The site keeps constraints that **actively improve writing, reading, and communi
 ## What We Have So Far
 
 - **Broadsheet Front Page (`/`)**: Opens directly on the latest edition (`Edition #042`), framed by an indented top `8< - - -` scissors rule under the nav and a right-leaning bottom scissors rule above a quiet 5-row **Explore** strip (`Subscribe`, `Editions`, `Letters`, `Boards`, `Writers`). Includes:
-  - A static P3 amber CRT phosphor persistence bar paused two-thirds across.
-  - A dateline folio (`EDITION #042 · DELIVERED ... · 3 STORIES`) and editor's note.
-  - An asymmetric two-column broadsheet spread featuring **1 Lead post** (with 3-line Unicode half-block ASCII drop cap and a right-floated 1980s 3D wireframe SVG illustration) balanced programmatically against **up to 2 companion posts** separated by a `· · ·` dinkus, plus an `Also in Edition #...` overflow strip when 4+ posts appear.
+  - A dateline folio (`EDITION #042 · DELIVERED ... · READ ALL 5 POSTS →`) and editor's note directly beneath the top scissors rule.
+  - An asymmetric two-column broadsheet spread featuring **1 Lead post** (with 3-line Unicode half-block ASCII drop cap and a right-floated 1980s `.vec` wireframe SVG illustration) paired with **companion post previews** in the right column separated by a `· · ·` dinkus (on 5+ post editions, overflow companions flow beneath the lead in the left column).
 - **Back Issues (`/archive` & `/archive/[ym]`)**: Uses the centered `65ch` reading column with left-gutter `#NNN` edition numbers and dates. Avoids infinite scroll with a `Prev | [Current] | Next` interactive Unix `cal`-style 3-month release calendar (`[←]`, `[→]`, `[now]`), highlighting delivered edition dates in amber and upcoming Wednesday releases with subtle amber underlines, paired with monthly edition lists and lazy static `/search.json` global search.
 - **Boards Directory (`/boards` & `/b/[board]`)**: Standard `<h1>` heading matching Letters and Colophon, paired with a dashed intro strip, left-gutter `#NNN` message IDs, and the latest 3 dispatches per board with hover lightbar selection across **`craft`**, **`tools`**, and **`culture`**, plus a cross-board **Subject Tags** index (`/tag/[tag]`) with dedicated per-tag RSS feeds (`/tag/[tag]/rss.xml`).
 - **Newsprint Letters (`/letters`)**: Queued correspondence page (`publishedAt` gating in frontmatter) with left-gutter `MAIL #NNN` / `└── #NNN` thread connectors, reader sign-offs, optional `└── ~handle replies:` editorial replies, and our preserved **night owl** house mark.
 - **Colophon (`/colophon`)**: Restyled as a 1990s BBS `SYSTEM.INFO` spec sheet with a wide node header ledger, numbered `[01]`–`[03]` sections, and an 88×31 ASCII badge grid.
-- **Article Reader (`/t/[id]`) & Archival Plates**: Post header ledger, optional standfirst strap, block drop cap, right-floated 3D wireframe SVG, crisp text-width `FIG. 042.01` image plates (`src/assets/topics/`) with edition-scoped clickable figure IDs in the left margin gutter linking to the full-size image, inline `>8|` end-of-post tombstone, optional word-only review verdict (`SKIP` / `MIXED` / `RECOMMENDED` / `ESSENTIAL`), `.sig` block (with `~handle` linking to the writer's `.plan` and posts page), letter tie-backs, and serial navigation.
-- **Unified Reading Column & Gutter Layout**: All non-home pages (`/letters`, `/archive`, `/boards`, `/b/[board]`, `/tag/[tag]`, `/colophon`, `/subscribe`, `/t/[id]`, `/~[handle]`, `/404`, and `/e/[edition]` / `/latest` footers) share the centered `65ch` `.reading-column` with left-margin IDs/metadata collapsing cleanly below `900px`.
+- **Article Reader (`/t/[id]`) & Archival Plates**: Optional standfirst strap, single-line byline, right-straddling margin dossier card (`KIND`, shortened `LINK ↗`, `#NNN` `RE`, `TAGS`), block drop cap, left-floated paragraph-2 `.vec` wireframe SVG, crisp text-width `FIG. 042.01` image plates (`src/assets/topics/`) with edition-scoped clickable figure IDs in the left margin gutter linking to the full-size image, inline `>8|` end-of-post tombstone, optional word-only review verdict (`SKIP` / `MIXED` / `RECOMMENDED` / `ESSENTIAL`), `.sig` block (with `~handle` linking to the writer's `.plan` and posts page), letter tie-backs, and serial navigation.
+- **Unified Reading Column & Gutter Layout**: All non-home pages (`/letters`, `/archive`, `/boards`, `/b/[board]`, `/tag/[tag]`, `/colophon`, `/subscribe`, `/t/[id]`, `/~[handle]`, `/404`, and `/e/[edition]` / `/latest` footers) share the centered `65ch` `.reading-column` with left-margin IDs/metadata collapsing cleanly below `960px`.
 - **Unix `fortune` Footer**: Static `%`-delimited `src/data/fortunes.txt` exposed via `/fortunes.json` and rotated above `[EOF · stubborn ape]` on refresh.
 
 ---
@@ -69,7 +68,7 @@ The site keeps constraints that **actively improve writing, reading, and communi
 ├── scripts/
 │   ├── audit-dist.mjs               # Serves dist/ via `astro preview` and runs the layout audit against it
 │   ├── check-content.mjs            # Cross-file content integrity checker (IDs, dates, refs, tags, lead)
-│   ├── layout-audit.mjs             # Headless Chrome CDP layout audit (360px, 390px, 1280px)
+│   ├── layout-audit.mjs             # Headless Chrome CDP layout audit (360px, 390px, 920px, 1280px)
 │   └── newsletter-push.mjs          # Zero-dep Buttondown API draft/schedule script (reads dist/e/NNN.txt)
 └── src/
     ├── assets/topics/               # Article images optimized to WebP at build time
@@ -79,7 +78,7 @@ The site keeps constraints that **actively improve writing, reading, and communi
     │   ├── editions/                # Edition metadata & straps (039.md .. 042.md)
     │   ├── letters/                 # Queued reader letters & optional editorial replies
     │   ├── members/                 # Writer profiles (.plan, role, .sig): graham, shane, andreia
-    │   └── topics/                  # Numbered articles (001-mbse-bbs.md .. 014-chess-tui.md)
+    │   └── topics/                  # Numbered articles (001-mbse-bbs.md .. 016-music-radar.md)
     ├── data/
     │   ├── fortunes.txt             # Standard %-delimited BSD fortune cookie file
     │   ├── tags.ts                  # Curated cross-board subject tag allowlist & metadata
@@ -88,9 +87,9 @@ The site keeps constraints that **actively improve writing, reading, and communi
     │   └── VectorStudio.astro       # Dev-only /_vectors workbench (injected only in `astro dev`)
     ├── components/
     │   ├── BackIssuesView.astro     # 3-month interactive calendar, monthly editions, global search
-    │   ├── DropCapProse.astro       # Injects figure plates, pull quotes, floated ASCII art, drop caps, and >8| end mark
+    │   ├── DropCapProse.astro       # Renders optional lead dossier slot + figure plates, pull quotes, .vec wireframe art, drop caps, and >8| end mark
     │   ├── EditionComplete.astro    # Complete full-text edition view with TOC (no Read more)
-    │   ├── EditionNewsletter.astro  # Front Page broadsheet layout & dynamic Lead/column balancing
+    │   ├── EditionNewsletter.astro  # Front Page broadsheet layout & Lead/companion spread
     │   ├── SubscribeForm.astro      # Pure-HTML utilitarian newsletter signup form
     │   ├── SubscribeStrip.astro     # One-line subscribe strip used on /e/[edition] and /latest
     │   ├── TopicRow.astro           # Shared ledger row for /b/[board], /tag/[tag], and /~[handle]
@@ -118,6 +117,9 @@ The site keeps constraints that **actively improve writing, reading, and communi
     │   ├── e/[edition].txt.ts       # Plain-text edition digest (ready for newsletter delivery)
     │   ├── t/[id].astro             # Full topic reader + figure plates + letters tie-back
     │   └── raw/[id].txt.ts          # Plain-text UTF-8 endpoint for each topic
+    ├── scripts/
+    │   ├── archive.ts               # Interactive 3-month calendar (reuses calendar.ts) & /search.json filter
+    │   └── site.ts                  # Theme/font toggles, live Wednesday countdown, fortune loader
     ├── styles/
     │   └── bbs.css                  # Paper & Terminal themes, broadsheet grid, calendar, plates, BBS scan
     └── utils/
@@ -175,16 +177,18 @@ For the full reference — all frontmatter fields, board tie-breakers, curated t
 
 ```sh
 npm install
-npm run dev                   # local dev server (http://localhost:4321)
+npm run dev                   # local dev server (http://localhost:4321) — includes dev-only /_vectors
 npm run dev -- --host 0.0.0.0 # accessible on local LAN
 npm run build                 # outputs static site to ./dist
 npm run preview               # preview the built ./dist directory
 npm run check                 # runs check:content && build && audit:dist (audits the built dist/ via astro preview)
 npm run check:content         # validates uniqueness, dates, cross-refs, tags, and lead flags
-npm run audit:layout          # headless Chrome audit against the running dev server (360px, 390px, 1280px)
+npm run audit:layout          # headless Chrome audit against the running dev server (360px, 390px, 920px, 1280px)
 npm run audit:dist            # same audit against a fresh `astro preview` of ./dist
 npm run newsletter:draft -- --dry-run # preview Buttondown email from built dist/e/NNN.txt
 ```
+
+While running `npm run dev`, open **`/_vectors`** (`http://localhost:4321/_vectors`, or your custom `--port`) for the local **Vector Studio**: browse all `src/data/vectors/*.vec` illustrations, tweak 3D camera angles with live sliders, drag 2D graph nodes, load ASCII graph/terrain starters, and click **`[save file]`** (or **`Cmd/Ctrl+S`**) to save directly via the dev-only `POST /__vec-save` middleware. Both `/_vectors` and `/__vec-save` are registered only in dev mode and excluded from production `dist/` builds.
 
 See [EDITORIAL.md](EDITORIAL.md) for the complete authoring & formatting guide and [DESIGN.md](DESIGN.md) for the design rationale and UI trade-offs.
 

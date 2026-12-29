@@ -1521,6 +1521,10 @@ a.plate-code:hover {
   color: var(--ansi-cyan);
 }
 
+.verdict-line--coral .verdict-rate {
+  color: var(--ansi-coral);
+}
+
 .sig-block {
   font-family: var(--font-mono);
   margin-top: 1.45rem;
