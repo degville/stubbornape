@@ -29,7 +29,7 @@ Every constraint we keep should **actively improve writing, reading, or communit
    - No infinite scroll, no analytics, no popups, no engagement metrics, no algorithmic "recommended" feeds.
 
 ### Avoid (Artificial Limitations)
-- **Monospace default with slab-serif option**: Default to self-hosted **IBM Plex Mono** across both the *BBS identity layer* (masthead, metadata headers, message IDs, timestamps, `.sig` blocks, calendar, hairline rules) and article prose, with instant `[mono/slab]` (**Zilla Slab**) and `[light/dark]` toggles in the header for readers who prefer a slab serif on longer essays.
+- **Monospace default with slab-serif option**: Default to self-hosted **Commit Mono** across both the *BBS identity layer* (masthead, metadata headers, message IDs, timestamps, `.sig` blocks, calendar, hairline rules) and article prose, with instant `[mono/slab]` (**Zilla Slab**) and `[light/dark]` toggles in the header for readers who prefer a slab serif on longer essays.
 - **No artificially narrow everything**: Keep long-form prose at an ergonomically optimal `~65ch` measure, while letting broadsheet spreads, board scan tables, and the 3-month archive calendar breathe across `.shell` (`54rem`).
 - **No blind clicking**: Show short excerpts, reading times, and clear metadata in topic lists so readers can browse effortlessly.
 - **No illegible image filters**: Technical screenshots render crisp and full-colour inside `1px` archival plate frames (`FIG. 042.01`), paired with dashed monospace captions and left-gutter links rather than destructive dithering.

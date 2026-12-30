@@ -46,7 +46,7 @@ The following are **excluded** from the CC BY-NC-SA 4.0 grant above:
 - **Reader letters (`src/content/letters/`)**: Remain the copyright of their respective authors and are published here with permission.
 - **Screenshots (`src/assets/topics/`)**: Remain subject to the rights of their respective software projects and are included solely for editorial review and commentary.
 - **Quotes (`src/data/fortunes.txt`)**: Attributed to their original authors where known and not claimed under this repository's copyright.
-- **Webfonts (`public/fonts/`)**: **IBM Plex Mono** (Copyright &copy; 2017 IBM Corp.) and **Zilla Slab** (Copyright &copy; 2017 The Mozilla Foundation), both redistributed under the **SIL Open Font License 1.1** (`OFL-1.1`).
+- **Webfonts (`public/fonts/`)**: **Commit Mono** (Copyright &copy; 2023 Eigil Nikolajsen) and **Zilla Slab** (Copyright &copy; 2017 The Mozilla Foundation), both redistributed under the **SIL Open Font License 1.1** (`OFL-1.1`).
 
 ## Name, Masthead & Identity
 
