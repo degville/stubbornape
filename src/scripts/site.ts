@@ -1,13 +1,17 @@
 const root = document.documentElement;
 const themeBtn = document.getElementById('theme-toggle');
 const proseBtn = document.getElementById('prose-toggle');
-const fonts = ['mono', 'serif', 'sans'] as const;
+const fonts = ['mono', 'slab'] as const;
+type FontMode = (typeof fonts)[number];
+
+function getActiveProse(): FontMode {
+  return root.getAttribute('data-prose') === 'slab' ? 'slab' : 'mono';
+}
 
 function syncLabels(): void {
   const isTerm = root.getAttribute('data-theme') === 'terminal';
   if (themeBtn) themeBtn.textContent = isTerm ? '[dark]' : '[light]';
-  const prose = root.getAttribute('data-prose') || 'mono';
-  if (proseBtn) proseBtn.textContent = `[${prose}]`;
+  if (proseBtn) proseBtn.textContent = `[${getActiveProse()}]`;
 }
 
 themeBtn?.addEventListener('click', () => {
@@ -22,9 +26,8 @@ themeBtn?.addEventListener('click', () => {
 });
 
 proseBtn?.addEventListener('click', () => {
-  const current = root.getAttribute('data-prose') || 'mono';
-  const idx = fonts.indexOf(current as (typeof fonts)[number]);
-  const next = fonts[(idx + 1) % fonts.length];
+  const current = getActiveProse();
+  const next = fonts[(fonts.indexOf(current) + 1) % fonts.length];
   root.setAttribute('data-prose', next);
   try {
     localStorage.setItem('bbs-prose', next);

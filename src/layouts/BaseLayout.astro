@@ -86,7 +86,7 @@ const scissorsPos: [number, number] = isLetters
         if (savedTheme === 'paper' || savedTheme === 'terminal') {
           document.documentElement.setAttribute('data-theme', savedTheme);
         }
-        if (savedProse) {
+        if (savedProse === 'mono' || savedProse === 'slab') {
           document.documentElement.setAttribute('data-prose', savedProse);
         }
       })();
@@ -137,8 +137,8 @@ const scissorsPos: [number, number] = isLetters
               class="toggle-btn"
               id="prose-toggle"
               type="button"
-              aria-label="Cycle reading font"
-              title="Cycle reading font (mono / serif / sans)"
+              aria-label="Toggle reading font"
+              title="Toggle reading font (mono / slab)"
             >
               [mono]
             </button>

@@ -24,7 +24,7 @@ The site keeps constraints that **actively improve writing, reading, and communi
 5. **No Attention Traps** — Zero analytics, zero cookies beyond local theme/font preferences (`bbs-theme`, `bbs-prose`), and zero infinite scroll.
 
 ### Avoided Friction
-- **Monospace default, switchable prose**: The site defaults to monospace across both BBS identity chrome and body prose (`~65ch` measure) for an authentic bulletin board feel, with instant `[mono/serif/sans]` and `[light/dark]` toggles for long-form proportional reading.
+- **Monospace default, switchable slab serif**: The site defaults to self-hosted **IBM Plex Mono** across both BBS identity chrome and body prose (`~65ch` measure), with instant `[mono/slab]` (**Zilla Slab**) and `[light/dark]` toggles for long-form proportional reading.
 - **No blind clicking**: Board lists and Back Issues search include excerpts, reading times, and instant filtering.
 - **Accessibility & parity**: Semantic landmarks, `.sr-only` text parity for ASCII drop caps, responsive mobile collapse, `/raw/<id>.txt` plain-text endpoints, and full-text `/rss.xml`.
 
@@ -61,7 +61,8 @@ The site keeps constraints that **actively improve writing, reading, and communi
 ├── astro.config.mjs                 # Static Astro config (site: https://stubbornape.com)
 ├── package.json
 ├── public/
-│   ├── _headers                     # Cloudflare static-asset headers (immutable cache for /_astro/*)
+│   ├── _headers                     # Cloudflare static-asset headers (immutable cache for /_astro/* and /fonts/*)
+│   ├── fonts/                       # Self-hosted IBM Plex Mono + Zilla Slab OFL 1.1 .woff2 files
 │   ├── favicon.svg                  # Retro terminal >8| emoticon favicon
 │   ├── favicon-32x32.png            # 32x32 PNG favicon fallback
 │   └── apple-touch-icon.png         # 180x180 square touch icon
